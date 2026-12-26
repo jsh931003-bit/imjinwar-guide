@@ -57,8 +57,7 @@ img{display:block}
 .capnote{margin:0;font-size:12.5px;color:var(--quiet)}
 
 /* tabs */
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:0 -2px 8px;scrollbar-width:none;min-width:0}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:4px 0 8px;margin:0 -2px 8px;min-width:0}
 .tabs button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
 .tabs button:active{transform:scale(.97)}
 .tabs button.on{background:var(--key);color:var(--on-key)}
@@ -72,8 +71,7 @@ h3{font-size:15px;margin:0 0 6px}
 .rowline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* chips */
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;min-width:0}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:2px 0;min-width:0}
 .chips.subchips{margin-top:6px}
 .chip{flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
 .chip:active{transform:scale(.97)}
@@ -81,7 +79,9 @@ h3{font-size:15px;margin:0 0 6px}
 
 /* controls row */
 .ctrlrow{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-@media(min-width:760px){ .ctrlrow{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:12px} .ctrlrow .chips{flex:1} .ctrlrow select{width:270px;flex:0 0 auto} }
+.ctrlrow > div{min-width:0;width:100%}
+.ctrlrow select{width:100%;flex:0 0 auto}
+@media(min-width:760px){ .ctrlrow select{width:420px;max-width:100%} }
 select{appearance:none;-webkit-appearance:none;min-height:44px;border:0;border-radius:12px;background:var(--fill) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235E5849' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center;padding:0 34px 0 12px;font:inherit;font-size:14px;font-weight:600;color:var(--text);width:100%}
 select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .search{display:block;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--fill);padding:0 12px;font-size:14px}
@@ -143,6 +143,7 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .btn:active{transform:scale(.97)}
 .btn.key{background:var(--key);color:var(--on-key)}
 .btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
 
 /* can make */
 .mklist{display:flex;flex-direction:column}
@@ -212,6 +213,28 @@ details.foot{margin-top:6px}
 details.foot summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--quiet);cursor:pointer}
 details.foot ul{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--quiet);line-height:1.65}
 .hr{height:1px;background:var(--line);margin:12px 0}
+
+/* share tab */
+.ss-stage{position:relative;margin-top:10px;border-radius:14px;background:#0d0f0e;overflow:hidden;min-height:160px;display:flex;align-items:center;justify-content:center}
+.ss-stage video{display:block;width:100%;height:auto;max-height:62vh;background:#0d0f0e}
+.ss-stage canvas{display:block;max-width:100%;height:auto;background:#0d0f0e}
+.ss-empty{padding:30px 14px;font-size:13px;color:#cfd6cc;text-align:center;line-height:1.5}
+.ss-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.ss-thumb{border-radius:12px;overflow:hidden;background:var(--fill)}
+.ss-thumb img{display:block;width:100%;height:auto;cursor:zoom-in}
+.ss-thumb .ss-th-acts{display:flex;gap:4px;padding:5px}
+.ss-thumb .btn{flex:1;min-height:38px;padding:0 6px;font-size:12px;border-radius:9px}
+.ss-thumb .ss-cap{font-size:11.5px;color:var(--quiet);padding:5px 7px 0;line-height:1.3}
+input[type=file].search{padding:10px 12px;height:auto}
+.ss-price-row{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 0;border-bottom:1px solid var(--line)}
+.ss-price-row:last-child{border-bottom:0}
+.ss-price-row .ic{width:32px;height:32px;border-radius:9px;flex:0 0 auto}
+.ss-price-row .nm{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.25}
+.ss-price-row .cur{font-size:11.5px;font-weight:500;color:var(--quiet);margin-top:2px}
+.ss-price-row input{width:96px;flex:0 0 auto;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 8px;text-align:right;font-size:13.5px;font-weight:700;color:var(--text)}
+.ss-price-row input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ss-price-row .btn{min-height:40px;padding:0 9px;font-size:12px;border-radius:10px;flex:0 0 auto}
+#ssSeek{accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -243,6 +266,7 @@ details.foot ul{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--qu
     <button data-tab="market">💎 거래소 시세판</button>
     <button data-tab="jangsu">🎖️ 장수 정보</button>
     <button data-tab="mine">📋 내 보유·확장</button>
+    <button data-tab="share">📺 화면 공유</button>
   </nav>
 
   <main>
@@ -351,6 +375,62 @@ details.foot ul{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--qu
         <summary>데이터 기준 · 한계 메모</summary>
         <ul id="footNotes"></ul>
       </details>
+    </section>
+
+    <section class="tab" id="tab-share" aria-label="화면 공유">
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">📺 PC 실시간 화면 공유</h2><span class="badge calc">v1 Beta</span></div>
+        <p class="sub" style="margin:4px 0 0">PC 브라우저에서 게임 창을 고르면 그 화면이 여기에 실시간(5fps)으로 비춰져요. 화면은 <b>이 브라우저 안에서만</b> 다뤄지고 어디에도 업로드되지 않아요.</p>
+        <div class="fld">
+          <button class="btn key" id="ssStart">화면 공유 시작</button>
+          <button class="btn" id="ssStop" hidden>공유 중지</button>
+          <button class="btn" id="ssGrab" hidden>현재 화면 캡처</button>
+        </div>
+        <p class="sub" id="ssStatus" aria-live="polite">아직 공유 전이에요. “화면 공유 시작”을 누르면 브라우저가 게임 창 선택 창을 열어요.</p>
+        <div class="ss-stage">
+          <div class="ss-empty" id="ssEmpty">공유를 시작하면 여기에 게임 화면이 나와요.</div>
+          <video id="ssVideo" playsinline autoplay muted hidden></video>
+        </div>
+        <p class="note">📱 휴대폰 브라우저는 다른 앱(게임) 화면을 캡처하지 못해요. 휴대폰에서는 아래 <b>화면 녹화 영상 · 스샷 업로드</b>를 써 주세요.</p>
+      </div>
+
+      <div class="card">
+        <h2>🎞️ 화면 녹화 영상 · 스샷 업로드</h2>
+        <p class="sub" style="margin:0 0 8px">PC·휴대폰 모두 돼요. 게임에서 <b>화면 녹화</b>나 <b>스크린샷</b>을 올리면 프레임을 넘겨 보고(영상은 재생·멈춤·위치 이동) <b>현재 프레임 캡처</b>로 담을 수 있어요. 파일은 서버로 가지 않고 이 브라우저에서만 열려요.</p>
+        <input class="search" id="ssFile" type="file" accept="video/*,image/*" aria-label="화면 녹화 영상 또는 스크린샷 업로드">
+        <div class="fld" id="ssVideoCtl" hidden>
+          <button class="btn" id="ssPlay">▶ 재생</button>
+          <input type="range" id="ssSeek" min="0" max="0" step="0.01" value="0" style="flex:1;min-width:120px;min-height:44px" aria-label="영상 위치 이동">
+          <span class="sub" id="ssTime">0:00 / 0:00</span>
+        </div>
+        <div class="ss-stage">
+          <div class="ss-empty" id="ssEmptyUp">올린 영상·스샷의 프레임이 여기에 보여요.</div>
+          <video id="ssUpVideo" playsinline muted hidden></video>
+          <canvas id="ssCanvas" hidden></canvas>
+        </div>
+        <div class="fld">
+          <button class="btn key" id="ssCapture" disabled>현재 프레임 캡처</button>
+          <button class="btn" id="ssDownload" disabled>현재 프레임 저장</button>
+          <button class="btn" id="ssCopy" disabled>현재 프레임 복사</button>
+        </div>
+        <p class="sub" id="ssUpStatus" aria-live="polite">아직 올린 파일이 없어요.</p>
+        <div class="rowline" style="margin-top:12px"><h3 style="margin:0">캡처한 프레임</h3><button class="btn" id="ssClearCaps" hidden>전체 삭제</button></div>
+        <div class="ss-thumbs" id="ssThumbs"></div>
+        <p class="sub" id="ssThumbEmpty">캡처한 프레임이 없어요. 프레임을 캡처하면 여기에 쌓여요.</p>
+      </div>
+
+      <div class="card">
+        <h2>💎 시세 바로 고치기 <span class="badge calc">간단 v1</span></h2>
+        <p class="sub" style="margin:0 0 8px">공유 화면을 보면서 바뀐 <b>청옥석 최저가</b>를 바로 적으면 <b>제작 효율 랭킹 334종</b>이 즉시 다시 계산돼요. 고친 값은 지금처럼 이 브라우저(localStorage)에 저장돼요.</p>
+        <input class="search" id="ssPriceSearch" type="search" placeholder="아이템 이름 검색 (예: 쌀, 조각, 은화)" aria-label="시세 바꿀 아이템 검색">
+        <div class="rows" id="ssPriceList" style="margin-top:6px"></div>
+        <p class="sub" id="ssPriceCount" style="margin:4px 0 0"></p>
+      </div>
+
+      <div class="card">
+        <h2>🤖 자동 아이콘 · OCR 인식</h2>
+        <p class="sub" style="margin:0">다음 단계예요 — 지금은 캡처한 화면을 보며 <b>시세 바로 고치기</b>로 직접 입력하는 v1 Beta예요. 자동 아이콘 매칭 · OCR은 현재 화면 해상도(스크린샷 · 녹화 화질)를 확인한 뒤 사이트 안에 연결할 예정이에요. 외부 서버·CDN 없이 이 브라우저에서만 동작해요.</p>
+      </div>
     </section>
   </main>
 </div>
@@ -1052,6 +1132,293 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     ];
     $('#footNotes').innerHTML=notes.map(n=>`<li>${n}</li>`).join('');
   }
+
+  /* =================== TAB6: 화면 공유 =================== */
+  const share={stream:null, upUrl:null, upType:null, captures:[], seq:0, priceQ:''};
+
+  function ssFmtTime(t){
+    if(!isFinite(t)||t<0) t=0;
+    const m=Math.floor(t/60), s=Math.floor(t%60);
+    return m+':'+(s<10?'0':'')+s;
+  }
+  function ssStamp(){
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+  }
+  function ssDrawToCanvas(srcEl, canvas){
+    const w=srcEl.videoWidth||srcEl.naturalWidth||srcEl.width;
+    const h=srcEl.videoHeight||srcEl.naturalHeight||srcEl.height;
+    if(!w||!h) return false;
+    const MAXW=1600, k=Math.min(1, MAXW/w);
+    const cw=Math.max(1,Math.round(w*k)), ch=Math.max(1,Math.round(h*k));
+    if(canvas.width!==cw||canvas.height!==ch){ canvas.width=cw; canvas.height=ch; }
+    try{ canvas.getContext('2d').drawImage(srcEl,0,0,cw,ch); }catch(e){ return false; }
+    return true;
+  }
+  function ssSetUpButtons(on){
+    ['ssCapture','ssDownload','ssCopy'].forEach(id=>{ const b=$('#'+id); if(b) b.disabled=!on; });
+  }
+
+  async function ssStartShare(){
+    const md=navigator.mediaDevices;
+    if(!md||typeof md.getDisplayMedia!=='function'){
+      $('#ssStatus').textContent='이 브라우저에서는 실시간 화면 공유를 지원하지 않아요. 아래 “화면 녹화 영상 · 스샷 업로드”를 써 주세요.';
+      return;
+    }
+    try{
+      const stream=await md.getDisplayMedia({video:{frameRate:5}, audio:false});
+      if(share.stream){ try{ share.stream.getTracks().forEach(t=>t.stop()); }catch(e){} }
+      share.stream=stream;
+      const v=$('#ssVideo');
+      v.srcObject=stream; v.hidden=false; $('#ssEmpty').hidden=true;
+      $('#ssStart').hidden=true; $('#ssStop').hidden=false; $('#ssGrab').hidden=false;
+      const track=stream.getVideoTracks()[0];
+      $('#ssStatus').textContent='공유 중 · '+(track&&track.label?track.label:'선택한 화면')+' · 5fps 미리보기 — 멈추려면 “공유 중지”를 눌러 주세요.';
+      if(track) track.addEventListener('ended', ssStopShare);
+      try{ await v.play(); }catch(e){}
+    }catch(err){
+      const name=err&&err.name;
+      if(name==='NotAllowedError') $('#ssStatus').textContent='공유를 취소했어요. “화면 공유 시작”을 다시 누르면 창 선택 창이 열려요.';
+      else if(name==='NotFoundError') $('#ssStatus').textContent='공유할 화면을 찾지 못했어요.';
+      else $('#ssStatus').textContent='화면 공유를 시작하지 못했어요: '+((err&&err.message)||name||'알 수 없는 오류');
+    }
+  }
+  function ssStopShare(){
+    if(share.stream){ try{ share.stream.getTracks().forEach(t=>t.stop()); }catch(e){} }
+    share.stream=null;
+    const v=$('#ssVideo'); try{ v.pause(); }catch(e){} v.srcObject=null; v.hidden=true;
+    $('#ssEmpty').hidden=false;
+    $('#ssStart').hidden=false; $('#ssStop').hidden=true; $('#ssGrab').hidden=true;
+    $('#ssStatus').textContent='공유를 멈췄어요.';
+  }
+  function ssGrabLive(){
+    const v=$('#ssVideo');
+    if(!share.stream||!v.videoWidth){ $('#ssStatus').textContent='아직 공유 화면이 준비되지 않았어요. 잠시 뒤 다시 눌러 주세요.'; return; }
+    const c=document.createElement('canvas');
+    if(!ssDrawToCanvas(v,c)){ $('#ssStatus').textContent='화면을 읽지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return; }
+    ssAddCapture(c.toDataURL('image/jpeg',0.86), '실시간 화면');
+    $('#ssStatus').textContent='현재 공유 화면을 캡처했어요 — 아래 “캡처한 프레임”에 담겼어요.';
+  }
+
+  function ssStopUp(){
+    const v=$('#ssUpVideo');
+    try{ v.pause(); }catch(e){}
+    v.onloadedmetadata=v.onloadeddata=v.onseeked=v.ontimeupdate=v.onplay=v.onpause=v.onended=null;
+    v.removeAttribute('src'); try{ v.load(); }catch(e){}
+    v.hidden=true;
+    $('#ssVideoCtl').hidden=true;
+    const c=$('#ssCanvas'); c.hidden=true;
+    $('#ssEmptyUp').hidden=false;
+    share.upType=null;
+    ssSetUpButtons(false);
+    if(share.upUrl){ try{ URL.revokeObjectURL(share.upUrl); }catch(e){} share.upUrl=null; }
+  }
+  function ssLoadFile(file){
+    if(!file) return;
+    const isVid=file.type.indexOf('video')===0;
+    const isImg=file.type.indexOf('image')===0;
+    if(!isVid&&!isImg){ $('#ssUpStatus').textContent='영상 또는 이미지 파일만 올릴 수 있어요.'; return; }
+    ssStopUp();
+    share.upUrl=URL.createObjectURL(file);
+    const c=$('#ssCanvas'), v=$('#ssUpVideo');
+    if(isImg){
+      share.upType='image';
+      $('#ssEmptyUp').hidden=true;
+      $('#ssUpStatus').textContent='스크린샷 불러오는 중…';
+      const img=new Image();
+      img.onload=()=>{
+        if(share.upType!=='image') return;
+        if(!ssDrawToCanvas(img,c)){ $('#ssUpStatus').textContent='이미지를 화면에 그리지 못했어요. 다른 파일로 다시 시도해 주세요.'; return; }
+        c.hidden=false;
+        ssSetUpButtons(true);
+        $('#ssUpStatus').textContent='스크린샷 준비 완료 · '+img.naturalWidth+'×'+img.naturalHeight+' · “현재 프레임 캡처/저장/복사”를 쓸 수 있어요.';
+      };
+      img.onerror=()=>{ $('#ssUpStatus').textContent='이미지를 열지 못했어요. 다른 파일로 다시 시도해 주세요.'; };
+      img.src=share.upUrl;
+    } else {
+      share.upType='video';
+      $('#ssEmptyUp').hidden=true;
+      $('#ssVideoCtl').hidden=false;
+      v.hidden=false;
+      $('#ssPlay').textContent='▶ 재생';
+      $('#ssSeek').value=0; $('#ssSeek').max=0; $('#ssTime').textContent='0:00 / 0:00';
+      $('#ssUpStatus').textContent='영상 불러오는 중…';
+      v.onloadedmetadata=()=>{
+        const dur=isFinite(v.duration)?v.duration:0;
+        $('#ssSeek').max=dur||0;
+        $('#ssTime').textContent='0:00 / '+ssFmtTime(dur);
+      };
+      v.onloadeddata=()=>{
+        $('#ssUpStatus').textContent='영상 준비 완료 · '+(v.videoWidth||'?')+'×'+(v.videoHeight||'?')+' · 재생하거나 위치를 옮겨 프레임을 보세요.';
+        ssSetUpButtons(!!v.videoWidth);
+      };
+      v.onseeked=()=>{
+        $('#ssSeek').value=v.currentTime||0;
+        $('#ssTime').textContent=ssFmtTime(v.currentTime)+' / '+ssFmtTime(v.duration);
+        ssSetUpButtons(!!v.videoWidth);
+      };
+      v.ontimeupdate=()=>{
+        if(!v.paused){ $('#ssSeek').value=v.currentTime||0; $('#ssTime').textContent=ssFmtTime(v.currentTime)+' / '+ssFmtTime(v.duration); }
+      };
+      v.onplay=()=>{ $('#ssPlay').textContent='⏸ 일시정지'; };
+      v.onpause=()=>{
+        $('#ssPlay').textContent='▶ 재생';
+        $('#ssSeek').value=v.currentTime||0;
+        $('#ssTime').textContent=ssFmtTime(v.currentTime)+' / '+ssFmtTime(v.duration);
+      };
+      v.onended=()=>{ $('#ssPlay').textContent='▶ 재생'; };
+      v.src=share.upUrl;
+      try{ v.load(); }catch(e){}
+    }
+  }
+
+  function ssCurrentFrameCanvas(){
+    const c=$('#ssCanvas'), v=$('#ssUpVideo');
+    if(share.upType==='image'){ return (c.hidden||!c.width)?null:c; }
+    if(share.upType==='video'&&v.videoWidth){ const t=document.createElement('canvas'); return ssDrawToCanvas(v,t)?t:null; }
+    return null;
+  }
+  function ssCaptureCurrent(){
+    const fc=ssCurrentFrameCanvas();
+    if(!fc){ $('#ssUpStatus').textContent='캡처할 프레임이 아직 없어요. 영상·스샷을 올리고 잠시 기다려 주세요.'; return; }
+    const v=$('#ssUpVideo');
+    const label=share.upType==='video'?('영상 '+ssFmtTime(v.currentTime)):'스크린샷';
+    ssAddCapture(fc.toDataURL('image/jpeg',0.9), label);
+    $('#ssUpStatus').textContent='현재 프레임을 캡처했어요 — 아래 “캡처한 프레임”에 담겼어요.';
+  }
+  function ssDownloadCanvas(canvas, name){
+    if(!canvas) return;
+    try{
+      canvas.toBlob(blob=>{
+        if(!blob) return;
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url; a.download=name||('imjinwar-frame-'+ssStamp()+'.png');
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>{ try{ URL.revokeObjectURL(url); }catch(e){} }, 4000);
+      }, 'image/png');
+    }catch(e){}
+  }
+  function ssDownloadCurrent(){
+    const fc=ssCurrentFrameCanvas(); if(!fc) return;
+    ssDownloadCanvas(fc, 'imjinwar-frame-'+ssStamp()+'.png');
+    $('#ssUpStatus').textContent='현재 프레임을 PNG 파일로 저장했어요.';
+  }
+  function ssCopyCanvas(canvas, okMsg){
+    if(!canvas) return;
+    if(!navigator.clipboard||typeof ClipboardItem==='undefined'||!navigator.clipboard.write){
+      $('#ssUpStatus').textContent='이 브라우저에서는 이미지 복사가 지원되지 않아요. “저장” 버튼으로 파일로 받아 주세요.';
+      return;
+    }
+    try{
+      canvas.toBlob(async blob=>{
+        if(!blob) return;
+        try{
+          await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+          $('#ssUpStatus').textContent=okMsg||'현재 프레임을 클립보드에 이미지로 복사했어요.';
+        }catch(err){
+          $('#ssUpStatus').textContent='클립보드 복사가 막혔어요(브라우저 권한). “저장” 버튼으로 파일로 받아 주세요.';
+        }
+      }, 'image/png');
+    }catch(e){
+      $('#ssUpStatus').textContent='클립보드 복사가 막혔어요. “저장” 버튼으로 파일로 받아 주세요.';
+    }
+  }
+  function ssCopyCurrent(){ ssCopyCanvas(ssCurrentFrameCanvas()); }
+
+  function ssAddCapture(dataUrl, label){
+    share.seq++;
+    share.captures.unshift({id:share.seq, url:dataUrl, label:label||'', at:ssStamp()});
+    if(share.captures.length>18) share.captures.length=18;
+    ssRenderCaptures();
+  }
+  function ssRenderCaptures(){
+    const box=$('#ssThumbs'), list=share.captures;
+    box.innerHTML=list.map(c=>`<div class="ss-thumb">
+      <img src="${c.url}" alt="캡처한 프레임 ${esc(c.label||'')}" data-ssview="${c.id}">
+      <div class="ss-cap">${esc(c.label||'캡처')} · ${esc(c.at)}</div>
+      <div class="ss-th-acts">
+        <button class="btn" data-ssdl="${c.id}">저장</button>
+        <button class="btn" data-sscp="${c.id}">복사</button>
+        <button class="btn" data-ssrm="${c.id}">삭제</button>
+      </div>
+    </div>`).join('');
+    $('#ssThumbEmpty').hidden=list.length>0;
+    $('#ssClearCaps').hidden=list.length===0;
+  }
+  function ssViewCapture(id){
+    const c=share.captures.find(x=>x.id===id); if(!c) return;
+    openSheet(`<h2 style="margin:8px 0 6px">캡처한 프레임</h2><div class="sub" style="margin-bottom:8px">${esc(c.label||'캡처')} · ${esc(c.at)}</div><img src="${c.url}" alt="캡처한 프레임" style="display:block;width:100%;height:auto;border-radius:12px"><div class="fld" style="margin-top:10px"><button class="btn key" data-close="1">닫기</button></div>`);
+  }
+  function ssDataUrlToCanvas(url){
+    return new Promise(resolve=>{
+      const img=new Image();
+      img.onload=()=>{ const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight; try{ c.getContext('2d').drawImage(img,0,0); resolve(c); }catch(e){ resolve(null); } };
+      img.onerror=()=>resolve(null);
+      img.src=url;
+    });
+  }
+  function ssDownloadDataUrl(url, name){
+    try{ const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  }
+
+  function ssRenderPriceList(){
+    const q=share.priceQ.trim().toLowerCase();
+    const list=q? items.filter(it=>it.n.toLowerCase().indexOf(q)>=0) : items.filter(it=>isOver(it.n));
+    const show=list.slice(0,30);
+    $('#ssPriceList').innerHTML=show.length? show.map(it=>{
+      const ov=isOver(it.n);
+      const sv=store.get('price:'+it.n);
+      const base=it.p;
+      return `<div class="ss-price-row">
+        ${icoHtml(it.k,'ic')}
+        <div class="nm">${esc(it.n)}<div class="cur">${esc(it.c||'')} · 기본 ${base==null?'시세 없음':fmt(base,2)}${ov?' · <b style="color:var(--amber)">수정됨</b>':''}</div></div>
+        <input type="number" inputmode="decimal" step="any" min="0" placeholder="${base==null?'':base}" data-ssprice="${esc(it.n)}" value="${sv==null?'':esc(sv)}" aria-label="${esc(it.n)} 시세">
+        ${ov?`<button class="btn" data-ssreset="${esc(it.n)}">초기화</button>`:''}
+      </div>`;
+    }).join('') : (q? '<div class="empty">검색 결과가 없어요.</div>' : '<div class="empty">아직 고친 시세가 없어요. 위 검색창에 아이템 이름을 넣어 찾아 보세요.</div>');
+    const ovCount=items.filter(it=>isOver(it.n)).length;
+    $('#ssPriceCount').textContent = q ? ('검색 결과 '+commaStr(list.length)+'종'+(list.length>30?' 중 30종 표시':'')) : (ovCount? ('지금 고친 시세 '+commaStr(ovCount)+'종 — 고친 품목만 보여요.') : '수정 중인 시세 없음');
+  }
+
+  function ssInitShare(){
+    $('#ssStart').addEventListener('click', ssStartShare);
+    $('#ssStop').addEventListener('click', ssStopShare);
+    $('#ssGrab').addEventListener('click', ssGrabLive);
+    $('#ssFile').addEventListener('change', e=>{ const f=e.target.files&&e.target.files[0]; if(f) ssLoadFile(f); e.target.value=''; });
+    $('#ssPlay').addEventListener('click', ()=>{ const v=$('#ssUpVideo'); if(v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause(); });
+    $('#ssSeek').addEventListener('input', e=>{ const v=$('#ssUpVideo'); if(!isFinite(v.duration)||!v.duration) return; try{ v.currentTime=Math.min(v.duration, Math.max(0, parseFloat(e.target.value)||0)); }catch(err){} });
+    $('#ssCapture').addEventListener('click', ssCaptureCurrent);
+    $('#ssDownload').addEventListener('click', ssDownloadCurrent);
+    $('#ssCopy').addEventListener('click', ssCopyCurrent);
+    $('#ssClearCaps').addEventListener('click', ()=>{ share.captures=[]; ssRenderCaptures(); });
+    $('#ssThumbs').addEventListener('click', e=>{
+      const t=e.target.closest('[data-ssdl],[data-sscp],[data-ssrm],img[data-ssview]'); if(!t) return;
+      if(t.dataset.ssview!=null){ ssViewCapture(+t.dataset.ssview); return; }
+      const id=+(t.dataset.ssdl||t.dataset.sscp||t.dataset.ssrm);
+      const c=share.captures.find(x=>x.id===id); if(!c) return;
+      if(t.dataset.ssdl){ ssDownloadDataUrl(c.url, 'imjinwar-capture-'+c.at+'-'+c.id+'.jpg'); return; }
+      if(t.dataset.sscp){ ssDataUrlToCanvas(c.url).then(canvas=>{ if(canvas) ssCopyCanvas(canvas, '캡처한 프레임을 클립보드에 이미지로 복사했어요.'); }); return; }
+      if(t.dataset.ssrm){ share.captures=share.captures.filter(x=>x.id!==id); ssRenderCaptures(); return; }
+    });
+    $('#ssPriceSearch').addEventListener('input', e=>{ share.priceQ=e.target.value; ssRenderPriceList(); });
+    $('#ssPriceList').addEventListener('change', e=>{
+      const t=e.target; if(!t.dataset.ssprice) return;
+      const n=t.dataset.ssprice; const v=parseFloat(t.value);
+      if(t.value.trim()===''||!isFinite(v)||v<0){ store.del('price:'+n); }
+      else store.set('price:'+n, String(v));
+      refreshAll();
+      ssRenderPriceList();
+    });
+    $('#ssPriceList').addEventListener('click', e=>{
+      const t=e.target.closest('[data-ssreset]'); if(!t) return;
+      store.del('price:'+t.dataset.ssreset);
+      refreshAll();
+      ssRenderPriceList();
+    });
+    ssRenderPriceList();
+    ssRenderCaptures();
+  }
   /* =================== EVENTS =================== */
   document.addEventListener('click',e=>{
     const t=e.target.closest('button,a'); if(!t) return;
@@ -1115,6 +1482,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     setTab(state.tab);
     renderMatList();
     refreshAll();
+    ssInitShare();
     if(!state.showMat){ $('#matList').hidden=true; }
   }
   init();
