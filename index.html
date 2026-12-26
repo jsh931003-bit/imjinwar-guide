@@ -235,6 +235,23 @@ input[type=file].search{padding:10px 12px;height:auto}
 .ss-price-row input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .ss-price-row .btn{min-height:40px;padding:0 9px;font-size:12px;border-radius:10px;flex:0 0 auto}
 #ssSeek{accent-color:var(--accent)}
+/* 장수 조각 자동 인식 v2 Beta */
+.scan-row{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.scan-row:last-child{border-bottom:0}
+.scan-row .ic{width:36px;height:36px;border-radius:10px;flex:0 0 auto}
+.scan-row .scan-chk{display:flex;align-items:center;justify-content:center;min-width:32px;min-height:44px;flex:0 0 auto}
+.scan-row .scan-chk input{width:20px;height:20px;accent-color:var(--accent)}
+.scan-row .scan-mid{flex:1 1 140px;min-width:0;font-size:13.5px;font-weight:700;line-height:1.25}
+.scan-row .scan-mid .cur{font-size:11.5px;font-weight:500;color:var(--quiet);margin-top:2px}
+.scan-row .scan-pricewrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.scan-row .scan-pricewrap input{width:92px;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 8px;text-align:right;font-size:13.5px;font-weight:700;color:var(--text)}
+.scan-row .scan-pricewrap input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.scan-row .scan-diff{font-size:11px;color:var(--quiet);text-align:right}
+.scan-row .scan-diff .badge{min-height:20px;padding:0 7px;font-size:11px}
+.scan-pools{display:flex;flex-wrap:wrap;gap:6px}
+.scan-pools .btn{min-height:40px;padding:0 10px;font-size:12.5px;border-radius:10px;background:var(--fill)}
+.scan-pools .btn.key{background:var(--key)}
+.scan-src{font-size:12px;color:var(--quiet);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -419,6 +436,30 @@ input[type=file].search{padding:10px 12px;height:auto}
         <p class="sub" id="ssThumbEmpty">캡처한 프레임이 없어요. 프레임을 캡처하면 여기에 쌓여요.</p>
       </div>
 
+      <div class="card" id="scanCard">
+        <div class="rowline"><h2 style="margin:0">🧩 장수 조각 자동 인식</h2><span class="badge calc">v2 Beta</span></div>
+        <p class="sub" style="margin:4px 0 0">거래소 <b>청옥석 교환</b> 목록 화면에서 카드 아이콘을 사이트 시트(<b>sheets/s0~s5.webp</b>)와 대조해 아이템을 찾고, 아이콘 옆 <b>청옥석 시세 숫자</b>를 OCR로 읽어요. 아이콘 대조·OCR 모두 <b>이 브라우저 안에서만</b> 돌고 화면은 어디에도 올라가지 않아요. OCR 엔진(Tesseract.js)만 처음 스캔할 때 한 번 내려받아요.</p>
+        <div class="fld scan-pools" id="scanPools" role="group" aria-label="아이콘 대조 대상">
+          <button class="btn" type="button" data-scanpool="admiral" aria-pressed="false">장수 조각 (32종)</button>
+          <button class="btn" type="button" data-scanpool="shard46" aria-pressed="false">장수 + 병기·함선 조각 (46종)</button>
+          <button class="btn" type="button" data-scanpool="all" aria-pressed="false">거래소 전체 (362종)</button>
+        </div>
+        <div class="fld">
+          <button class="btn key" id="scanRun" type="button">자동 인식 실행</button>
+          <button class="btn" id="scanLive" type="button">실시간 화면 공유에서 바로 스캔</button>
+        </div>
+        <p class="sub" id="scanStatus" aria-live="polite">아직 인식 전이에요. 위 “화면 녹화 영상 · 스샷 업로드”로 거래소 “청옥석 교환” 목록 스크린샷을 올리거나 “화면 공유 시작”을 켠 뒤 <b>자동 인식 실행</b>을 눌러 주세요.</p>
+        <div id="scanResultWrap" hidden>
+          <div class="rowline" style="margin-top:10px"><h3 style="margin:0">인식 결과</h3><span class="sub" id="scanMeta"></span></div>
+          <div id="scanResults"></div>
+          <div class="fld">
+            <button class="btn key" id="scanApply" type="button">선택 항목 시세 반영</button>
+            <button class="btn" id="scanClear" type="button">결과 지우기</button>
+          </div>
+        </div>
+        <p class="note">🧪 Beta 안내: 스크린샷(2048×970) 기준으로 맞춘 거래소 <b>2열 카드 목록</b>용이에요. PC 창모드에서 게임 화면 둘레에 여백이 크면 거래소 창이 꽉 차게 공유하거나 스샷을 쓰면 인식률이 높아요. 아이콘이 비슷한 품목(예: 강근환·수리공구 단계)과 OCR 소수점은 틀릴 수 있으니 <b>표의 이름·시세를 꼭 확인하고</b> 필요하면 표에서 고친 뒤 반영해 주세요. 신뢰도가 낮은 카드와 숫자를 못 읽은 카드는 자동으로 걸러지거나 “확인 필요”로 표시돼요.</p>
+      </div>
+
       <div class="card">
         <h2>💎 시세 바로 고치기 <span class="badge calc">간단 v1</span></h2>
         <p class="sub" style="margin:0 0 8px">공유 화면을 보면서 바뀐 <b>청옥석 최저가</b>를 바로 적으면 <b>제작 효율 랭킹 334종</b>이 즉시 다시 계산돼요. 고친 값은 지금처럼 이 브라우저(localStorage)에 저장돼요.</p>
@@ -427,10 +468,6 @@ input[type=file].search{padding:10px 12px;height:auto}
         <p class="sub" id="ssPriceCount" style="margin:4px 0 0"></p>
       </div>
 
-      <div class="card">
-        <h2>🤖 자동 아이콘 · OCR 인식</h2>
-        <p class="sub" style="margin:0">다음 단계예요 — 지금은 캡처한 화면을 보며 <b>시세 바로 고치기</b>로 직접 입력하는 v1 Beta예요. 자동 아이콘 매칭 · OCR은 현재 화면 해상도(스크린샷 · 녹화 화질)를 확인한 뒤 사이트 안에 연결할 예정이에요. 외부 서버·CDN 없이 이 브라우저에서만 동작해요.</p>
-      </div>
     </section>
   </main>
 </div>
@@ -1134,7 +1171,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
   }
 
   /* =================== TAB6: 화면 공유 =================== */
-  const share={stream:null, upUrl:null, upType:null, captures:[], seq:0, priceQ:''};
+  const share={stream:null, upUrl:null, upType:null, captures:[], seq:0, priceQ:'', srcImg:null};
 
   function ssFmtTime(t){
     if(!isFinite(t)||t<0) t=0;
@@ -1209,6 +1246,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     $('#ssVideoCtl').hidden=true;
     const c=$('#ssCanvas'); c.hidden=true;
     $('#ssEmptyUp').hidden=false;
+    share.srcImg=null;
     share.upType=null;
     ssSetUpButtons(false);
     if(share.upUrl){ try{ URL.revokeObjectURL(share.upUrl); }catch(e){} share.upUrl=null; }
@@ -1228,6 +1266,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
       const img=new Image();
       img.onload=()=>{
         if(share.upType!=='image') return;
+        share.srcImg=img;
         if(!ssDrawToCanvas(img,c)){ $('#ssUpStatus').textContent='이미지를 화면에 그리지 못했어요. 다른 파일로 다시 시도해 주세요.'; return; }
         c.hidden=false;
         ssSetUpButtons(true);
@@ -1418,7 +1457,451 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     });
     ssRenderPriceList();
     ssRenderCaptures();
+    scanInit();
   }
+
+  /* =================== TAB6-B: 장수 조각 자동 인식 (v2 Beta) =================== */
+  const scan={pool:'admiral', busy:false, results:[], seq:0, sheets:null, sheetP:null, tplCache:{}, worker:null, tessP:null, srcLabel:'', det:null};
+  const SCAN_TS=24;
+  const SCAN_POOL={
+    admiral:{label:'장수 조각 (32종)', min:78, names:new Set(recipes.filter(r=>r.grp==='장수 조각').map(r=>r.n))},
+    shard46:{label:'장수 + 병기·함선 조각 (46종)', min:82, names:new Set(recipes.filter(r=>r.grp==='장수 조각'||r.grp==='병기·함선 조각').map(r=>r.n))},
+    all:{label:'거래소 전체 (362종)', min:76, names:null}
+  };
+  function scanPoolList(key){
+    const P=SCAN_POOL[key];
+    return items.filter(it=>it.k!=null && (!P.names || P.names.has(it.n)));
+  }
+  function scanTick(){ return new Promise(r=>setTimeout(r, 0)); }
+  function scanSetStatus(msg, isErr){
+    const el=$('#scanStatus'); if(!el) return;
+    el.textContent=msg;
+    el.style.color=isErr?'var(--neg)':'';
+  }
+  function scanSyncPoolButtons(){
+    $$('#scanPools [data-scanpool]').forEach(b=>{ const on=b.dataset.scanpool===scan.pool; b.classList.toggle('key', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+  }
+  function scanSetPool(key){
+    if(!SCAN_POOL[key] || scan.busy) return;
+    scan.pool=key; scanSyncPoolButtons();
+    if(scan.results.length) scanSetStatus('대상 풀을 “'+SCAN_POOL[key].label+'”(으)로 바꿨어요. 같은 화면을 다시 스캔하려면 “자동 인식 실행”을 눌러 주세요.');
+    else scanSetStatus('대상 풀: '+SCAN_POOL[key].label+' — 이제 “자동 인식 실행”을 눌러 주세요.');
+  }
+  function scanLoadSheets(){
+    if(scan.sheets) return Promise.resolve(scan.sheets);
+    if(scan.sheetP) return scan.sheetP;
+    scan.sheetP=new Promise((resolve,reject)=>{
+      const imgs=new Array(6); let left=6, done=false;
+      for(let i=0;i<6;i++){
+        const im=new Image();
+        im.onload=()=>{ imgs[i]=im; if(--left===0 && !done){ done=true; scan.sheets=imgs; resolve(imgs); } };
+        im.onerror=()=>{ if(!done){ done=true; scan.sheetP=null; reject(new Error('아이콘 시트(sheets/s0~s5.webp)를 불러오지 못했어요.')); } };
+        im.src='sheets/s'+i+'.webp';
+      }
+    });
+    return scan.sheetP;
+  }
+  function scanTemplates(key){
+    if(scan.tplCache[key]) return scan.tplCache[key];
+    const list=scanPoolList(key), N=list.length, D=SCAN_TS*SCAN_TS*3;
+    const V=new Float32Array(N*D);
+    const c=document.createElement('canvas'); c.width=SCAN_TS; c.height=SCAN_TS;
+    const cx=c.getContext('2d',{willReadFrequently:true});
+    for(let i=0;i<N;i++){
+      const k=list[i].k, sh=Math.floor(k/100), cc=k%10, rr=Math.floor((k%100)/10);
+      cx.fillStyle='rgb(211,212,217)'; cx.fillRect(0,0,SCAN_TS,SCAN_TS);
+      cx.imageSmoothingEnabled=true; cx.imageSmoothingQuality='high';
+      cx.drawImage(scan.sheets[sh], cc*96, rr*96, 96, 96, 0, 0, SCAN_TS, SCAN_TS);
+      const d=cx.getImageData(0,0,SCAN_TS,SCAN_TS).data;
+      const off=i*D; let mean=0;
+      for(let p=0;p<SCAN_TS*SCAN_TS;p++){ const q=p*4; V[off+p*3]=d[q]; V[off+p*3+1]=d[q+1]; V[off+p*3+2]=d[q+2]; mean+=d[q]+d[q+1]+d[q+2]; }
+      mean/=D; let norm=0;
+      for(let j=0;j<D;j++){ const v=V[off+j]-mean; V[off+j]=v; norm+=v*v; }
+      norm=Math.sqrt(norm)||1;
+      for(let j=0;j<D;j++) V[off+j]/=norm;
+    }
+    const t={list:list, V:V, D:D};
+    scan.tplCache[key]=t; return t;
+  }
+  /* 거래소 2열 카드 목록 찾기: 밝은 패널 bbox → 청옥석(청록) 아이콘 덩어리 → 카드 앵커 */
+  function scanDetect(src){
+    const W=src.width, H=src.height;
+    const data=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data;
+    const step=Math.max(1, Math.round(W/800));
+    const ww=Math.floor(W/step), wh=Math.floor(H/step);
+    if(ww<60||wh<60) return null;
+    const bright=new Uint8Array(ww*wh);
+    for(let iy=0; iy<wh; iy++){
+      const y=iy*step;
+      for(let ix=0; ix<ww; ix++){
+        const p=(y*W + ix*step)*4;
+        const L=0.299*data[p]+0.587*data[p+1]+0.114*data[p+2];
+        bright[iy*ww+ix]= L>160?1:0;
+      }
+    }
+    let y0=-1, y1=-1;
+    for(let iy=0; iy<wh; iy++){
+      let c=0; const ro=iy*ww;
+      for(let ix=0; ix<ww; ix++) c+=bright[ro+ix];
+      if(c/ww>0.25){ if(y0<0) y0=iy; y1=iy; }
+    }
+    if(y0<0 || (y1-y0)<wh*0.2) return null;
+    let x0=-1, x1=-1;
+    const rh=y1-y0+1;
+    for(let ix=0; ix<ww; ix++){
+      let c=0;
+      for(let iy=y0; iy<=y1; iy++) c+=bright[iy*ww+ix];
+      if(c/rh>0.25){ if(x0<0) x0=ix; x1=ix; }
+    }
+    if(x0<0 || (x1-x0)<ww*0.2) return null;
+    const pws=x1-x0+1, phs=y1-y0+1;
+    const px=x0*step, py=y0*step, pw=pws*step, ph=phs*step;
+    // 청옥석(청록) 마스크 + 연결요소
+    const mask=new Uint8Array(pws*phs);
+    for(let iy=0; iy<phs; iy++){
+      const y=(y0+iy)*step;
+      for(let ix=0; ix<pws; ix++){
+        const p=(y*W + (x0+ix)*step)*4;
+        const r=data[p], g=data[p+1], b=data[p+2];
+        if(g>100 && b>110 && (b-r)>12 && (g-r)>5) mask[iy*pws+ix]=1;
+      }
+    }
+    const lab=new Int32Array(pws*phs); const stack=[]; const blobs=[];
+    for(let i=0;i<pws*phs;i++){
+      if(!mask[i]||lab[i]) continue;
+      let bx0=pws, bx1=0, by0=phs, by1=0, area=0, sx=0, sy=0;
+      stack.length=0; stack.push(i); lab[i]=1;
+      while(stack.length){
+        const q=stack.pop(); const qx=q%pws, qy=(q-qx)/pws;
+        area++; sx+=qx; sy+=qy;
+        if(qx<bx0) bx0=qx; if(qx>bx1) bx1=qx; if(qy<by0) by0=qy; if(qy>by1) by1=qy;
+        for(let dy=-1; dy<=1; dy++) for(let dx=-1; dx<=1; dx++){
+          if(!dx&&!dy) continue;
+          const nx=qx+dx, ny=qy+dy;
+          if(nx<0||ny<0||nx>=pws||ny>=phs) continue;
+          const ni=ny*pws+nx;
+          if(mask[ni]&&!lab[ni]){ lab[ni]=1; stack.push(ni); }
+        }
+      }
+      blobs.push({bw:bx1-bx0+1, bh:by1-by0+1, area:area, cx:sx/area, cy:sy/area});
+    }
+    const anchors=[];
+    for(const b of blobs){
+      const cw=b.bw/pws, asp=b.bh/Math.max(1,b.bw);
+      if(cw<0.012 || cw>0.034) continue;
+      if(asp<0.7 || asp>1.4) continue;
+      if(b.area < 0.25*b.bw*b.bh) continue;
+      const cxr=b.cx/pws, cyr=b.cy/phs;
+      let col=-1;
+      if(cxr>=0.44 && cxr<=0.535) col=0;
+      else if(cxr>=0.825 && cxr<=0.92) col=1;
+      if(col<0) continue;
+      if(cyr<0.25 || cyr>1.02) continue;
+      const jx=px+cxr*pw, jy=py+cyr*ph;
+      if(jy+18*(ph/887) > py+ph+2) continue;     // 아래가 잘린 카드 제외
+      anchors.push({col:col, jx:jx, jy:jy, ry:cyr});
+    }
+    anchors.sort((a,b)=>a.col-b.col || a.jy-b.jy);
+    const ded=[];
+    for(const a of anchors){
+      const prev=ded.length? ded[ded.length-1]: null;
+      if(prev && prev.col===a.col && Math.abs(prev.jy-a.jy)<0.03*ph) continue;
+      ded.push(a);
+    }
+    // 행 묶기
+    ded.sort((a,b)=>a.jy-b.jy);
+    const rows=[];
+    for(const a of ded){
+      const r = rows.length? rows[rows.length-1]: null;
+      if(r && Math.abs(a.jy - r[0].jy) < 0.05*ph) r.push(a);
+      else rows.push([a]);
+    }
+    const out=[];
+    for(const r of rows){ r.sort((a,b)=>a.col-b.col); for(const a of r) out.push(a); }
+    return {panel:{x:px,y:py,w:pw,h:ph}, anchors:out};
+  }
+  /* 아이콘 대조: 청옥석 앵커 기준 세로 148px 띠(24×H)에서 24×24 창을 미끄러뜨리며 NCC 최댓값 */
+  function scanMatchAnchor(src, a, panel, tpl){
+    const sx=panel.w/1614, sy=panel.h/887;
+    const rx=a.jx-453*sx, ry=a.jy-108*sy, rw=101*sx, rh=148*sy;
+    const CW=SCAN_TS, CH=Math.max(SCAN_TS, Math.round(CW*rh/rw));
+    const c=document.createElement('canvas'); c.width=CW; c.height=CH;
+    const cx=c.getContext('2d',{willReadFrequently:true});
+    cx.imageSmoothingEnabled=true; cx.imageSmoothingQuality='high';
+    cx.drawImage(src, rx, ry, rw, rh, 0, 0, CW, CH);
+    const d=cx.getImageData(0,0,CW,CH).data;
+    const D=tpl.D, V=tpl.V, N=tpl.list.length;
+    const w=new Float32Array(D);
+    let best=-2, bi=-1, bdy=0;
+    for(let dy=0; dy<=CH-SCAN_TS; dy++){
+      let mean=0, k=0;
+      for(let yy=0; yy<SCAN_TS; yy++){
+        const ro=(dy+yy)*CW*4;
+        for(let xx=0; xx<SCAN_TS; xx++){
+          const q=ro+xx*4;
+          const r=d[q], g=d[q+1], b=d[q+2];
+          w[k++]=r; w[k++]=g; w[k++]=b; mean+=r+g+b;
+        }
+      }
+      mean/=D; let norm=0;
+      for(let j=0;j<D;j++){ const v=w[j]-mean; w[j]=v; norm+=v*v; }
+      const inv=1/(Math.sqrt(norm)||1);
+      for(let t=0; t<N; t++){
+        const off=t*D; let s=0;
+        for(let j=0;j<D;j++) s+=V[off+j]*w[j];
+        s*=inv;
+        if(s>best){ best=s; bi=t; bdy=dy; }
+      }
+    }
+    return {score:best*100, item:tpl.list[bi], dy:bdy};
+  }
+  function scanEnsureTesseract(){
+    if(scan.tessP) return scan.tessP;
+    scan.tessP=new Promise((resolve,reject)=>{
+      const boot=()=>{
+        if(!window.Tesseract){ scan.tessP=null; reject(new Error('OCR 라이브러리(Tesseract.js)를 불러오지 못했어요.')); return; }
+        try{
+          Promise.resolve(Tesseract.createWorker('eng', 1, { logger: m=>{ if(m && m.status && m.progress!=null) scanSetStatus('OCR 엔진 준비 중… '+m.status+' '+Math.round(m.progress*100)+'%'); } }))
+            .then(async w=>{
+              await w.setParameters({ tessedit_char_whitelist:'0123456789.', tessedit_pageseg_mode:'7', preserve_interword_spaces:'0' });
+              scan.worker=w; resolve(w);
+            })
+            .catch(err=>{ scan.tessP=null; reject(err); });
+        }catch(err){ scan.tessP=null; reject(err); }
+      };
+      if(window.Tesseract){ boot(); return; }
+      scanSetStatus('OCR 엔진(Tesseract.js)을 처음 한 번만 내려받는 중…');
+      const s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      s.async=true;
+      s.onload=boot;
+      s.onerror=()=>{ scan.tessP=null; reject(new Error('OCR 라이브러리(Tesseract.js)를 내려받지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')); };
+      document.head.appendChild(s);
+    });
+    return scan.tessP;
+  }
+  function scanOcrCanvas(src, a, panel, trimPx, thr){
+    const sx=panel.w/1614, sy=panel.h/887;
+    const x0=a.jx+15*sx, y0=a.jy-18*sy, w=128*sx, h=38*sy;
+    const scale=2, trim=trimPx*sx*scale;
+    const tw=Math.round(w*scale), th=Math.round(h*scale);
+    const c=document.createElement('canvas'); c.width=tw; c.height=th;
+    const cx=c.getContext('2d',{willReadFrequently:true});
+    cx.fillStyle='#fff'; cx.fillRect(0,0,tw,th);
+    cx.imageSmoothingEnabled=true; cx.imageSmoothingQuality='high';
+    const sw=128*sx - trimPx*sx;
+    cx.drawImage(src, x0+trimPx*sx, y0, sw, h, trim, 0, sw*scale, th);
+    const id=cx.getImageData(0,0,tw,th), d=id.data;
+    for(let i=0;i<d.length;i+=4){ const L=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; const v=L<thr?0:255; d[i]=d[i+1]=d[i+2]=v; }
+    cx.putImageData(id,0,0);
+    return c;
+  }
+  function scanParsePrice(txt){
+    if(!txt) return null;
+    const s=String(txt).replace(/[^0-9.]/g,'');
+    if(!/^\d+(\.\d+)?$/.test(s)) return null;
+    const v=parseFloat(s);
+    if(!isFinite(v)||v<0||v>1e8) return null;
+    return v;
+  }
+  function scanReconcile(t0, t5){
+    // 두 전처리(원본/왼쪽 5px 정리) OCR 결과를 맞춰 본다. 둘이 같으면 그대로, 한쪽만 생긴 인공물만 바로잡는다.
+    const v0=scanParsePrice(t0), v5=scanParsePrice(t5);
+    if(v0!=null && v5!=null && Math.abs(v0-v5)<1e-9) return {price:v0, agree:true};
+    if(t0 && t0.charAt(0)==='1' && t0.length>1 && v5!=null){      // 청옥석 아이콘 가장자리가 '1'로 읽힌 경우
+      const s=scanParsePrice(t0.slice(1));
+      if(s!=null && Math.abs(s-v5)<1e-9) return {price:v5, agree:true};
+    }
+    if(v0!=null && v5!=null && Math.abs(v5-v0*10)<1e-6) return {price:v0, agree:true};   // 5px 정리본에서 소수점이 빠진 경우
+    if(v0!=null && v5!=null && Math.abs(v0-v5*10)<1e-6) return {price:v5, agree:true};
+    if(v5!=null) return {price:v5, agree:false};
+    if(v0!=null) return {price:v0, agree:false};
+    return {price:null, agree:false};
+  }
+  async function scanOcrPrice(worker, src, a, panel){
+    const r0=await worker.recognize(scanOcrCanvas(src, a, panel, 0, 125));
+    const t0=((r0&&r0.data&&r0.data.text)||'').replace(/\s+/g,'');
+    const r5=await worker.recognize(scanOcrCanvas(src, a, panel, 5, 125));
+    const t5=((r5&&r5.data&&r5.data.text)||'').replace(/\s+/g,'');
+    const r=scanReconcile(t0, t5);
+    return {price:r.price, agree:r.agree, raw0:t0, raw5:t5};
+  }
+  function scanSource(kind){
+    // kind: 'any' → 업로드 스샷/영상 우선, 없으면 실시간 공유
+    const v=$('#ssUpVideo');
+    if(kind!=='live'){
+      if(share.upType==='image' && share.srcImg && share.srcImg.naturalWidth){
+        const im=share.srcImg, c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight;
+        c.getContext('2d').drawImage(im,0,0);
+        return {canvas:c, label:'업로드한 스크린샷'};
+      }
+      if(share.upType==='video' && v && v.videoWidth){
+        const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
+        c.getContext('2d').drawImage(v,0,0);
+        return {canvas:c, label:'업로드한 영상 프레임'};
+      }
+    }
+    const lv=$('#ssVideo');
+    if(share.stream && lv && lv.videoWidth){
+      const c=document.createElement('canvas'); c.width=lv.videoWidth; c.height=lv.videoHeight;
+      c.getContext('2d').drawImage(lv,0,0);
+      return {canvas:c, label:'실시간 화면 공유'};
+    }
+    return null;
+  }
+  function scanSetBusy(on){
+    scan.busy=on;
+    const ids=['scanRun','scanLive','scanApply','scanClear'];
+    ids.forEach(id=>{ const b=$('#'+id); if(b) b.disabled=on; });
+  }
+  async function scanExecute(kind){
+    if(scan.busy) return;
+    const src=scanSource(kind);
+    if(!src){
+      scanSetStatus(kind==='live'
+        ? '공유 중인 화면이 없어요. 위 “화면 공유 시작”으로 게임 창을 고르거나, 스샷을 올린 뒤 “자동 인식 실행”을 눌러 주세요.'
+        : '스캔할 화면이 없어요. “화면 녹화 영상 · 스샷 업로드”로 거래소 스크린샷을 올리거나 “화면 공유 시작”을 먼저 눌러 주세요.', true);
+      return;
+    }
+    scanSetBusy(true);
+    scan.results=[]; scan.srcLabel=src.label;
+    scanRenderResults();
+    try{
+      scanSetStatus('아이콘 시트(sheets/s0~s5) 불러오는 중…');
+      await scanLoadSheets();
+      await scanTick();
+      const tpl=scanTemplates(scan.pool);
+      const P=SCAN_POOL[scan.pool];
+      scanSetStatus('거래소 “청옥석 교환” 목록 찾는 중…');
+      await scanTick();
+      const det=scanDetect(src.canvas);
+      if(!det || !det.anchors.length){
+        scanSetStatus('거래소 목록을 찾지 못했어요. 거래소 “청옥석 교환” 탭의 2열 카드 목록이 화면에 꽉 차게 나온 스크린샷(또는 공유 화면)으로 다시 시도해 주세요.', true);
+        return;
+      }
+      scan.det=det;
+      const matched=[];
+      for(let i=0;i<det.anchors.length;i++){
+        scanSetStatus('아이콘 대조 중… '+(i+1)+'/'+det.anchors.length);
+        await scanTick();
+        const m=scanMatchAnchor(src.canvas, det.anchors[i], det.panel, tpl);
+        if(m.item && m.score>=P.min) matched.push({anchor:det.anchors[i], item:m.item, score:m.score});
+      }
+      if(!matched.length){
+        scanSetStatus('신뢰도 기준(≥'+P.min+'%)을 넘는 카드가 없었어요. 카드 '+det.anchors.length+'장을 찾았지만 대상 풀('+P.label+')에서 일치하는 아이콘이 없어요. “장수 + 병기·함선 조각(46종)”이나 “거래소 전체(362종)”로 바꿔 다시 시도해 보세요.', true);
+        return;
+      }
+      let ocrErr=null;
+      try{
+        scanSetStatus('OCR 엔진 준비 중…');
+        const worker=await scanEnsureTesseract();
+        for(let i=0;i<matched.length;i++){
+          scanSetStatus('시세 숫자 OCR… '+(i+1)+'/'+matched.length+' · '+matched[i].item.n);
+          await scanTick();
+          const ocr=await scanOcrPrice(worker, src.canvas, matched[i].anchor, det.panel);
+          matched[i].price=ocr.price; matched[i].agree=ocr.agree; matched[i].raw0=ocr.raw0; matched[i].raw5=ocr.raw5;
+        }
+      }catch(err){
+        ocrErr=err;
+        matched.forEach(m=>{ m.price=null; m.agree=false; m.raw0=''; m.raw5=''; });
+      }
+      scan.results=matched.map(r=>{
+        const it=r.item; const cur=rawP(it.n);
+        const price=(r.price!=null)?r.price:null;
+        return {item:it, score:r.score, price:price, agree:!!r.agree, raw0:r.raw0||'', raw5:r.raw5||'', checked:(price!=null && !!r.agree), base:(it.p!=null?it.p:null), cur:cur};
+      });
+      scanRenderResults();
+      const okN=scan.results.filter(r=>r.price!=null).length;
+      const flagN=scan.results.filter(r=>r.price!=null && !r.agree).length;
+      const failN=scan.results.filter(r=>r.price==null).length;
+      if(ocrErr){
+        scanSetStatus('아이콘 '+matched.length+'장은 찾았는데 OCR을 못 했어요: '+(ocrErr.message||'오류')+' — 아래 표에서 시세를 직접 적어 반영할 수 있어요.', true);
+      } else {
+        scanSetStatus('카드 '+matched.length+'장 인식 · 시세 읽기 성공 '+okN+'장'+(flagN?' (확인 필요 '+flagN+'장)':'')+(failN?' · 읽기 실패 '+failN+'장':'')+' — 표를 확인하고 “선택 항목 시세 반영”을 눌러 주세요.', flagN||failN);
+      }
+    }catch(err){
+      scanSetStatus('자동 인식 중 오류: '+((err&&err.message)||err), true);
+    }finally{
+      scanSetBusy(false);
+    }
+  }
+  function scanDiffHtml(r){
+    if(r.price==null) return '<span class="badge bad">확인 필요</span>';
+    if(r.cur==null) return '<span class="badge edit">신규 시세</span>';
+    const d=r.price - r.cur;
+    if(Math.abs(d)<1e-9) return '<span class="sub">변동 없음</span>';
+    const pct=r.cur!==0 ? (d/r.cur*100) : null;
+    return '<span class="badge '+(d>0?'edit':'good')+'">'+(d>0?'+':'')+fmt(d,2)+(pct!=null?(' ('+(pct>0?'+':'')+fmt(pct,1)+'%)'):'')+'</span>';
+  }
+  function scanRenderResults(){
+    const wrap=$('#scanResultWrap'), box=$('#scanResults'), meta=$('#scanMeta');
+    if(!wrap||!box) return;
+    if(!scan.results.length){ wrap.hidden=true; box.innerHTML=''; if(meta) meta.textContent=''; return; }
+    wrap.hidden=false;
+    if(meta) meta.textContent=scan.results.length+'장 · '+SCAN_POOL[scan.pool].label;
+    box.innerHTML=scan.results.map((r,i)=>{
+      const curTxt=(r.cur==null)? '기존 시세 없음' : ('기존 '+fmt(r.cur,2));
+      const ocrTxt=(r.raw0||r.raw5)? ('OCR 원문: "'+(r.raw0||'')+'" / "'+(r.raw5||'')+'"') : '';
+      const flag = (r.price!=null && !r.agree) ? ' · <b style="color:var(--amber)">확인 필요</b>' : '';
+      return '<div class="scan-row" data-si="'+i+'">'+
+        '<label class="scan-chk"><input type="checkbox" data-sicheck="'+i+'"'+(r.checked?' checked':'')+' aria-label="'+esc(r.item.n)+' 선택"></label>'+
+        icoHtml(r.item.k,'ic')+
+        '<div class="scan-mid"><div class="nm">'+esc(r.item.n)+'</div><div class="cur">신뢰도 '+Math.round(r.score)+'%'+flag+' · '+esc(curTxt)+'</div></div>'+
+        '<div class="scan-pricewrap"><input type="text" inputmode="decimal" data-siprice="'+i+'" value="'+(r.price==null?'':esc(String(r.price)))+'" placeholder="읽기 실패" aria-label="'+esc(r.item.n)+' 감지 시세" title="'+esc(ocrTxt)+'"><div class="scan-diff">'+scanDiffHtml(r)+'</div></div>'+
+      '</div>';
+    }).join('');
+  }
+  function scanApplySelected(){
+    if(scan.busy) return;
+    let n=0; const names=[];
+    scan.results.forEach(r=>{
+      if(!r.checked) return;
+      if(r.price==null || !isFinite(r.price) || r.price<0) return;
+      store.set('price:'+r.item.n, String(r.price));
+      n++; names.push(r.item.n);
+    });
+    if(!n){ scanSetStatus('반영할 항목이 없어요. 표에서 시세를 확인하고 체크(☑)해 주세요.', true); return; }
+    scan.results.forEach(r=>{ r.cur=rawP(r.item.n); });
+    refreshAll(); ssRenderPriceList(); scanRenderResults();
+    scanSetStatus('선택한 '+n+'종 시세를 localStorage에 반영했어요 — 랭킹 334종을 다시 계산했어요. ('+names.slice(0,3).join(', ')+(n>3?' 외 '+(n-3)+'종':'')+')');
+  }
+  function scanInit(){
+    scanSyncPoolButtons();
+    const pools=$('#scanPools');
+    if(pools) pools.addEventListener('click', e=>{
+      const b=e.target.closest('[data-scanpool]'); if(!b) return;
+      scanSetPool(b.dataset.scanpool);
+    });
+    const run=$('#scanRun'); if(run) run.addEventListener('click', ()=>scanExecute('any'));
+    const live=$('#scanLive'); if(live) live.addEventListener('click', ()=>scanExecute('live'));
+    const apply=$('#scanApply'); if(apply) apply.addEventListener('click', scanApplySelected);
+    const clr=$('#scanClear'); if(clr) clr.addEventListener('click', ()=>{ scan.results=[]; scanRenderResults(); scanSetStatus('인식 결과를 지웠어요.'); });
+    const box=$('#scanResults');
+    if(box){
+      box.addEventListener('change', e=>{
+        const t=e.target;
+        if(t.dataset.sicheck!=null){ const i=+t.dataset.sicheck; if(scan.results[i]) scan.results[i].checked=!!t.checked; return; }
+        if(t.dataset.siprice!=null){
+          const i=+t.dataset.siprice, r=scan.results[i]; if(!r) return;
+          const v=parseFloat(String(t.value).replace(/,/g,'').trim());
+          r.price=(t.value.trim()===''||!isFinite(v)||v<0)?null:v;
+          if(r.price!=null) r.checked=true;
+          scanRenderResults();
+        }
+      });
+      box.addEventListener('input', e=>{
+        const t=e.target;
+        if(t.dataset.siprice!=null){
+          const i=+t.dataset.siprice, r=scan.results[i]; if(!r) return;
+          const v=parseFloat(String(t.value).replace(/,/g,'').trim());
+          r.price=(t.value.trim()===''||!isFinite(v)||v<0)?null:v;
+          const d=t.parentNode.querySelector('.scan-diff');
+          if(d) d.innerHTML=scanDiffHtml(r);
+        }
+      });
+    }
+  }
+
   /* =================== EVENTS =================== */
   document.addEventListener('click',e=>{
     const t=e.target.closest('button,a'); if(!t) return;
