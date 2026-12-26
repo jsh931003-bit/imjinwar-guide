@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>임진왜란 공략 보드 · 제작·거래소</title>
+<style>
+:root{
+  --ground:#F2EEE2; --card:#FBF9F2; --fill:#E9E3D2;
+  --text:#1C1A14; --quiet:#5E5849; --faint:#857E6D;
+  --key:#21443C; --on-key:#FBF9F2;
+  --accent:#186B5E; --neg:#A33A28; --amber:#855607;
+  --line:rgba(28,26,20,.10);
+  --r-card:20px; --r-fill:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101312; --card:#1A1F1D; --fill:#242B28;
+    --text:#EFECE1; --quiet:#A9B0A5; --faint:#7E857B;
+    --key:#DDE8DE; --on-key:#101312;
+    --accent:#5FC7B2; --neg:#F08874; --amber:#E3B45C;
+    --line:rgba(239,236,225,.12);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+.ico{display:inline-block;flex:0 0 auto;background-repeat:no-repeat;background-image:var(--bg);background-size:1000% 1000%;background-position:calc(var(--cx) * 100% / 9) calc(var(--cy) * 100% / 9)}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  font-size:15px; line-height:1.45;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+img{display:block}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom))}
+@media (min-width:820px){ .wrap{max-width:1040px} }
+
+/* header */
+.top{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.hd h1{margin:0;font-family:Hahmlet, Pretendard, serif;font-size:26px;line-height:1.15;letter-spacing:-.01em;font-weight:800;text-wrap:balance}
+.hd .sub{margin:4px 0 0;font-size:13px;color:var(--quiet)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--fill);border-radius:999px;padding:4px 6px}
+.segbtn{min-height:44px;padding:0 12px;border-radius:999px;font-size:13px;color:var(--quiet);transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
+.segbtn:active{transform:scale(.97)}
+.segbtn.on{background:var(--key);color:var(--on-key);font-weight:700}
+.seg input{width:64px;min-height:40px;border-radius:999px;border:0;background:var(--card);padding:0 10px;text-align:right;font-size:13px}
+.seg input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.krw{font-size:13px;color:var(--quiet);display:flex;align-items:center;gap:6px}
+.krw input{width:84px;min-height:40px;border-radius:999px;border:0;background:var(--fill);padding:0 10px;text-align:right;font-size:13px}
+.krw input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.capnote{margin:0;font-size:12.5px;color:var(--quiet)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:0 -2px 8px;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
+.tabs button:active{transform:scale(.97)}
+.tabs button.on{background:var(--key);color:var(--on-key)}
+
+.tab{display:none}
+.tab.on{display:block}
+h2{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 6px}
+.card{background:var(--card);border-radius:var(--r-card);padding:14px 14px 12px;margin-bottom:12px}
+.sub{font-size:12.5px;color:var(--quiet)}
+.rowline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* chips */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chips.subchips{margin-top:6px}
+.chip{flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--key);color:var(--on-key)}
+
+/* controls row */
+.ctrlrow{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+@media(min-width:760px){ .ctrlrow{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:12px} .ctrlrow .chips{flex:1} .ctrlrow select{width:270px;flex:0 0 auto} }
+select{appearance:none;-webkit-appearance:none;min-height:44px;border:0;border-radius:12px;background:var(--fill) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235E5849' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center;padding:0 34px 0 12px;font:inherit;font-size:14px;font-weight:600;color:var(--text);width:100%}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.search{display:block;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--fill);padding:0 12px;font-size:14px}
+.search::placeholder{color:var(--quiet);opacity:.85}
+.search:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* rank cards */
+.summary{font-size:13px;color:var(--quiet);margin:0 0 10px}
+.summary b{color:var(--text)}
+.rlist{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){ .rlist{grid-template-columns:1fr 1fr} }
+.rcard{display:block;width:100%;text-align:left;background:var(--card);border-radius:var(--r-card);padding:12px 14px 12px;transition:transform .12s ease-out}
+.rcard:active{transform:scale(.985)}
+.rcard .topline{display:flex;gap:10px;align-items:center}
+.rcard .ic{width:56px;height:56px;border-radius:14px}
+.rcard .nm{font-weight:700;font-size:15.5px;line-height:1.2}
+.rcard .meta{font-size:12.5px;color:var(--quiet);margin-top:2px}
+.rcard .right{margin-left:auto;text-align:right;flex:0 0 auto}
+.rcard .big{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.rcard .big.pos{color:var(--accent)}
+.rcard .big.neg{color:var(--neg)}
+.rcard .big.zero{color:var(--text)}
+.rcard .unit{font-size:12px;color:var(--quiet)}
+.rcard .flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700}
+.badge.good{background:var(--accent);color:var(--card)}
+.badge.bad{background:var(--fill);color:var(--quiet)}
+.badge.calc{background:var(--fill);color:var(--quiet)}
+.badge.edit{background:var(--amber);color:var(--card)}
+@media (prefers-color-scheme: dark){ .badge.good,.badge.edit{color:#101312} }
+.badge.gr{background:var(--fill);color:var(--text);gap:5px}
+.badge.gr i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rcard .line3{font-size:12.5px;color:var(--quiet);margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.rcard .line3 b{color:var(--text);font-weight:600}
+
+/* recipe list (tab2) */
+.rows{display:flex;flex-direction:column}
+.rrow{display:flex;gap:10px;align-items:center;min-height:56px;padding:7px 0;width:100%;text-align:left;background:none}
+.rrow:active{opacity:.75}
+.rrow .ic{width:44px;height:44px;border-radius:11px}
+.rrow .mid{min-width:0;flex:1}
+.rrow .nm{font-weight:700;font-size:14.5px;line-height:1.25}
+.rrow .meta{font-size:12.5px;color:var(--quiet);margin-top:2px}
+.rrow .rt{text-align:right;flex:0 0 auto;font-size:14px;font-weight:700}
+.rrow .rt small{display:block;font-weight:500;color:var(--quiet);font-size:12px}
+.ing-icons{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.ing-icons .ic{width:24px;height:24px;border-radius:7px}
+.ing-icons .lbl{font-size:11.5px;color:var(--quiet);align-self:center;margin-right:4px}
+
+/* material editor */
+.matgrid{display:grid;grid-template-columns:1fr;gap:4px;margin-top:8px}
+@media(min-width:700px){ .matgrid{grid-template-columns:1fr 1fr;column-gap:18px} }
+.matrow{display:flex;align-items:center;gap:8px;min-height:48px}
+.matrow .ic{width:32px;height:32px;border-radius:9px}
+.matrow .mn{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.matrow input{width:104px;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 9px;text-align:right;font-size:13.5px;font-weight:600}
+.matrow input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:700;color:var(--text);transition:transform .12s ease-out}
+.btn:active{transform:scale(.97)}
+.btn.key{background:var(--key);color:var(--on-key)}
+.btn.wide{width:100%}
+
+/* can make */
+.mklist{display:flex;flex-direction:column}
+.mkrow{display:flex;align-items:center;gap:10px;min-height:56px;padding:7px 0}
+.mkrow .ic{width:44px;height:44px;border-radius:11px}
+.mkrow .mid{flex:1;min-width:0}
+.mkrow .nm{font-weight:700;font-size:14.5px}
+.mkrow .meta{font-size:12.5px;color:var(--quiet)}
+.mkrow .rt{text-align:right;font-weight:800;font-size:15px}
+.mkrow .rt small{display:block;font-weight:500;color:var(--quiet);font-size:12px}
+.empty{padding:10px 0;font-size:13.5px;color:var(--quiet)}
+
+/* market rows */
+.mrow{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:7px 0;text-align:left}
+.mrow:active{opacity:.75}
+.mrow .ic{width:40px;height:40px;border-radius:10px}
+.mrow .mid{flex:1;min-width:0}
+.mrow .nm{font-size:14px;font-weight:600;line-height:1.25}
+.mrow .meta{font-size:12px;color:var(--quiet);margin-top:2px}
+.mrow .pr{text-align:right;flex:0 0 auto;font-size:14.5px;font-weight:800}
+.mrow .pr small{display:block;font-weight:500;color:var(--quiet);font-size:11.5px}
+.mrow .pr.over{color:var(--amber)}
+
+/* sheet */
+.sheetback{position:fixed;inset:0;background:rgba(10,12,10,.45);opacity:0;pointer-events:none;transition:opacity .18s ease-out;z-index:40}
+.sheetback.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgb(0 0 0 / .18);max-height:88vh;overflow-y:auto;transform:translateY(105%);transition:transform .2s ease-out;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet.on{transform:translateY(0)}
+@media(min-width:820px){ .sheet{left:50%;right:auto;width:680px;transform:translate(-50%,105%);border-radius:22px;bottom:24px;max-height:84vh} .sheet.on{transform:translate(-50%,0)} }
+.sheet .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:999px;background:var(--fill);font-size:16px;line-height:44px;text-align:center}
+.sheet .sh-head{display:flex;gap:12px;align-items:center;margin:2px 0 10px}
+.sheet .sh-head .ic{width:72px;height:72px;border-radius:16px}
+.sheet .sh-head h2{margin:0;font-size:19px}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kvr{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.kvr .k{color:var(--quiet);font-size:13px}
+.kvr .v{font-weight:700;text-align:right}
+.kvr.big .v{font-size:22px;letter-spacing:-.02em}
+.kvr .v.pos{color:var(--accent)}
+.kvr .v.neg{color:var(--neg)}
+.fld{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--quiet);margin:8px 0 0;flex-wrap:wrap}
+.fld input{width:110px;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 10px;text-align:right;font-size:14px;font-weight:700;color:var(--text)}
+.fld input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tree{margin-top:6px}
+.tnode{display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 0}
+.tnode .tic{width:40px;height:40px;border-radius:10px}
+.tnode .tmid{flex:1;min-width:0}
+.tnode .tnm{font-size:14px;font-weight:600}
+.tnode .tsub{font-size:12px;color:var(--quiet)}
+.tnode .tq{flex:0 0 auto;font-size:13px;font-weight:700;text-align:right}
+.tnode .tq input{width:84px;min-height:44px;border:0;border-radius:9px;background:var(--fill);padding:0 8px;text-align:right;font-size:13px;font-weight:700;color:var(--text)}
+.tnode.child{margin-left:18px;border-left:none;padding-left:0}
+.tnode.child .tic{width:30px;height:30px;border-radius:8px}
+.tnode.child .tnm{font-size:13px;font-weight:600;color:var(--quiet)}
+.tnode.child .tnm b{color:var(--text)}
+.tnode.child .tq{font-size:12.5px;color:var(--quiet);font-weight:600}
+.sect{margin-top:14px}
+.sect h3{font-size:14px;color:var(--quiet);font-weight:700;margin-bottom:2px}
+.note{font-size:12.5px;color:var(--quiet);margin-top:8px;line-height:1.5}
+
+/* mine tab */
+.ph{border-radius:var(--r-fill);background:var(--fill);padding:12px 14px;font-size:13.5px;color:var(--quiet)}
+.ph b{color:var(--text)}
+a.promptlink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;background:var(--key);color:var(--on-key);font-weight:700;font-size:14.5px;text-decoration:none;margin-top:4px}
+a.promptlink:active{transform:scale(.98)}
+details.foot{margin-top:6px}
+details.foot summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--quiet);cursor:pointer}
+details.foot ul{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--quiet);line-height:1.65}
+.hr{height:1px;background:var(--line);margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="hd">
+      <h1>임진왜란 공략 보드</h1>
+      <p class="sub">제조 레시피 334종(소모품 51 · 무기 42 · 방어구 41 · 병기 34 · 함선 35 · 장수·성장 22 · 장수 조각 32 · 병기·함선 조각 14 · 재료 가공 31 · 재화 7 · 증서 22 · 상자 3) · 거래소 시세 362종 · 실제 아이템 아이콘</p>
+    </div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="재료 조달 기준">
+        <button class="segbtn" data-matmode="buy">재료 구매(100%)</button>
+        <button class="segbtn" data-matmode="gather" id="gatherBtn">직접 채집(기회비용 70%)</button>
+      </div>
+      <div class="seg" role="group" aria-label="판매 수수료">
+        <button class="segbtn" data-fee="30">수수료 30%</button>
+        <button class="segbtn" data-fee="20">20%</button>
+        <button class="segbtn" data-fee="custom">직접</button>
+        <input id="feeIn" type="number" inputmode="decimal" min="0" max="95" step="1" placeholder="%" aria-label="직접 수수료 (%)">
+      </div>
+      <label class="krw">청옥석 1만 = <input id="krwIn" type="number" inputmode="numeric" aria-label="청옥석 1만당 원화"> 원</label>
+    </div>
+    <p class="capnote" id="capNote"></p>
+  </header>
+
+  <nav class="tabs" aria-label="화면 선택">
+    <button data-tab="rank" class="on">🏆 제작 효율 랭킹</button>
+    <button data-tab="recipe">🧺 제작 레시피 &amp; 보유 재료</button>
+    <button data-tab="market">💎 거래소 시세판</button>
+    <button data-tab="jangsu">🎖️ 장수 정보</button>
+    <button data-tab="mine">📋 내 보유·확장</button>
+  </nav>
+
+  <main>
+    <section class="tab on" id="tab-rank" aria-label="제작 효율 랭킹">
+      <div class="ctrlrow">
+        <div style="min-width:0">
+          <div class="chips" id="rankGroups"></div>
+          <div class="chips subchips" id="rankSubs"></div>
+        </div>
+        <select id="sortSel" aria-label="정렬 기준">
+          <option value="net">순수익 높은 순 (시세 없는 품목은 원가순)</option>
+          <option value="cost">제작 원가 낮은 순</option>
+          <option value="roi">수익률(%)</option>
+          <option value="perui">의욕 1당 청옥석 수익</option>
+          <option value="perhr">시간당 수익</option>
+        </select>
+      </div>
+      <p class="summary" id="rankSummary"></p>
+      <div class="rlist" id="rankList"></div>
+    </section>
+
+    <section class="tab" id="tab-recipe" aria-label="제작 레시피와 보유 재료">
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">보유 재료</h2><span class="sub" id="matCount"></span></div>
+        <p class="sub" style="margin:4px 0 0">보유 수량은 비워 두었어요(0). 직접 적으면 바로 저장되고, 나중에 보유템 스크린샷을 올리면 제가 채워 드릴게요.</p>
+        <button class="btn wide" id="matToggle" style="margin-top:8px">보유 재료 수정 펼치기</button>
+        <div class="matgrid" id="matList" hidden></div>
+      </div>
+      <div class="card">
+        <h2>지금 바로 만들 수 있는 품목</h2>
+        <div class="mklist" id="canMake"></div>
+      </div>
+      <div class="card">
+        <h2>추천 제작 조합</h2>
+        <p class="sub" style="margin:0 0 6px">보유 재료로 만들 수 있고, 순수익이 가장 큰 조합이에요.</p>
+        <div class="mklist" id="suggestList"></div>
+      </div>
+      <div class="card">
+        <h2>전체 레시피 <span id="recTitle"></span></h2>
+        <input class="search" id="recSearch" type="search" placeholder="레시피·재료 이름 검색" aria-label="레시피 검색">
+        <div class="chips" id="recGroups" style="margin:8px 0 0"></div>
+        <div class="chips subchips" id="recSubs"></div>
+        <div class="rows" id="recList" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-market" aria-label="거래소 시세판">
+      <div class="card">
+        <input class="search" id="mktSearch" type="search" placeholder="아이템 이름 검색 (예: 쌀, 조각, 상자)" aria-label="거래소 아이템 검색">
+        <div class="chips" id="mktChips" style="margin:8px 0"></div>
+        <p class="sub" id="mktCount" style="margin:2px 0 0"></p>
+        <div class="rows" id="mktList"></div>
+        <button class="btn wide" id="mktMore" hidden></button>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-jangsu" aria-label="장수 정보">
+      <div class="card">
+        <h2>영웅 등급(보라) 성급 · 승급 필요 조각</h2>
+        <p class="sub" style="margin:0 0 6px">영웅 등급 장수 <b>전체 공통</b> 수치예요. 승급 화면에서 확인한 값만 담았어요.</p>
+        <div class="kv" id="jsSteps"></div>
+        <div class="note" id="jsStepsNote"></div>
+      </div>
+      <div class="card">
+        <h2>신화 등급 장수 조각 [II] 제작 환산</h2>
+        <p class="sub" style="margin:0 0 6px">[II] 레시피는 <b>Lv.55 영웅 장수 2명 + 은화 87.1만</b>을 써요. Lv.55 성급 1회(영웅 조각 1,500개 + 은화 15,000)를 바탕으로 필요한 조각 총량과 <b>거래소 시세 기준</b> 환산 원가를 계산했어요.</p>
+        <div class="kv" id="jsMyth"></div>
+        <div class="note" id="jsMythNote"></div>
+      </div>
+      <div class="card">
+        <h2>[II] 조합식이 있는 신화 등급 장수 조각</h2>
+        <div class="rows" id="jsMythList"></div>
+      </div>
+      <div class="card">
+        <h2>고유 장비 · 신화 통제사 이순신 제작 조건</h2>
+        <p class="sub" style="margin:0 0 6px">고유 장비 화면(2026-12-26 21:14)과 장수 승급 화면(21:15)에서 확인한 값만 담았어요. 청옥석 환산은 거래소 최저가 100% 기준이에요.</p>
+        <div class="kv" id="jsGohyu"></div>
+        <div class="note" id="jsGohyuNote"></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-mine" aria-label="내 보유와 확장">
+      <div class="card">
+        <h2>보유 장수</h2>
+        <div class="ph">아직 받은 자료가 없어요. <b>장수 스크린샷</b>을 올려 주면 이름·등급·레벨을 여기에 정리해 드릴게요.</div>
+      </div>
+      <div class="card">
+        <h2>보유 아이템</h2>
+        <div class="ph">보유 수량은 앱에 고정으로 넣어 두지 않아요. <b>보유템 스크린샷</b>을 올려 주면 갖고 있는 재료·장비를 정리해서, 만들 수 있는 것과 효율적인 제작 순서를 계산해 드릴게요.</div>
+      </div>
+      <div class="card">
+        <h2>사냥터 · 채집지 드롭표</h2>
+        <div class="ph">아직 받은 자료가 없어요. <b>사냥터·채집지 화면</b>을 올려 주면 어떤 재료를 어디서 얻는지 표로 정리해 드릴게요.</div>
+      </div>
+      <div class="card">
+        <h2>다음에 올려 주면 채워지는 것</h2>
+        <div class="ph">
+          · 보유 장수 (이름·레벨·스킬)<br>
+          · 보유 아이템 (재료·조각·상자 등 — 보유템 화면)<br>
+          · 사냥터/채집지 드롭표<br>
+          · 제조 화면의 <b>필요 의욕·소요 시간</b>이 보이는 화면 (지금 스크린샷에는 없어요)
+        </div>
+        <a class="promptlink" href="prompt:임진왜란 공략 미니앱에 추가할 장수나 아이템 사진을 올릴게요.">📷 사진 추가 요청</a>
+      </div>
+      <details class="foot">
+        <summary>데이터 기준 · 한계 메모</summary>
+        <ul id="footNotes"></ul>
+      </details>
+    </section>
+  </main>
+</div>
+
+<div class="sheetback" id="sheetBack"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세">
+  <button class="x" id="sheetClose" aria-label="닫기">✕</button>
+  <div id="sheetBody"></div>
+</aside>
+
+<script>
+const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25 23:23~23:27","ccy":8408,"banner":"10% 보너스 적용중! · 28일 21:51:09","level":"제조 레벨 13 · 449,543 / 510,000","eCapture":"2026-12-26 01:19~01:24","bCapture":"2026-12-26 01:32~01:38","cCapture":"2026-12-26 15:35~15:44","tCapture":"2026-12-26 21:11~21:12","t2Capture":"2026-12-26 21:52","shopCapture":"2026-12-26 21:13","uCapture":"2026-12-26 21:14~21:17"},"items":[{"n":"통제사 이순신의 조각","c":"장수/병기/함선 조각","p":91.5,"s":214,"v":2,"k":0},{"n":"권율의 조각","c":"장수/병기/함선 조각","p":18.3,"s":48,"v":3032,"k":1},{"n":"고니시 유키나가의 조각","c":"장수/병기/함선 조각","p":18.3,"s":65,"v":6957,"k":2},{"n":"광해군의 조각","c":"장수/병기/함선 조각","p":18.3,"s":36,"v":1843,"k":3},{"n":"대완구의 조각","c":"장수/병기/함선 조각","p":54.8,"s":44,"v":900,"k":4},{"n":"구로다 나가마사의 조각","c":"장수/병기/함선 조각","p":18.3,"s":40,"v":10851,"k":5},{"n":"무사의 조각","c":"장수/병기/함선 조각","p":24,"s":18,"v":2446,"k":6},{"n":"류성룡의 조각","c":"장수/병기/함선 조각","p":18.3,"s":39,"v":561,"k":7},{"n":"이순신의 조각","c":"장수/병기/함선 조각","p":18.3,"s":55,"v":11220,"k":8},{"n":"화차의 조각","c":"장수/병기/함선 조각","p":54.8,"s":69,"v":3714,"k":9},{"n":"고바야카와 다카카게의 조각","c":"장수/병기/함선 조각","p":18.3,"s":53,"v":3115,"k":10},{"n":"귀갑차의 조각","c":"장수/병기/함선 조각","p":54.8,"s":70,"v":260,"k":11},{"n":"대철포의 조각","c":"장수/병기/함선 조각","p":54.8,"s":50,"v":5603,"k":12},{"n":"진린의 조각","c":"장수/병기/함선 조각","p":18.3,"s":43,"v":32,"k":13},{"n":"거북선의 조각","c":"장수/병기/함선 조각","p":91.3,"s":190,"v":497,"k":14},{"n":"이억기의 조각","c":"장수/병기/함선 조각","p":8.5,"s":8,"v":247,"k":15},{"n":"황진의 조각","c":"장수/병기/함선 조각","p":8.5,"s":7,"v":5475,"k":16},{"n":"이여송의 조각","c":"장수/병기/함선 조각","p":18.3,"s":50,"v":444,"k":17},{"n":"불랑기포의 조각","c":"장수/병기/함선 조각","p":54.8,"s":35,"v":5452,"k":18},{"n":"통제영 거북선의 조각","c":"장수/병기/함선 조각","p":365.4,"s":110,"v":0,"k":19},{"n":"권준의 조각","c":"장수/병기/함선 조각","p":8.5,"s":7,"v":5010,"k":20},{"n":"김응서의 조각","c":"장수/병기/함선 조각","p":8.5,"s":8,"v":1024,"k":21},{"n":"김덕령의 조각","c":"장수/병기/함선 조각","p":8.5,"s":9,"v":778,"k":22},{"n":"선거이의 조각","c":"장수/병기/함선 조각","p":8.5,"s":7,"v":3792,"k":23},{"n":"허준의 조각","c":"장수/병기/함선 조각","p":8.5,"s":24,"v":460,"k":24},{"n":"아사코의 조각","c":"장수/병기/함선 조각","p":8.5,"s":21,"v":6228,"k":25},{"n":"구루시마 미치후사의 조각","c":"장수/병기/함선 조각","p":8.5,"s":12,"v":1573,"k":26},{"n":"사명대사의 조각","c":"장수/병기/함선 조각","p":8.5,"s":11,"v":9213,"k":27},{"n":"신립의 조각","c":"장수/병기/함선 조각","p":8.5,"s":7,"v":168,"k":28},{"n":"게이테스 겐소의 조각","c":"장수/병기/함선 조각","p":8.5,"s":8,"v":225,"k":29},{"n":"사야가의 조각","c":"장수/병기/함선 조각","p":8.5,"s":3,"v":1773,"k":30},{"n":"우키타 히데이에의 조각","c":"장수/병기/함선 조각","p":8.5,"s":8,"v":1835,"k":31},{"n":"도도 다카토라의 조각","c":"장수/병기/함선 조각","p":8.5,"s":17,"v":14171,"k":32},{"n":"고바야카와 히데아키의 조각","c":"장수/병기/함선 조각","p":8.5,"s":9,"v":487,"k":33},{"n":"양호의 조각","c":"장수/병기/함선 조각","p":8.5,"s":7,"v":7682,"k":34},{"n":"양무영의 조각","c":"장수/병기/함선 조각","p":8.5,"s":13,"v":6723,"k":35},{"n":"아타케부네의 조각","c":"장수/병기/함선 조각","p":42.3,"s":38,"v":2418,"k":36},{"n":"시마즈 요시히로의 조각","c":"장수/병기/함선 조각","p":8.5,"s":5,"v":2573,"k":37},{"n":"구키 요시타카의 조각","c":"장수/병기/함선 조각","p":8.5,"s":16,"v":251,"k":38},{"n":"마귀의 조각","c":"장수/병기/함선 조각","p":8.5,"s":10,"v":3825,"k":39},{"n":"판옥선의 조각","c":"장수/병기/함선 조각","p":42.3,"s":48,"v":2658,"k":40},{"n":"세키부네의 조각","c":"장수/병기/함선 조각","p":42.3,"s":51,"v":1952,"k":41},{"n":"사선의 조각","c":"장수/병기/함선 조각","p":42.3,"s":57,"v":3475,"k":42},{"n":"수레의 조각","c":"장수/병기/함선 조각","p":7.6,"s":16,"v":4995,"k":43},{"n":"귀납의 조각","c":"장수/병기/함선 조각","p":4.3,"s":54,"v":55322,"k":44},{"n":"방독의 조각","c":"장수/병기/함선 조각","p":4.3,"s":56,"v":15419,"k":45},{"n":"금화","c":"이용권/정수/기타","p":70.2,"s":262,"v":173,"k":46},{"n":"카락선의 조각","c":"장수/병기/함선 조각","p":42.3,"s":52,"v":805,"k":47},{"n":"공성탑의 조각","c":"장수/병기/함선 조각","p":7.6,"s":6,"v":1495,"k":48},{"n":"금옥의 조각","c":"장수/병기/함선 조각","p":4.3,"s":69,"v":5067,"k":49},{"n":"은화","c":"이용권/정수/기타","p":186.7,"s":214,"v":294,"k":50},{"n":"상급 임명장","c":"이용권/정수/기타","p":359.97,"s":19,"v":45,"k":51},{"n":"연구서","c":"이용권/정수/기타","p":3.2,"s":430,"v":365463,"k":52},{"n":"혼천의","c":"이용권/정수/기타","p":809.9,"s":109,"v":52,"k":53},{"n":"장비 제련석","c":"이용권/정수/기타","p":9.7,"s":137,"v":13637,"k":54},{"n":"훈련도감 이용권","c":"이용권/정수/기타","p":25.98,"s":4,"v":56,"k":55},{"n":"전적비 이용권","c":"이용권/정수/기타","p":33.4,"s":18,"v":64,"k":56},{"n":"호롱불","c":"이용권/정수/기타","p":54.1,"s":195,"v":354,"k":57},{"n":"보물 제련석","c":"이용권/정수/기타","p":14.1,"s":32,"v":16978,"k":58},{"n":"결투장 이용권","c":"이용권/정수/기타","p":37.1,"s":11,"v":50,"k":59},{"n":"신수 소환 주문서","c":"이용권/정수/기타","p":54.9,"s":40,"v":1,"k":60},{"n":"통제영 이용권","c":"이용권/정수/기타","p":22.2,"s":7,"v":49,"k":61},{"n":"공방 이용권","c":"이용권/정수/기타","p":9.6,"s":10,"v":0,"k":62},{"n":"조선의 정수","c":"이용권/정수/기타","p":6.6,"s":34,"v":1558,"k":63},{"n":"명의 정수","c":"이용권/정수/기타","p":6.6,"s":87,"v":8580,"k":64},{"n":"함선의 정수","c":"이용권/정수/기타","p":33,"s":29,"v":2529,"k":65},{"n":"3급 공신교서","c":"이용권/정수/기타","p":4.4,"s":86,"v":10027,"k":66},{"n":"노동","c":"이용권/정수/기타","p":13.46,"s":99,"v":8190,"k":67},{"n":"일본의 정수","c":"이용권/정수/기타","p":6.6,"s":10,"v":1403,"k":68},{"n":"병기의 정수","c":"이용권/정수/기타","p":19.8,"s":109,"v":9311,"k":69},{"n":"무사의 정수","c":"이용권/정수/기타","p":28,"s":6,"v":7,"k":70},{"n":"다이묘의 증서","c":"이용권/정수/기타","p":10.9,"s":63,"v":24213,"k":71},{"n":"의욕(제조)","c":"완제품","p":232,"s":152,"v":162,"k":72},{"n":"카타나 조각","c":"장수/병기/함선 조각","p":54.5,"s":7,"v":517,"k":73},{"n":"무당 부채","c":"전리품","p":36,"s":10,"v":74,"k":74},{"n":"두목의 비밀 장부","c":"전리품","p":33.3,"s":31,"v":82,"k":75},{"n":"거대한 백호 발톱","c":"전리품","p":33.3,"s":39,"v":214,"k":76},{"n":"순간 이동 주문서","c":"이용권/정수/기타","p":1.1,"s":61,"v":4701,"k":77},{"n":"찢겨진 군기 조각","c":"전리품","p":30,"s":6,"v":279,"k":78},{"n":"주술 방울","c":"전리품","p":30,"s":45,"v":226,"k":79},{"n":"두목 인장 반지","c":"전리품","p":54,"s":9,"v":461,"k":80},{"n":"얼어붙은 정수","c":"이용권/정수/기타","p":48.37,"s":24,"v":339,"k":81},{"n":"금색 군바","c":"이용권/정수/기타","p":30,"s":65,"v":274,"k":82},{"n":"약탈한 주화","c":"전리품","p":94.46,"s":5,"v":27,"k":83},{"n":"불길한 기운의 곡옥","c":"전리품","p":50,"s":42,"v":85,"k":84},{"n":"소 목상","c":"전리품","p":14.17,"s":15,"v":12,"k":85},{"n":"토끼 목상","c":"전리품","p":16,"s":81,"v":29,"k":86},{"n":"도우란","c":"전리품","p":91.2,"s":4,"v":127,"k":87},{"n":"원혼의 정수","c":"이용권/정수/기타","p":50,"s":9,"v":157,"k":88},{"n":"잠망경","c":"전리품","p":50,"s":7,"v":0,"k":89},{"n":"호랑이 목상","c":"전리품","p":16,"s":104,"v":9,"k":90},{"n":"용 목상","c":"전리품","p":16,"s":59,"v":13,"k":91},{"n":"뱀 목상","c":"전리품","p":16,"s":40,"v":9,"k":92},{"n":"개 목상","c":"전리품","p":16,"s":18,"v":10,"k":93},{"n":"소 석상","c":"전리품","p":244.2,"s":7,"v":18,"k":94},{"n":"토끼 석상","c":"전리품","p":273.9,"s":61,"v":147,"k":95},{"n":"뱀 석상","c":"전리품","p":273.9,"s":39,"v":129,"k":96},{"n":"원숭이 목상","c":"전리품","p":16,"s":80,"v":8,"k":97},{"n":"돼지 목상","c":"전리품","p":16,"s":65,"v":19,"k":98},{"n":"호랑이 석상","c":"전리품","p":273.9,"s":91,"v":461,"k":99},{"n":"용 석상","c":"전리품","p":273.9,"s":46,"v":118,"k":100},{"n":"원숭이 석상","c":"전리품","p":273.9,"s":69,"v":100,"k":101},{"n":"개 석상","c":"전리품","p":273.9,"s":38,"v":0,"k":102},{"n":"순환의 고리 - 호랑이","c":"이용권/정수/기타","p":1492.8,"s":2,"v":14,"k":103},{"n":"순환의 고리 - 용","c":"이용권/정수/기타","p":1492.8,"s":3,"v":14,"k":104},{"n":"순환의 고리 - 개","c":"이용권/정수/기타","p":1492.8,"s":1,"v":22,"k":105},{"n":"천부인 - 인","c":"이용권/정수/기타","p":299.2,"s":76,"v":7,"k":106},{"n":"돼지 석상","c":"전리품","p":273.9,"s":164,"v":482,"k":107},{"n":"순환의 고리 - 토끼","c":"이용권/정수/기타","p":1492.8,"s":8,"v":90,"k":108},{"n":"순환의 고리 - 뱀","c":"이용권/정수/기타","p":1492.8,"s":45,"v":35,"k":109},{"n":"순환의 고리 - 돼지","c":"이용권/정수/기타","p":1492.8,"s":8,"v":76,"k":110},{"n":"천부인 - 토","c":"이용권/정수/기타","p":299.2,"s":243,"v":32,"k":111},{"n":"천부인 - 수","c":"이용권/정수/기타","p":299.2,"s":29,"v":0,"k":112},{"n":"천부인 - 금","c":"이용권/정수/기타","p":299.2,"s":121,"v":67,"k":113},{"n":"호랑이 수호수 상자","c":"자재 상자","p":null,"s":0,"v":0,"k":114},{"n":"보물 상자[4티어]","c":"자재 상자","p":311,"s":230,"v":73,"k":115},{"n":"일본 보물 상자 [4~5티어]","c":"자재 상자","p":5120,"s":221,"v":0,"k":116},{"n":"천부인 - 화","c":"이용권/정수/기타","p":299.2,"s":38,"v":1,"k":117},{"n":"천부인 - 목","c":"이용권/정수/기타","p":299.2,"s":123,"v":8,"k":118},{"n":"곰 수호수 상자","c":"자재 상자","p":null,"s":0,"v":0,"k":119},{"n":"보물 상자[5티어]","c":"자재 상자","p":1536,"s":214,"v":0,"k":120},{"n":"귀보살의 비밀 보따리 (확률)","c":"자재 상자","p":2658.1,"s":15,"v":0,"k":121},{"n":"수문장의 비밀 보따리 (확률)","c":"자재 상자","p":2658.1,"s":13,"v":0,"k":122},{"n":"우두머리의 비밀 보따리 (확률)","c":"자재 상자","p":2658.1,"s":6,"v":0,"k":123},{"n":"귀면 무사의 비밀 보따리 Lv.2","c":"자재 상자","p":null,"s":0,"v":0,"k":124},{"n":"함대장의 비밀 보따리 Lv.1","c":"자재 상자","p":4238.4,"s":4,"v":0,"k":125},{"n":"산중왕의 비밀 보따리 (확률)","c":"자재 상자","p":2658.1,"s":10,"v":0,"k":126},{"n":"귀면 무사의 비밀 보따리 Lv.1","c":"자재 상자","p":2825.6,"s":9,"v":0,"k":127},{"n":"귀면 무사의 비밀 보따리 Lv.3","c":"자재 상자","p":null,"s":0,"v":0,"k":128},{"n":"함대장의 비밀 보따리 Lv.2","c":"자재 상자","p":null,"s":0,"v":0,"k":129},{"n":"함대장의 비밀 보따리 Lv.3","c":"자재 상자","p":null,"s":0,"v":0,"k":130},{"n":"자연의 섭리","c":"이용권/정수/기타","p":10.9,"s":54,"v":11580,"k":131},{"n":"장인의 기억","c":"이용권/정수/기타","p":40,"s":16,"v":20,"k":132},{"n":"현무의 심장","c":"이용권/정수/기타","p":119.4,"s":2,"v":0,"k":133},{"n":"청룡의 비늘","c":"이용권/정수/기타","p":119.5,"s":1,"v":1,"k":134},{"n":"도둑의 기술","c":"이용권/정수/기타","p":10.9,"s":45,"v":13438,"k":135},{"n":"장수의 추억","c":"이용권/정수/기타","p":30.99,"s":30,"v":1523,"k":136},{"n":"조선공의 기억","c":"이용권/정수/기타","p":100,"s":50,"v":2000,"k":137},{"n":"주작의 깃털","c":"이용권/정수/기타","p":38.91,"s":41,"v":0,"k":138},{"n":"강근환[초급]","c":"완제품","p":24,"s":9,"v":0,"k":139},{"n":"강근환[중급]","c":"완제품","p":72,"s":11,"v":0,"k":140},{"n":"철갑환[초급]","c":"완제품","p":26.56,"s":3,"v":0,"k":141},{"n":"철갑환[상급]","c":"완제품","p":168,"s":6,"v":8,"k":142},{"n":"장수환[중급]","c":"완제품","p":100,"s":4,"v":0,"k":143},{"n":"진격단[초급]","c":"완제품","p":106.7,"s":1,"v":0,"k":144},{"n":"강근환[상급]","c":"완제품","p":580,"s":7,"v":0,"k":145},{"n":"철갑환[중급]","c":"완제품","p":72,"s":16,"v":20,"k":146},{"n":"장수환[초급]","c":"완제품","p":106.7,"s":1,"v":0,"k":147},{"n":"장수환[상급]","c":"완제품","p":168,"s":2,"v":3,"k":148},{"n":"진격단[중급]","c":"완제품","p":72,"s":5,"v":74,"k":149},{"n":"진격단[상급]","c":"완제품","p":168,"s":2,"v":2,"k":150},{"n":"유연고[중급]","c":"완제품","p":72,"s":21,"v":7,"k":151},{"n":"총명탕[초급]","c":"완제품","p":24,"s":7,"v":3,"k":152},{"n":"총명탕[상급]","c":"완제품","p":328.32,"s":3,"v":0,"k":153},{"n":"부귀탕[중급]","c":"완제품","p":72,"s":9,"v":133,"k":154},{"n":"유연고[초급]","c":"완제품","p":24,"s":4,"v":0,"k":155},{"n":"유연고[상급]","c":"완제품","p":533.47,"s":3,"v":0,"k":156},{"n":"총명탕[중급]","c":"완제품","p":72,"s":10,"v":0,"k":157},{"n":"부귀탕[초급]","c":"완제품","p":24,"s":6,"v":0,"k":158},{"n":"부귀탕[상급]","c":"완제품","p":291.96,"s":3,"v":2,"k":159},{"n":"주먹밥","c":"완제품","p":1,"s":29,"v":53362,"k":160},{"n":"3첩 반상","c":"완제품","p":2.6,"s":10,"v":57113,"k":161},{"n":"7첩 반상","c":"완제품","p":10.2,"s":18,"v":297,"k":162},{"n":"수리 목판","c":"완제품","p":2.3,"s":6,"v":114,"k":163},{"n":"2단 수리공구","c":"완제품","p":40,"s":1,"v":4102,"k":164},{"n":"찬합","c":"완제품","p":1.4,"s":12,"v":17757,"k":165},{"n":"5첩 반상","c":"완제품","p":4.7,"s":22,"v":371,"k":166},{"n":"가이세키","c":"완제품","p":33.8,"s":43,"v":1329,"k":167},{"n":"1단 수리공구","c":"완제품","p":3.3,"s":10,"v":11861,"k":168},{"n":"3단 수리공구","c":"완제품","p":65,"s":2,"v":531,"k":169},{"n":"4단 수리공구","c":"완제품","p":19.5,"s":8,"v":5289,"k":170},{"n":"조련의 달인","c":"이용권/정수/기타","p":317.1,"s":33,"v":270,"k":171},{"n":"병장도설(2권)","c":"이용권/정수/기타","p":6.8,"s":57,"v":8,"k":172},{"n":"병장도설(4권)","c":"이용권/정수/기타","p":90.8,"s":46,"v":160,"k":173},{"n":"경험의 서 (5만)","c":"이용권/정수/기타","p":68.1,"s":16,"v":0,"k":174},{"n":"5단 수리공구","c":"완제품","p":21.9,"s":21,"v":1647,"k":175},{"n":"병장도설(1권)","c":"이용권/정수/기타","p":2.7,"s":12,"v":15,"k":176},{"n":"병장도설(3권)","c":"이용권/정수/기타","p":20.4,"s":101,"v":2157,"k":177},{"n":"경험의 서 (1만)","c":"이용권/정수/기타","p":13.6,"s":9,"v":127,"k":178},{"n":"경험의 서 (10만)","c":"이용권/정수/기타","p":136.2,"s":17,"v":18,"k":179},{"n":"경험의 서 (30만)","c":"이용권/정수/기타","p":408.7,"s":34,"v":401,"k":180},{"n":"된장 미끼","c":"완제품","p":5.7,"s":9,"v":25559,"k":181},{"n":"누에 미끼","c":"완제품","p":82.2,"s":12,"v":9,"k":182},{"n":"초식 동물 사료(중급)","c":"완제품","p":95,"s":7,"v":6495,"k":183},{"n":"육식 동물 사료(초급)","c":"완제품","p":8.5,"s":21,"v":0,"k":184},{"n":"기본 미끼","c":"완제품","p":2.3,"s":5,"v":1,"k":185},{"n":"생선 미끼","c":"완제품","p":40,"s":4,"v":0,"k":186},{"n":"초식 동물 사료(초급)","c":"완제품","p":11,"s":21,"v":0,"k":187},{"n":"초식 동물 사료(고급)","c":"완제품","p":312.8,"s":4,"v":199,"k":188},{"n":"육식 동물 사료(중급)","c":"완제품","p":23.2,"s":40,"v":1947,"k":189},{"n":"육식 동물 사료(고급)","c":"완제품","p":444.51,"s":7,"v":283,"k":190},{"n":"요괴 사료(중급)","c":"완제품","p":62.6,"s":17,"v":1114,"k":191},{"n":"수문장의 투구","c":"전리품","p":120,"s":96,"v":0,"k":192},{"n":"함대장의 방패","c":"전리품","p":300,"s":7,"v":3,"k":193},{"n":"산중왕 발톱","c":"전리품","p":133.3,"s":57,"v":10,"k":194},{"n":"요괴 사료(초급)","c":"완제품","p":25,"s":5,"v":0,"k":195},{"n":"요괴 사료(고급)","c":"완제품","p":554.2,"s":3,"v":119,"k":196},{"n":"저주받은 귀면","c":"전리품","p":200,"s":36,"v":0,"k":197},{"n":"소환령","c":"전리품","p":120,"s":39,"v":3,"k":198},{"n":"불상의 파편","c":"전리품","p":133.3,"s":92,"v":18,"k":199},{"n":"녹용","c":"전리품","p":130,"s":26,"v":107,"k":200},{"n":"웅담","c":"전리품","p":71.39,"s":26,"v":47,"k":201},{"n":"호랑이 가죽","c":"전리품","p":67.2,"s":7,"v":17,"k":202},{"n":"박쥐 날개","c":"전리품","p":67.2,"s":21,"v":87,"k":203},{"n":"대장의 인장","c":"전리품","p":97.2,"s":9,"v":0,"k":204},{"n":"멧돼지 어금니","c":"전리품","p":67.2,"s":12,"v":2,"k":205},{"n":"늑대 가죽","c":"전리품","p":92.26,"s":23,"v":402,"k":206},{"n":"반짝이는 패물","c":"전리품","p":67.2,"s":13,"v":221,"k":207},{"n":"깃털","c":"전리품","p":67.2,"s":19,"v":190,"k":208},{"n":"두꺼운 장갑판","c":"전리품","p":67.2,"s":7,"v":6,"k":209},{"n":"용병 계약서","c":"전리품","p":67.2,"s":2,"v":1,"k":210},{"n":"항해일지","c":"전리품","p":22.23,"s":14,"v":48,"k":211},{"n":"화약","c":"전리품","p":14.9,"s":29,"v":1324,"k":212},{"n":"나침반","c":"전리품","p":14.9,"s":20,"v":1236,"k":213},{"n":"그물망","c":"전리품","p":29.9,"s":12,"v":11,"k":214},{"n":"말린 육포","c":"전리품","p":67.2,"s":7,"v":0,"k":215},{"n":"해도","c":"전리품","p":14.9,"s":9,"v":702,"k":216},{"n":"망원경","c":"전리품","p":14.9,"s":20,"v":32,"k":217},{"n":"고대의 청동솥","c":"전리품","p":29.9,"s":50,"v":13599,"k":218},{"n":"상급 은","c":"전리품","p":42.3,"s":15,"v":942,"k":219},{"n":"목화씨","c":"재료/광물","p":11.9,"s":7,"v":2420,"k":220},{"n":"도토리","c":"재료/광물","p":15.9,"s":7,"v":3604,"k":221},{"n":"집게발","c":"전리품","p":29.9,"s":7,"v":0,"k":222},{"n":"공세록","c":"전리품","p":664.42,"s":4,"v":0,"k":223},{"n":"홍패","c":"전리품","p":119.5,"s":61,"v":33,"k":224},{"n":"운철","c":"재료/광물","p":31.7,"s":22,"v":1277,"k":225},{"n":"서리태","c":"재료/광물","p":6.3,"s":6,"v":14,"k":226},{"n":"동력 장치","c":"전리품","p":29.9,"s":7,"v":0,"k":227},{"n":"공명첩","c":"전리품","p":238.9,"s":11,"v":10,"k":228},{"n":"부시","c":"재료/광물","p":119.5,"s":16,"v":20,"k":229},{"n":"인로","c":"재료/광물","p":119.5,"s":24,"v":139,"k":230},{"n":"토벌 칙서","c":"전리품","p":179.2,"s":9,"v":32,"k":231},{"n":"강철 압력관","c":"전리품","p":59.7,"s":9,"v":0,"k":232},{"n":"무기 자재(초급)","c":"자재 상자","p":5.5,"s":6,"v":2056,"k":233},{"n":"무기 자재(상급)","c":"자재 상자","p":null,"s":0,"v":0,"k":234},{"n":"피묻은 복면","c":"전리품","p":238.9,"s":7,"v":8,"k":235},{"n":"강철 이빨","c":"전리품","p":59.7,"s":7,"v":0,"k":236},{"n":"강철 귀박쇄","c":"전리품","p":80,"s":5,"v":0,"k":237},{"n":"무기 자재(중급)","c":"자재 상자","p":21.7,"s":11,"v":556,"k":238},{"n":"갑주 자재(초급)","c":"자재 상자","p":5.5,"s":3,"v":4572,"k":239},{"n":"갑주 자재(중급)","c":"자재 상자","p":21.7,"s":4,"v":0,"k":240},{"n":"의복 자재(초급)","c":"자재 상자","p":5.5,"s":4,"v":0,"k":241},{"n":"의복 자재(상급)","c":"자재 상자","p":null,"s":0,"v":0,"k":242},{"n":"장신구 자재(중급)","c":"자재 상자","p":21.7,"s":5,"v":125,"k":243},{"n":"갑주 자재(상급)","c":"자재 상자","p":null,"s":0,"v":0,"k":244},{"n":"의복 자재(중급)","c":"자재 상자","p":96.6,"s":1,"v":75,"k":245},{"n":"장신구 자재(초급)","c":"자재 상자","p":5.5,"s":3,"v":1200,"k":246},{"n":"장신구 자재(상급)","c":"자재 상자","p":null,"s":0,"v":0,"k":247},{"n":"병기 자재(초급)","c":"자재 상자","p":5.5,"s":5,"v":2102,"k":248},{"n":"병기 자재(상급)","c":"자재 상자","p":null,"s":0,"v":0,"k":249},{"n":"함선 자재(중급)","c":"자재 상자","p":21.7,"s":11,"v":0,"k":250},{"n":"정화수","c":"재료/광물","p":5.5,"s":44,"v":6508,"k":251},{"n":"고추","c":"재료/광물","p":1,"s":56,"v":28956,"k":252},{"n":"병기 자재(중급)","c":"자재 상자","p":21.7,"s":7,"v":0,"k":253},{"n":"함선 자재(초급)","c":"자재 상자","p":5.5,"s":4,"v":0,"k":254},{"n":"함선 자재(상급)","c":"자재 상자","p":null,"s":0,"v":0,"k":255},{"n":"청혼단","c":"재료/광물","p":3.6,"s":79,"v":1629,"k":256},{"n":"콩","c":"재료/광물","p":0.8,"s":72,"v":41199,"k":257},{"n":"쌀","c":"재료/광물","p":0.5,"s":47,"v":1758,"k":258},{"n":"대추","c":"재료/광물","p":2.6,"s":27,"v":4397,"k":259},{"n":"뽕나무","c":"재료/광물","p":0.91,"s":32,"v":11211,"k":260},{"n":"수액","c":"재료/광물","p":3.1,"s":79,"v":5353,"k":261},{"n":"금","c":"재료/광물","p":7.5,"s":22,"v":8947,"k":262},{"n":"사과","c":"재료/광물","p":1.3,"s":29,"v":3996,"k":263},{"n":"꿀","c":"재료/광물","p":13.4,"s":5,"v":2908,"k":264},{"n":"참나무","c":"재료/광물","p":0.91,"s":30,"v":9897,"k":265},{"n":"누에","c":"재료/광물","p":1.8,"s":28,"v":1345,"k":266},{"n":"상급 금","c":"재료/광물","p":35.7,"s":10,"v":1845,"k":267},{"n":"금강석","c":"재료/광물","p":6.7,"s":22,"v":14810,"k":268},{"n":"석탄","c":"재료/광물","p":0.6,"s":82,"v":214400,"k":269},{"n":"옥","c":"재료/광물","p":7,"s":22,"v":12654,"k":270},{"n":"호박","c":"재료/광물","p":7,"s":16,"v":19270,"k":271},{"n":"고기(초급)","c":"재료/광물","p":0.4,"s":92,"v":200406,"k":272},{"n":"상급 금강석","c":"재료/광물","p":35.7,"s":13,"v":331,"k":273},{"n":"철","c":"재료/광물","p":1.31,"s":22,"v":49021,"k":274},{"n":"상급 옥","c":"재료/광물","p":33.5,"s":8,"v":1822,"k":275},{"n":"상급 호박","c":"재료/광물","p":33.5,"s":11,"v":1336,"k":276},{"n":"고기(중급)","c":"재료/광물","p":11,"s":39,"v":24055,"k":277},{"n":"목화솜","c":"재료/광물","p":0.7,"s":82,"v":227392,"k":278},{"n":"쪽풀","c":"재료/광물","p":13.19,"s":18,"v":1364,"k":279},{"n":"풀무","c":"재료/광물","p":1.9,"s":6,"v":2269,"k":280},{"n":"건조 목재","c":"재료/광물","p":5.4,"s":60,"v":25153,"k":281},{"n":"베틀","c":"재료/광물","p":7.1,"s":1,"v":0,"k":282},{"n":"생가죽","c":"재료/광물","p":0.4,"s":313,"v":602944,"k":283},{"n":"황금풀","c":"재료/광물","p":3.6,"s":67,"v":6037,"k":284},{"n":"염료","c":"재료/광물","p":13.49,"s":6,"v":2,"k":285},{"n":"대패","c":"재료/광물","p":2.1,"s":3,"v":10,"k":286},{"n":"어유","c":"재료/광물","p":4.2,"s":4,"v":2,"k":287},{"n":"산삼","c":"재료/광물","p":85.7,"s":24,"v":175,"k":288},{"n":"인삼","c":"재료/광물","p":40.2,"s":23,"v":2621,"k":289},{"n":"숙지황","c":"재료/광물","p":24.1,"s":13,"v":2323,"k":290},{"n":"천궁","c":"재료/광물","p":10.1,"s":64,"v":28726,"k":291},{"n":"차가버섯","c":"재료/광물","p":10.6,"s":12,"v":968,"k":292},{"n":"동충하초","c":"재료/광물","p":42.9,"s":12,"v":3,"k":293},{"n":"영지","c":"재료/광물","p":18.2,"s":37,"v":2673,"k":294},{"n":"송이버섯","c":"재료/광물","p":12.5,"s":66,"v":20052,"k":295},{"n":"황기","c":"재료/광물","p":17.4,"s":57,"v":24298,"k":296},{"n":"감초","c":"재료/광물","p":15.9,"s":62,"v":3435,"k":297},{"n":"은","c":"재료/광물","p":1,"s":84,"v":6547,"k":298},{"n":"마늘","c":"재료/광물","p":48.8,"s":38,"v":2626,"k":299},{"n":"금강 원석","c":"재료/광물","p":6.4,"s":35,"v":11931,"k":300},{"n":"호박 원석","c":"재료/광물","p":5.9,"s":28,"v":25798,"k":301},{"n":"진주 조개","c":"재료/광물","p":6.4,"s":113,"v":12636,"k":302},{"n":"쑥","c":"재료/광물","p":48.8,"s":73,"v":2108,"k":303},{"n":"금 원석","c":"재료/광물","p":6.4,"s":38,"v":14478,"k":304},{"n":"옥 원석","c":"재료/광물","p":5.9,"s":50,"v":23111,"k":305},{"n":"산호 조각","c":"재료/광물","p":5.9,"s":118,"v":21432,"k":306},{"n":"고추장","c":"재료/광물","p":5.7,"s":11,"v":0,"k":307},{"n":"간장","c":"재료/광물","p":6.3,"s":9,"v":0,"k":308},{"n":"뽕나무 껍질","c":"재료/광물","p":3.5,"s":43,"v":20020,"k":309},{"n":"솥","c":"재료/광물","p":8.9,"s":2,"v":0,"k":310},{"n":"닥나무","c":"재료/광물","p":2.8,"s":8,"v":11495,"k":311},{"n":"에마","c":"재료/광물","p":8.4,"s":29,"v":1627,"k":312},{"n":"단즙","c":"재료/광물","p":16.62,"s":3,"v":0,"k":313},{"n":"닥나무 껍질","c":"재료/광물","p":4.2,"s":33,"v":14072,"k":314},{"n":"한지","c":"재료/광물","p":5.9,"s":6,"v":2028,"k":315},{"n":"금줄","c":"재료/광물","p":8.6,"s":47,"v":5590,"k":316},{"n":"메뚜기","c":"재료/광물","p":3.8,"s":42,"v":14302,"k":317},{"n":"미꾸라지","c":"재료/광물","p":10.7,"s":11,"v":4054,"k":318},{"n":"전복","c":"재료/광물","p":15,"s":29,"v":9447,"k":319},{"n":"고등어","c":"재료/광물","p":2.29,"s":34,"v":2839,"k":320},{"n":"홍어","c":"재료/광물","p":32.1,"s":17,"v":4,"k":321},{"n":"소금","c":"재료/광물","p":3.5,"s":88,"v":4251,"k":322},{"n":"팔괘경","c":"재료/광물","p":18.5,"s":25,"v":1671,"k":323},{"n":"대구","c":"재료/광물","p":5.6,"s":122,"v":5522,"k":324},{"n":"꽃게","c":"재료/광물","p":9.7,"s":21,"v":4852,"k":325},{"n":"오징어","c":"재료/광물","p":9,"s":17,"v":4678,"k":326},{"n":"산호","c":"재료/광물","p":7,"s":74,"v":19712,"k":327},{"n":"상급 산호","c":"재료/광물","p":33.5,"s":19,"v":2632,"k":328},{"n":"상급 진주","c":"재료/광물","p":35.7,"s":16,"v":1974,"k":329},{"n":"곰방대","c":"재료/광물","p":254,"s":1,"v":4,"k":330},{"n":"[조선 주식] 낚시터 채집지","c":"이용권/정수/기타","p":75,"s":3,"v":2000,"k":331},{"n":"[조선 주식] 콩 밭 채집지","c":"이용권/정수/기타","p":110,"s":2,"v":0,"k":332},{"n":"진주","c":"재료/광물","p":6.7,"s":40,"v":13668,"k":333},{"n":"참빗","c":"재료/광물","p":93.97,"s":17,"v":19,"k":334},{"n":"화롯대","c":"재료/광물","p":138.86,"s":3,"v":8,"k":335},{"n":"[조선 주식] 어장 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":336},{"n":"[조선 주식] 논 채집지","c":"이용권/정수/기타","p":110,"s":1,"v":0,"k":337},{"n":"[조선 주식] 목화 밭 채집지","c":"이용권/정수/기타","p":110,"s":2,"v":50,"k":338},{"n":"[조선 주식] 참나무 숲 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":170,"k":339},{"n":"[조선 주식] 닥나무 밭 채집지","c":"이용권/정수/기타","p":20,"s":2,"v":0,"k":340},{"n":"[조선 주식] 철 광산 채집지","c":"이용권/정수/기타","p":31.62,"s":1,"v":0,"k":341},{"n":"[조선 주식] 뽕나무 밭 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":342},{"n":"[조선 주식] 약초 밭 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":343},{"n":"[조선 주식] 석탄 광산 채집지","c":"이용권/정수/기타","p":150,"s":1,"v":200,"k":344},{"n":"[조선 주식] 옥 광산 채집지","c":"이용권/정수/기타","p":20,"s":3,"v":0,"k":345},{"n":"[조선 주식] 서낭당 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":346},{"n":"[일본 주식] 콩 밭 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":347},{"n":"[일본 주식] 뽕나무 밭 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":348},{"n":"[일본 주식] 약초 밭 채집지","c":"이용권/정수/기타","p":20,"s":1,"v":0,"k":349},{"n":"[일본 주식] 석탄 광산 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":350},{"n":"[일본 주식] 어장 채집지","c":"이용권/정수/기타","p":199.97,"s":1,"v":0,"k":351},{"n":"[일본 주식] 논 채집지","c":"이용권/정수/기타","p":20,"s":2,"v":0,"k":352},{"n":"[일본 주식] 참나무 숲 채집지","c":"이용권/정수/기타","p":20,"s":2,"v":0,"k":353},{"n":"[일본 주식] 금강석 광산 채집지","c":"이용권/정수/기타","p":20,"s":2,"v":0,"k":354},{"n":"[일본 주식] 철 광산 채집지","c":"이용권/정수/기타","p":20,"s":1,"v":4690,"k":355},{"n":"[일본 주식] 은 광산 채집지","c":"이용권/정수/기타","p":20,"s":1,"v":0,"k":356},{"n":"[명 주식] 논 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":357},{"n":"[명 주식] 석탄 광산 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":358},{"n":"[일본 주식] 신사 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":359},{"n":"[명 주식] 약초 밭 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":360},{"n":"[명 주식] 사당 채집지","c":"이용권/정수/기타","p":null,"s":0,"v":0,"k":361}],"recipes":[{"id":1,"n":"주먹밥","c":"음식","grp":"소모품","sub":"음식","o":5,"g":[["쌀",5],["고기(초급)",3]],"k":160},{"id":2,"n":"찬합","c":"음식","grp":"소모품","sub":"음식","o":5,"g":[["주먹밥",3],["고등어",3],["은화",53]],"k":165},{"id":3,"n":"3첩 반상","c":"음식","grp":"소모품","sub":"음식","o":5,"g":[["찬합",3],["간장",2]],"k":161},{"id":4,"n":"5첩 반상","c":"음식","grp":"소모품","sub":"음식","o":5,"g":[["3첩 반상",3],["대구",3]],"k":166},{"id":5,"n":"7첩 반상","c":"음식","grp":"소모품","sub":"음식","o":3,"g":[["5첩 반상",3],["고추장",4]],"k":162},{"id":6,"n":"가이세키","c":"음식","grp":"소모품","sub":"음식","o":3,"g":[["7첩 반상",3],["천궁",4]],"k":167},{"id":7,"n":"수리 목판","c":"수리 공구","grp":"소모품","sub":"수리 공구","o":4,"g":[["뽕나무",6],["석탄",4]],"k":163},{"id":8,"n":"1단 수리공구","c":"수리 공구","grp":"소모품","sub":"수리 공구","o":4,"g":[["수리 목판",4],["철",8],["은화",326]],"k":168},{"id":9,"n":"2단 수리공구","c":"수리 공구","grp":"소모품","sub":"수리 공구","o":4,"g":[["1단 수리공구",4],["닥나무",6]],"k":164},{"id":10,"n":"3단 수리공구","c":"수리 공구","grp":"소모품","sub":"수리 공구","o":3,"g":[["2단 수리공구",3],["수액",4]],"k":169},{"id":11,"n":"4단 수리공구","c":"수리 공구","grp":"소모품","sub":"수리 공구","o":3,"g":[["3단 수리공구",3],["염료",3]],"k":170,"x":{"name_note":"상단 배너에 이름 가려짐 · 좌측 목록/하위 재료(12번)로 4단 수리공구 확인"}},{"id":12,"n":"5단 수리공구","c":"수리 공구","grp":"소모품","sub":"수리 공구","o":3,"g":[["4단 수리공구",3],["건조 목재",10]],"k":175},{"id":13,"n":"의욕(제조)","c":"의욕","grp":"소모품","sub":"의욕","o":2,"g":[["청혼단",48],["금화",560]],"k":364,"x":{"badge":"100","timer":"07:52:00","icon":"hourglass"}},{"id":14,"n":"의욕(제조)","c":"의욕","grp":"소모품","sub":"의욕","o":4,"g":[["정화수",64],["금화",1120]],"k":365,"x":{"badge":"100","timer":"02:45:52","icon":"hourglass"}},{"id":15,"n":"의욕(제조)","c":"의욕","grp":"소모품","sub":"의욕","o":6,"g":[["금줄",48],["유연고[중급]",12],["금화",6000]],"k":72,"x":{"badge":"100","timer":null,"icon":"bolt"}},{"id":16,"n":"의욕(제조)","c":"의욕","grp":"소모품","sub":"의욕","o":18,"g":[["에마",216],["총명탕[중급]",54],["금화",27000]],"k":72,"x":{"badge":"100","timer":null,"icon":"bolt"}},{"id":17,"n":"총명탕[초급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["감초",6],["누에",2],["은화",1232]],"k":152},{"id":18,"n":"총명탕[중급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["총명탕[초급]",2],["천궁",2],["은화",3694]],"k":157},{"id":19,"n":"총명탕[상급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["총명탕[중급]",2],["동충하초",4],["은화",8620]],"k":153},{"id":20,"n":"부귀탕[초급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["차가버섯",4],["누에",2],["은화",1232]],"k":158},{"id":21,"n":"부귀탕[중급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["부귀탕[초급]",2],["영지",2],["은화",3694]],"k":154},{"id":22,"n":"부귀탕[상급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["부귀탕[중급]",2],["산삼",4],["은화",8620]],"k":159},{"id":23,"n":"강근환[초급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["감초",4],["차가버섯",4],["은화",1232]],"k":139},{"id":24,"n":"강근환[중급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["강근환[초급]",2],["송이버섯",2],["은화",3694]],"k":140},{"id":25,"n":"강근환[상급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["강근환[중급]",2],["인삼",4],["은화",8620]],"k":145},{"id":26,"n":"철갑환[초급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["황금풀",4],["감초",4],["은화",1232]],"k":141},{"id":27,"n":"철갑환[중급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["철갑환[초급]",2],["황기",2],["은화",3694]],"k":146},{"id":28,"n":"철갑환[상급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["철갑환[중급]",2],["숙지황",4],["은화",8620]],"k":142},{"id":29,"n":"장수환[초급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["쪽풀",4],["차가버섯",4],["은화",1232]],"k":147},{"id":30,"n":"장수환[중급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["장수환[초급]",2],["황기",2],["은화",3694]],"k":143},{"id":31,"n":"장수환[상급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["장수환[중급]",2],["숙지황",4],["은화",8620]],"k":148},{"id":32,"n":"진격단[초급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["황금풀",4],["감초",4],["은화",1232]],"k":144},{"id":33,"n":"진격단[중급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["진격단[초급]",2],["송이버섯",2],["은화",3694]],"k":149},{"id":34,"n":"진격단[상급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["진격단[중급]",2],["인삼",4],["은화",8620]],"k":150},{"id":35,"n":"유연고[초급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["쪽풀",4],["차가버섯",4],["은화",1232]],"k":155},{"id":36,"n":"유연고[중급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["유연고[초급]",2],["황기",2],["은화",3694]],"k":151},{"id":37,"n":"유연고[상급]","c":"한약","grp":"소모품","sub":"한약","o":1,"g":[["유연고[중급]",2],["동충하초",4],["은화",8620]],"k":156},{"id":38,"n":"기본 미끼","c":"낚시","grp":"소모품","sub":"낚시","o":1,"g":[["쌀",1],["고기(초급)",2],["은화",36]],"k":185},{"id":39,"n":"된장 미끼","c":"낚시","grp":"소모품","sub":"낚시","o":1,"g":[["기본 미끼",2],["콩",1],["은화",80]],"k":181},{"id":40,"n":"생선 미끼","c":"낚시","grp":"소모품","sub":"낚시","o":1,"g":[["된장 미끼",2],["대구",3],["은화",555]],"k":186},{"id":41,"n":"누에 미끼","c":"낚시","grp":"소모품","sub":"낚시","o":1,"g":[["생선 미끼",2],["누에",1],["은화",1144]],"k":182},{"id":42,"n":"초식 동물 사료(초급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["쌀",3],["쪽풀",1],["은화",62]],"k":187},{"id":43,"n":"초식 동물 사료(중급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["초식 동물 사료(초급)",2],["사과",6],["은화",176]],"k":183},{"id":44,"n":"초식 동물 사료(고급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["초식 동물 사료(중급)",2],["서리태",40],["은화",1760]],"k":188},{"id":45,"n":"육식 동물 사료(초급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["고기(초급)",4],["고등어",5],["은화",62]],"k":184},{"id":46,"n":"육식 동물 사료(중급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["육식 동물 사료(초급)",2],["대구",1],["은화",176]],"k":189},{"id":47,"n":"육식 동물 사료(고급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["육식 동물 사료(중급)",2],["홍어",7],["은화",1760]],"k":190},{"id":48,"n":"요괴 사료(초급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["청혼단",4],["누에",5],["은화",282]],"k":195},{"id":49,"n":"요괴 사료(중급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["요괴 사료(초급)",2],["메뚜기",3],["은화",774]],"k":191},{"id":50,"n":"요괴 사료(고급)","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["요괴 사료(중급)",2],["동충하초",10],["은화",7740]],"k":196},{"id":51,"n":"자청비의 탕국","c":"동물 먹이","grp":"소모품","sub":"동물 먹이","o":1,"g":[["옥주",6],["은화",132]],"k":362},{"id":52,"n":"낡은 환도","c":"무기 · 칼","grp":"무기","sub":"칼","grade":"일반","part":"근거리 무기","o":1,"g":[["은",10],["생가죽",5],["은화",168]],"tree":{},"k":366},{"id":53,"n":"짧은 환도","c":"무기 · 칼","grp":"무기","sub":"칼","grade":"고급","part":"근거리 무기","o":1,"g":[["무기 자재(초급)",5],["은화",335]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":367},{"id":54,"n":"장인의 환도","c":"무기 · 칼","grp":"무기","sub":"칼","grade":"고급","part":"근거리 무기","o":1,"g":[["무기 자재(초급)",10],["은화",752]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":368},{"id":55,"n":"내금위 환도","c":"무기 · 칼","grp":"무기","sub":"칼","grade":"희귀","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",1],["금강 원석",3],["노동",10]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":369},{"id":56,"n":"장군검","c":"무기 · 칼","grp":"무기","sub":"칼","grade":"희귀","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",3],["금강 원석",4],["노동",20]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":370},{"id":57,"n":"사인검","c":"무기 · 칼","grp":"무기","sub":"칼","grade":"영웅","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",8],["금강 원석",7],["노동",30]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":371},{"id":58,"n":"별운검","c":"무기 · 칼","grp":"무기","sub":"칼","grade":"영웅","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",16],["노동",50],["순환의 고리 - 호랑이",1]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 호랑이":[["호랑이 석상",2],["천부인 - 인",2],["금강 원석",10]]},"k":372},{"id":59,"n":"죽장창","c":"무기 · 창","grp":"무기","sub":"창","grade":"일반","part":"근거리 무기","o":1,"g":[["은",10],["생가죽",5],["은화",168]],"tree":{},"k":373},{"id":60,"n":"장창","c":"무기 · 창","grp":"무기","sub":"창","grade":"고급","part":"근거리 무기","o":1,"g":[["무기 자재(초급)",5],["은화",335]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":374},{"id":61,"n":"낭선","c":"무기 · 창","grp":"무기","sub":"창","grade":"고급","part":"근거리 무기","o":1,"g":[["무기 자재(초급)",10],["은화",752]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":375},{"id":62,"n":"철퇴창","c":"무기 · 창","grp":"무기","sub":"창","grade":"희귀","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",1],["금강 원석",3],["노동",10]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":376},{"id":63,"n":"당파","c":"무기 · 창","grp":"무기","sub":"창","grade":"희귀","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",3],["금강 원석",4],["노동",20]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":377},{"id":64,"n":"구마노야리","c":"무기 · 창","grp":"무기","sub":"창","grade":"영웅","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",8],["금강 원석",7],["노동",30]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":378},{"id":65,"n":"쌍두창","c":"무기 · 창","grp":"무기","sub":"창","grade":"영웅","part":"근거리 무기","o":1,"g":[["무기 자재(중급)",16],["노동",50],["순환의 고리 - 호랑이",1]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 호랑이":[["호랑이 석상",2],["천부인 - 인",2],["금강 원석",10]]},"k":379},{"id":66,"n":"낡은활","c":"무기 · 활","grp":"무기","sub":"활","grade":"일반","part":"원거리 무기","o":1,"g":[["은",10],["생가죽",5],["은화",168]],"tree":{},"k":380},{"id":67,"n":"목궁","c":"무기 · 활","grp":"무기","sub":"활","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",5],["은화",335]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":381},{"id":68,"n":"각궁","c":"무기 · 활","grp":"무기","sub":"활","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",10],["은화",752]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":382},{"id":69,"n":"다이큐","c":"무기 · 활","grp":"무기","sub":"활","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",1],["금강 원석",3],["노동",10]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":383},{"id":70,"n":"전각궁","c":"무기 · 활","grp":"무기","sub":"활","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",3],["금강 원석",4],["노동",20]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":384},{"id":71,"n":"시계토유미","c":"무기 · 활","grp":"무기","sub":"활","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",8],["금강 원석",7],["노동",30]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":385},{"id":72,"n":"내금위 각궁","c":"무기 · 활","grp":"무기","sub":"활","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",16],["노동",50],["순환의 고리 - 호랑이",1]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 호랑이":[["호랑이 석상",2],["천부인 - 인",2],["금강 원석",10]]},"k":386},{"id":73,"n":"조총","c":"무기 · 총포","grp":"무기","sub":"총포","grade":"일반","part":"원거리 무기","o":1,"g":[["은",10],["생가죽",5],["은화",168]],"tree":{},"k":387},{"id":74,"n":"천보총","c":"무기 · 총포","grp":"무기","sub":"총포","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",5],["은화",335]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":388},{"id":75,"n":"하자마즈츠","c":"무기 · 총포","grp":"무기","sub":"총포","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",10],["은화",752]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":389},{"id":76,"n":"타네가시마","c":"무기 · 총포","grp":"무기","sub":"총포","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",1],["금강 원석",3],["노동",10]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":390},{"id":77,"n":"장인의 조총","c":"무기 · 총포","grp":"무기","sub":"총포","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",3],["금강 원석",4],["노동",20]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":391},{"id":78,"n":"사무라이즈츠","c":"무기 · 총포","grp":"무기","sub":"총포","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",8],["금강 원석",7],["노동",30]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":392},{"id":79,"n":"금위영 조총","c":"무기 · 총포","grp":"무기","sub":"총포","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",16],["노동",50],["순환의 고리 - 호랑이",1]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 호랑이":[["호랑이 석상",2],["천부인 - 인",2],["금강 원석",10]]},"k":393},{"id":80,"n":"호준포","c":"무기 · 화포","grp":"무기","sub":"화포","grade":"일반","part":"원거리 무기","o":1,"g":[["은",10],["생가죽",5],["은화",168]],"tree":{},"k":394},{"id":81,"n":"황자총통","c":"무기 · 화포","grp":"무기","sub":"화포","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",5],["은화",335]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":395},{"id":82,"n":"백절포","c":"무기 · 화포","grp":"무기","sub":"화포","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",10],["은화",752]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":396},{"id":83,"n":"타카시마류","c":"무기 · 화포","grp":"무기","sub":"화포","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",1],["금강 원석",3],["노동",10]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":397},{"id":84,"n":"별황자총통","c":"무기 · 화포","grp":"무기","sub":"화포","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",3],["금강 원석",4],["노동",20]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":398},{"id":85,"n":"불랑기포","c":"무기 · 화포","grp":"무기","sub":"화포","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",8],["금강 원석",7],["노동",30]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":399},{"id":86,"n":"시바츠지포","c":"무기 · 화포","grp":"무기","sub":"화포","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",16],["노동",50],["순환의 고리 - 호랑이",1]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 호랑이":[["호랑이 석상",2],["천부인 - 인",2],["금강 원석",10]]},"k":400},{"id":87,"n":"낡은 지팡이","c":"무기 · 지팡이","grp":"무기","sub":"지팡이","grade":"일반","part":"원거리 무기","o":1,"g":[["은",10],["생가죽",5],["은화",168]],"tree":{},"k":401},{"id":88,"n":"청목장","c":"무기 · 지팡이","grp":"무기","sub":"지팡이","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",5],["은화",335]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":402},{"id":89,"n":"봉화장","c":"무기 · 지팡이","grp":"무기","sub":"지팡이","grade":"고급","part":"원거리 무기","o":1,"g":[["무기 자재(초급)",10],["은화",752]],"tree":{"무기 자재(초급)":[["은",4],["생가죽",2],["은화",88]]},"k":403},{"id":90,"n":"귀목장","c":"무기 · 지팡이","grp":"무기","sub":"지팡이","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",1],["금강 원석",3],["노동",10]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":404},{"id":91,"n":"야마쿠라게","c":"무기 · 지팡이","grp":"무기","sub":"지팡이","grade":"희귀","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",3],["금강 원석",4],["노동",20]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":405},{"id":92,"n":"오봉장","c":"무기 · 지팡이","grp":"무기","sub":"지팡이","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",8],["금강 원석",7],["노동",30]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]]},"k":406},{"id":93,"n":"쿠로마도이","c":"무기 · 지팡이","grp":"무기","sub":"지팡이","grade":"영웅","part":"원거리 무기","o":1,"g":[["무기 자재(중급)",16],["노동",50],["순환의 고리 - 호랑이",1]],"tree":{"무기 자재(중급)":[["무기 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 호랑이":[["호랑이 석상",2],["천부인 - 인",2],["금강 원석",10]]},"k":407},{"id":94,"n":"수련복","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"일반","part":null,"o":1,"g":[["누에",5],["목화솜",3],["은화",168]],"tree":{},"k":408},{"id":95,"n":"염심갑","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"고급","part":null,"o":1,"g":[["갑주 자재(초급)",5],["은화",335]],"tree":{"갑주 자재(초급)":[["은",1],["누에",2],["은화",88]]},"k":409},{"id":96,"n":"철갑","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"고급","part":null,"o":1,"g":[["갑주 자재(초급)",10],["은화",752]],"tree":{"갑주 자재(초급)":[["은",1],["누에",2],["은화",88]]},"k":410},{"id":97,"n":"비단답호","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"희귀","part":null,"o":1,"g":[["의복 자재(중급)",1],["옥 원석",3],["노동",10]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]]},"k":411},{"id":98,"n":"도오마루","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"희귀","part":"근거리 무기 전용 장비","o":1,"g":[["갑주 자재(중급)",3],["옥 원석",4],["노동",20]],"tree":{"갑주 자재(중급)":[["갑주 자재(초급)",2],["풀무",5],["은화",264]]},"k":412},{"id":99,"n":"유카타","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"희귀","part":"원거리 무기 전용 장비","o":1,"g":[["의복 자재(중급)",3],["옥 원석",4],["노동",20]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]]},"k":413},{"id":100,"n":"경번갑","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"영웅","part":"근거리 무기 전용 장비","o":1,"g":[["갑주 자재(중급)",8],["옥",7],["노동",30]],"tree":{"갑주 자재(중급)":[["갑주 자재(초급)",2],["풀무",5],["은화",264]]},"k":414},{"id":101,"n":"방령","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"영웅","part":"원거리 무기 전용 장비","o":1,"g":[["의복 자재(중급)",8],["옥",7],["노동",30]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]]},"k":415},{"id":102,"n":"구소쿠","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"영웅","part":"근거리 무기 전용 장비","o":1,"g":[["갑주 자재(중급)",18],["노동",50],["순환의 고리 - 용",1]],"tree":{"갑주 자재(중급)":[["갑주 자재(초급)",2],["풀무",5],["은화",264]],"순환의 고리 - 용":[["토끼 석상",2],["천부인 - 금",2],["금",10]]},"k":416},{"id":103,"n":"닌자복","c":"방어구 · 옷","grp":"방어구","sub":"옷","grade":"영웅","part":"원거리 무기 전용 장비","o":1,"g":[["의복 자재(중급)",18],["노동",50],["순환의 고리 - 용",1]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]],"순환의 고리 - 용":[["토끼 석상",2],["천부인 - 금",2],["금",10]]},"k":417},{"id":104,"n":"수련모","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"일반","part":null,"o":1,"g":[["누에",5],["목화솜",3],["은화",168]],"tree":{},"k":418},{"id":105,"n":"염심갑 투구","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"고급","part":null,"o":1,"g":[["갑주 자재(초급)",5],["은화",335]],"tree":{"갑주 자재(초급)":[["은",1],["누에",2],["은화",88]]},"k":419},{"id":106,"n":"철갑 투구","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"고급","part":null,"o":1,"g":[["갑주 자재(초급)",10],["은화",752]],"tree":{"갑주 자재(초급)":[["은",1],["누에",2],["은화",88]]},"k":420},{"id":107,"n":"비단 답호모","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"희귀","part":null,"o":1,"g":[["의복 자재(중급)",1],["진주 조개",3],["노동",10]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]]},"k":421},{"id":108,"n":"도오마루 투구","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"희귀","part":"근거리 무기 전용 장비","o":1,"g":[["갑주 자재(중급)",3],["진주 조개",4],["노동",20]],"tree":{"갑주 자재(중급)":[["갑주 자재(초급)",2],["풀무",5],["은화",264]]},"k":422},{"id":109,"n":"유카타모","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"희귀","part":"원거리 무기 전용 장비","o":1,"g":[["의복 자재(중급)",3],["진주 조개",4],["노동",20]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]]},"k":423},{"id":110,"n":"경번갑 투구","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"영웅","part":"근거리 무기 전용 장비","o":1,"g":[["갑주 자재(중급)",8],["진주",7],["노동",30]],"tree":{"갑주 자재(중급)":[["갑주 자재(초급)",2],["풀무",5],["은화",264]]},"k":424},{"id":111,"n":"방령모","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"영웅","part":"원거리 무기 전용 장비","o":1,"g":[["의복 자재(중급)",8],["진주",7],["노동",30]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]]},"k":425},{"id":112,"n":"구소쿠 투구","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"영웅","part":"근거리 무기 전용 장비","o":1,"g":[["갑주 자재(중급)",18],["노동",50],["순환의 고리 - 용",1]],"tree":{"갑주 자재(중급)":[["갑주 자재(초급)",2],["풀무",5],["은화",264]],"순환의 고리 - 용":[["용 석상",2],["천부인 - 수",2],["진주",10]]},"k":426},{"id":113,"n":"닌자복모","c":"방어구 · 투구","grp":"방어구","sub":"투구","grade":"영웅","part":"원거리 무기 전용 장비","o":1,"g":[["의복 자재(중급)",18],["노동",50],["순환의 고리 - 용",1]],"tree":{"의복 자재(중급)":[["의복 자재(초급)",2],["베틀",5],["은화",264]],"순환의 고리 - 용":[["용 석상",2],["천부인 - 수",2],["진주",10]]},"k":427},{"id":114,"n":"낡은 장갑","c":"방어구 · 장갑","grp":"방어구","sub":"장갑","grade":"일반","part":null,"o":1,"g":[["목화솜",10],["생가죽",5],["은화",168]],"tree":{},"k":428},{"id":115,"n":"가죽 장갑","c":"방어구 · 장갑","grp":"방어구","sub":"장갑","grade":"고급","part":null,"o":1,"g":[["장신구 자재(초급)",5],["은화",335]],"tree":{"장신구 자재(초급)":[["목화솜",4],["생가죽",2],["은화",88]]},"k":429},{"id":116,"n":"목화 장갑","c":"방어구 · 장갑","grp":"방어구","sub":"장갑","grade":"고급","part":null,"o":1,"g":[["장신구 자재(초급)",10],["은화",752]],"tree":{"장신구 자재(초급)":[["목화솜",4],["생가죽",2],["은화",88]]},"k":430},{"id":117,"n":"면 장갑","c":"방어구 · 장갑","grp":"방어구","sub":"장갑","grade":"희귀","part":null,"o":1,"g":[["장신구 자재(중급)",1],["호박 원석",3],["노동",10]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":431},{"id":118,"n":"비단 장갑","c":"방어구 · 장갑","grp":"방어구","sub":"장갑","grade":"희귀","part":null,"o":1,"g":[["장신구 자재(중급)",3],["호박 원석",4],["노동",20]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":432},{"id":119,"n":"주단장갑","c":"방어구 · 장갑","grp":"방어구","sub":"장갑","grade":"영웅","part":null,"o":1,"g":[["장신구 자재(중급)",8],["호박",7],["노동",30]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":433},{"id":120,"n":"흑 장갑","c":"방어구 · 장갑","grp":"방어구","sub":"장갑","grade":"영웅","part":null,"o":1,"g":[["장신구 자재(중급)",18],["노동",50],["순환의 고리 - 뱀",1]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 뱀":[["뱀 석상",2],["천부인 - 토",2],["옥",10]]},"k":434},{"id":121,"n":"낡은 혁대","c":"방어구 · 혁대","grp":"방어구","sub":"혁대","grade":"일반","part":null,"o":1,"g":[["목화솜",10],["생가죽",5],["은화",168]],"tree":{},"k":435},{"id":122,"n":"가죽 혁대","c":"방어구 · 혁대","grp":"방어구","sub":"혁대","grade":"고급","part":null,"o":1,"g":[["장신구 자재(초급)",5],["은화",335]],"tree":{"장신구 자재(초급)":[["목화솜",4],["생가죽",2],["은화",88]]},"k":436},{"id":123,"n":"목화 혁대","c":"방어구 · 혁대","grp":"방어구","sub":"혁대","grade":"고급","part":null,"o":1,"g":[["장신구 자재(초급)",10],["은화",752]],"tree":{"장신구 자재(초급)":[["목화솜",4],["생가죽",2],["은화",88]]},"k":437},{"id":124,"n":"면 혁대","c":"방어구 · 혁대","grp":"방어구","sub":"혁대","grade":"희귀","part":null,"o":1,"g":[["장신구 자재(중급)",1],["금 원석",3],["노동",10]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":438},{"id":125,"n":"비단 혁대","c":"방어구 · 혁대","grp":"방어구","sub":"혁대","grade":"희귀","part":null,"o":1,"g":[["장신구 자재(중급)",3],["금 원석",4],["노동",20]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":439},{"id":126,"n":"주단 혁대","c":"방어구 · 혁대","grp":"방어구","sub":"혁대","grade":"영웅","part":null,"o":1,"g":[["장신구 자재(중급)",8],["금",7],["노동",30]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":440},{"id":127,"n":"금사 혁대","c":"방어구 · 혁대","grp":"방어구","sub":"혁대","grade":"영웅","part":null,"o":1,"g":[["장신구 자재(중급)",18],["노동",50],["순환의 고리 - 개",1]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 개":[["개 석상",2],["천부인 - 화",2],["호박",10]]},"k":441},{"id":128,"n":"낡은 짚신","c":"방어구 · 신발","grp":"방어구","sub":"신발","grade":"일반","part":null,"o":1,"g":[["목화솜",10],["생가죽",5],["은화",168]],"tree":{},"k":442},{"id":129,"n":"짚신","c":"방어구 · 신발","grp":"방어구","sub":"신발","grade":"고급","part":null,"o":1,"g":[["장신구 자재(초급)",5],["은화",335]],"tree":{"장신구 자재(초급)":[["목화솜",4],["생가죽",2],["은화",88]]},"k":443},{"id":130,"n":"삼베신","c":"방어구 · 신발","grp":"방어구","sub":"신발","grade":"고급","part":null,"o":1,"g":[["장신구 자재(초급)",10],["은화",752]],"tree":{"장신구 자재(초급)":[["목화솜",4],["생가죽",2],["은화",88]]},"k":444},{"id":131,"n":"목화신","c":"방어구 · 신발","grp":"방어구","sub":"신발","grade":"희귀","part":null,"o":1,"g":[["장신구 자재(중급)",1],["산호 조각",3],["노동",10]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":445},{"id":132,"n":"가죽신","c":"방어구 · 신발","grp":"방어구","sub":"신발","grade":"희귀","part":null,"o":1,"g":[["장신구 자재(중급)",3],["산호 조각",4],["노동",20]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":446},{"id":133,"n":"태사혜","c":"방어구 · 신발","grp":"방어구","sub":"신발","grade":"영웅","part":null,"o":1,"g":[["장신구 자재(중급)",8],["산호",7],["노동",30]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]]},"k":447},{"id":134,"n":"흑혜","c":"방어구 · 신발","grp":"방어구","sub":"신발","grade":"영웅","part":null,"o":1,"g":[["장신구 자재(중급)",18],["노동",50],["순환의 고리 - 개",1]],"tree":{"장신구 자재(중급)":[["장신구 자재(초급)",2],["어유",4],["은화",264]],"순환의 고리 - 개":[["돼지 석상",2],["천부인 - 목",2],["산호",10]]},"k":448},{"id":135,"n":"낡은 방패","c":"병기 · 방패","grp":"병기","sub":"방패","grade":"일반","part":null,"o":1,"g":[["생가죽",32],["참나무",20],["은화",502]],"tree":{},"k":451},{"id":136,"n":"나무 방패","c":"병기 · 방패","grp":"병기","sub":"방패","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",15],["은화",836]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":452},{"id":137,"n":"광목 방패","c":"병기 · 방패","grp":"병기","sub":"방패","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",30],["은화",2507]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":453},{"id":138,"n":"가죽 방패","c":"병기 · 방패","grp":"병기","sub":"방패","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",3],["옥 원석",8],["노동",30]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":454},{"id":139,"n":"철 방패","c":"병기 · 방패","grp":"병기","sub":"방패","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",8],["옥 원석",10],["노동",60]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":455},{"id":140,"n":"귀면 방패","c":"병기 · 방패","grp":"병기","sub":"방패","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",24],["옥",20],["노동",90]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":456},{"id":141,"n":"중갑 방패","c":"병기 · 방패","grp":"병기","sub":"방패","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",54],["노동",100],["순환의 고리 - 토끼",2]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]],"순환의 고리 - 토끼":[["토끼 석상",2],["천부인 - 금",2],["금",10]]},"k":457},{"id":142,"n":"낡은 깃발","c":"병기 · 깃발","grp":"병기","sub":"깃발","grade":"일반","part":null,"o":1,"g":[["생가죽",32],["참나무",20],["은화",502]],"tree":{},"k":458},{"id":143,"n":"천 깃발","c":"병기 · 깃발","grp":"병기","sub":"깃발","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",15],["은화",836]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":459},{"id":144,"n":"표식 깃발","c":"병기 · 깃발","grp":"병기","sub":"깃발","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",30],["은화",2507]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":460},{"id":145,"n":"대오방기","c":"병기 · 깃발","grp":"병기","sub":"깃발","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",3],["진주 조개",7],["노동",30]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":461},{"id":146,"n":"사시모노","c":"병기 · 깃발","grp":"병기","sub":"깃발","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",8],["진주 조개",9],["노동",60]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":462},{"id":147,"n":"황 선기","c":"병기 · 깃발","grp":"병기","sub":"깃발","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",24],["진주",18],["노동",90]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":463},{"id":148,"n":"수자기","c":"병기 · 깃발","grp":"병기","sub":"깃발","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",54],["노동",100],["순환의 고리 - 용",2]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]],"순환의 고리 - 용":[["용 석상",2],["천부인 - 수",2],["진주",10]]},"k":464,"x":{"lock":true}},{"id":149,"n":"낡은 손잡이","c":"병기 · 손잡이","grp":"병기","sub":"손잡이","grade":"일반","part":null,"o":1,"g":[["생가죽",32],["참나무",20],["은화",502]],"tree":{},"k":465},{"id":150,"n":"참나무 손잡이","c":"병기 · 손잡이","grp":"병기","sub":"손잡이","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",15],["은화",836]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":466},{"id":151,"n":"단단한 손잡이","c":"병기 · 손잡이","grp":"병기","sub":"손잡이","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",30],["은화",2507]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":467},{"id":152,"n":"정교한 손잡이","c":"병기 · 손잡이","grp":"병기","sub":"손잡이","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",3],["호박 원석",8],["노동",30]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":468},{"id":153,"n":"장인의 손잡이","c":"병기 · 손잡이","grp":"병기","sub":"손잡이","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",8],["호박 원석",10],["노동",60]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":469},{"id":154,"n":"철환 손잡이","c":"병기 · 손잡이","grp":"병기","sub":"손잡이","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",24],["호박",20],["노동",90]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":470},{"id":155,"n":"공성 손잡이","c":"병기 · 손잡이","grp":"병기","sub":"손잡이","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",54],["노동",100],["순환의 고리 - 뱀",2]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]],"순환의 고리 - 뱀":[["뱀 석상",2],["천부인 - 토",2],["옥",10]]},"k":471,"x":{"lock":true}},{"id":156,"n":"낡은 밧줄","c":"병기 · 밧줄","grp":"병기","sub":"밧줄","grade":"일반","part":null,"o":1,"g":[["생가죽",32],["참나무",20],["은화",502]],"tree":{},"k":472},{"id":157,"n":"삼베 밧줄","c":"병기 · 밧줄","grp":"병기","sub":"밧줄","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",15],["은화",836]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":473},{"id":158,"n":"굵은 밧줄","c":"병기 · 밧줄","grp":"병기","sub":"밧줄","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",30],["은화",2507]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":474},{"id":159,"n":"단단한 밧줄","c":"병기 · 밧줄","grp":"병기","sub":"밧줄","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",3],["금 원석",7],["노동",30]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":475},{"id":160,"n":"강화 밧줄","c":"병기 · 밧줄","grp":"병기","sub":"밧줄","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",8],["금 원석",9],["노동",60]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":476},{"id":161,"n":"공성 밧줄","c":"병기 · 밧줄","grp":"병기","sub":"밧줄","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",24],["금",18],["노동",90]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":477},{"id":162,"n":"낡은 바퀴","c":"병기 · 바퀴","grp":"병기","sub":"바퀴","grade":"일반","part":null,"o":1,"g":[["생가죽",32],["참나무",20],["은화",502]],"tree":{},"k":478},{"id":163,"n":"목제 바퀴","c":"병기 · 바퀴","grp":"병기","sub":"바퀴","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",15],["은화",836]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":479},{"id":164,"n":"중형 바퀴","c":"병기 · 바퀴","grp":"병기","sub":"바퀴","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",30],["은화",2507]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]]},"k":480},{"id":165,"n":"보강 바퀴","c":"병기 · 바퀴","grp":"병기","sub":"바퀴","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",3],["목화솜",8],["노동",30]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":481},{"id":166,"n":"강화 바퀴","c":"병기 · 바퀴","grp":"병기","sub":"바퀴","grade":"희귀","part":null,"o":1,"g":[["병기 자재(중급)",8],["목화솜",10],["노동",60]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":482},{"id":167,"n":"대형 바퀴","c":"병기 · 바퀴","grp":"병기","sub":"바퀴","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",24],["산호",20],["노동",90]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]]},"k":483},{"id":168,"n":"철제 바퀴","c":"병기 · 바퀴","grp":"병기","sub":"바퀴","grade":"영웅","part":null,"o":1,"g":[["병기 자재(중급)",54],["노동",100],["순환의 고리 - 돼지",2]],"tree":{"병기 자재(중급)":[["병기 자재(초급)",2],["대패",6],["은화",264]],"순환의 고리 - 돼지":[["돼지 석상",2],["천부인 - 목",2],["산호",10]]},"k":484,"x":{"lock":true}},{"id":169,"n":"낡은 용골","c":"함선 · 용골","grp":"함선","sub":"용골","grade":"일반","part":null,"o":1,"g":[["참나무",50],["철",28],["은화",836]],"tree":{},"k":485},{"id":170,"n":"참나무 용골","c":"함선 · 용골","grp":"함선","sub":"용골","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",25],["은화",1671]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":486},{"id":171,"n":"단단한 용골","c":"함선 · 용골","grp":"함선","sub":"용골","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",50],["은화",3342]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":487},{"id":172,"n":"정교한 용골","c":"함선 · 용골","grp":"함선","sub":"용골","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",5],["옥 원석",12],["노동",50]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":488},{"id":173,"n":"짜맞춤 용골","c":"함선 · 용골","grp":"함선","sub":"용골","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",12],["옥 원석",20],["노동",100]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":489},{"id":174,"n":"장인의 용골","c":"함선 · 용골","grp":"함선","sub":"용골","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",40],["옥",34],["노동",150]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":490},{"id":175,"n":"철보강 용골","c":"함선 · 용골","grp":"함선","sub":"용골","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",90],["노동",150],["순환의 고리 - 토끼",3]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]],"순환의 고리 - 토끼":[["토끼 석상",2],["천부인 - 금",2],["금",10]]},"k":491},{"id":176,"n":"낡은 닻","c":"함선 · 닻","grp":"함선","sub":"닻","grade":"일반","part":null,"o":1,"g":[["참나무",50],["철",28],["은화",836]],"tree":{},"k":492},{"id":177,"n":"참나무 닻","c":"함선 · 닻","grp":"함선","sub":"닻","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",25],["은화",1671]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":493},{"id":178,"n":"단단한 닻","c":"함선 · 닻","grp":"함선","sub":"닻","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",50],["은화",3342]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":494},{"id":179,"n":"정교한 닻","c":"함선 · 닻","grp":"함선","sub":"닻","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",5],["진주 조개",12],["노동",50]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":495},{"id":180,"n":"개량된 닻","c":"함선 · 닻","grp":"함선","sub":"닻","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",12],["진주 조개",18],["노동",100]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":496},{"id":181,"n":"장인의 닻","c":"함선 · 닻","grp":"함선","sub":"닻","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",40],["진주",30],["노동",150]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":497},{"id":182,"n":"철보강 닻","c":"함선 · 닻","grp":"함선","sub":"닻","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",90],["노동",150],["순환의 고리 - 용",3]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]],"순환의 고리 - 용":[["용 석상",2],["천부인 - 수",2],["진주",10]]},"k":498},{"id":183,"n":"낡은 충각","c":"함선 · 충각","grp":"함선","sub":"충각","grade":"일반","part":null,"o":1,"g":[["참나무",50],["철",28],["은화",836]],"tree":{},"k":499},{"id":184,"n":"구리 충각","c":"함선 · 충각","grp":"함선","sub":"충각","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",25],["은화",1671]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":500},{"id":185,"n":"단단한 충각","c":"함선 · 충각","grp":"함선","sub":"충각","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",50],["은화",3342]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":501},{"id":186,"n":"정교한 충각","c":"함선 · 충각","grp":"함선","sub":"충각","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",5],["호박 원석",12],["노동",50]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":502},{"id":187,"n":"청동 충각","c":"함선 · 충각","grp":"함선","sub":"충각","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",12],["호박 원석",20],["노동",100]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":503},{"id":188,"n":"장인의 충각","c":"함선 · 충각","grp":"함선","sub":"충각","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",40],["호박",34],["노동",150]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":504},{"id":189,"n":"철보강 충각","c":"함선 · 충각","grp":"함선","sub":"충각","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",90],["노동",150],["순환의 고리 - 뱀",3]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]],"순환의 고리 - 뱀":[["뱀 석상",2],["천부인 - 토",2],["옥",10]]},"k":505},{"id":190,"n":"낡은 노","c":"함선 · 노","grp":"함선","sub":"노","grade":"일반","part":null,"o":1,"g":[["참나무",50],["철",28],["은화",836]],"tree":{},"k":506},{"id":191,"n":"참나무 노","c":"함선 · 노","grp":"함선","sub":"노","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",25],["은화",1671]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":507},{"id":192,"n":"단단한 노","c":"함선 · 노","grp":"함선","sub":"노","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",50],["은화",3342]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":508},{"id":193,"n":"정교한 노","c":"함선 · 노","grp":"함선","sub":"노","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",5],["금 원석",12],["노동",50]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":509},{"id":194,"n":"개량된 노","c":"함선 · 노","grp":"함선","sub":"노","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",12],["금 원석",18],["노동",100]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":510},{"id":195,"n":"장인의 노","c":"함선 · 노","grp":"함선","sub":"노","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",40],["금",30],["노동",150]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":511},{"id":196,"n":"철보강 노","c":"함선 · 노","grp":"함선","sub":"노","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",90],["노동",150],["순환의 고리 - 개",3]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]],"순환의 고리 - 개":[["개 석상",2],["천부인 - 화",2],["호박",10]]},"k":512},{"id":197,"n":"낡은 돛","c":"함선 · 돛","grp":"함선","sub":"돛","grade":"일반","part":null,"o":1,"g":[["참나무",50],["철",28],["은화",836]],"tree":{},"k":513},{"id":198,"n":"삼베 돛","c":"함선 · 돛","grp":"함선","sub":"돛","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",25],["은화",1671]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":514},{"id":199,"n":"단단한 돛","c":"함선 · 돛","grp":"함선","sub":"돛","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",50],["은화",3342]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]]},"k":515},{"id":200,"n":"정교한 돛","c":"함선 · 돛","grp":"함선","sub":"돛","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",5],["목화솜",12],["노동",50]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":516},{"id":201,"n":"개량된 돛","c":"함선 · 돛","grp":"함선","sub":"돛","grade":"희귀","part":null,"o":1,"g":[["함선 자재(중급)",12],["목화솜",20],["노동",100]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":517},{"id":202,"n":"장인의 돛","c":"함선 · 돛","grp":"함선","sub":"돛","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",40],["산호",34],["노동",150]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]]},"k":518},{"id":203,"n":"보강된 돛","c":"함선 · 돛","grp":"함선","sub":"돛","grade":"영웅","part":null,"o":1,"g":[["함선 자재(중급)",90],["노동",150],["순환의 고리 - 돼지",3]],"tree":{"함선 자재(중급)":[["함선 자재(초급)",2],["염료",1],["은화",264]],"순환의 고리 - 돼지":[["돼지 석상",2],["천부인 - 목",2],["산호",10]]},"k":519},{"id":204,"n":"장비의 조각 (거래불가)","c":"장수·성장 · 장비조각","grp":"장수·성장","sub":"장비조각","grade":"고급","part":null,"o":3,"g":[["생가죽",150],["참나무",60],["은화",5013]],"tree":{},"k":520},{"id":205,"n":"장비의 조각 (거래불가)","c":"장수·성장 · 장비조각","grp":"장수·성장","sub":"장비조각","grade":"고급","part":null,"o":5,"g":[["철",150],["참나무",200],["은화",7519]],"tree":{},"k":521},{"id":206,"n":"혼천의","c":"장수·성장 · 기타","grp":"장수·성장","sub":"기타","grade":"영웅","part":null,"o":1,"g":[["호롱불",10],["연구서",100],["금화",1800]],"tree":{},"k":53},{"id":207,"n":"경험의 서 (1만)","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["병장도설(1권)",5],["은화",528]],"tree":{},"k":178},{"id":208,"n":"경험의 서 (5만)","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["병장도설(2권)",10],["은화",2639]],"tree":{},"k":174},{"id":209,"n":"경험의 서 (30만)","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"영웅","part":null,"o":1,"g":[["병장도설(3권)",20],["은화",15000]],"tree":{},"k":180},{"id":210,"n":"경험의 서 (200만)","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"전설","part":null,"o":1,"g":[["병장도설(4권)",30],["은화",158000]],"tree":{},"k":522},{"id":211,"n":"호랑이 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["호랑이 목상",20],["금화",800]],"tree":{},"k":99},{"id":212,"n":"토끼 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["토끼 목상",20],["금화",800]],"tree":{},"k":95},{"id":213,"n":"용 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["용 목상",20],["금화",800]],"tree":{},"k":100},{"id":214,"n":"뱀 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["뱀 목상",20],["금화",800]],"tree":{},"k":96},{"id":215,"n":"개 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["개 목상",20],["금화",800]],"tree":{},"k":102},{"id":216,"n":"돼지 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["돼지 목상",20],["금화",800]],"tree":{},"k":107},{"id":217,"n":"소 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["소 목상",20],["금화",400]],"tree":{},"k":94},{"id":218,"n":"원숭이 석상","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"희귀","part":null,"o":1,"g":[["원숭이 목상",20],["금화",400]],"tree":{},"k":101},{"id":219,"n":"장수의 추억","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"영웅","part":null,"o":5,"g":[["현무의 심장",1],["다이묘의 증서",2]],"tree":{},"k":136},{"id":220,"n":"장인의 기억","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"영웅","part":null,"o":5,"g":[["주작의 깃털",3],["도둑의 기술",6]],"tree":{},"k":132},{"id":221,"n":"조선공의 기억","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"영웅","part":null,"o":5,"g":[["청룡의 비늘",5],["자연의 섭리",10]],"tree":{},"k":137},{"id":222,"n":"조련의 달인","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"영웅","part":null,"o":10,"g":[["노동",200],["자연의 섭리",10],["은화",87000]],"tree":{},"k":171,"x":{"lock":true,"timer":"08:32:10"}},{"id":223,"n":"조련의 달인","c":"장수·성장 · 성장","grp":"장수·성장","sub":"성장","grade":"영웅","part":null,"o":10,"g":[["노동",600],["초식 동물 사료(중급)",10],["은화",263000]],"tree":{"초식 동물 사료(중급)":[["초식 동물 사료(초급)",2],["사과",6],["은화",176]]},"k":171},{"id":224,"n":"세공 망치","c":"장수·성장 · 기타","grp":"장수·성장","sub":"기타","grade":"영웅","part":null,"o":10,"g":[["노동",1000],["장인의 손가방",10],["금화",10000]],"tree":{"장인의 손가방":[["장인의 기억",10],["운철",10],["장비 제련석",20]]},"k":523},{"id":225,"n":"진품 돋보기","c":"장수·성장 · 기타","grp":"장수·성장","sub":"기타","grade":"영웅","part":null,"o":10,"g":[["노동",1500],["조선공의 손가방",10],["금화",15000]],"tree":{"조선공의 손가방":[["조선공의 기억",10],["상급 은",10],["보물 제련석",20]]},"k":524},{"id":226,"n":"통제사 이순신의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"신화","part":null,"o":6000,"g":[["통제사 이순신 (Lv.75)",1],["편지",1],["무사의 조각",6000],["토끼 석상",500]],"tree":{"무사의 조각":[["무사의 정수",12],["3급 공신교서",66],["은화",3920]],"토끼 석상":[["토끼 목상",20],["금화",800]],"편지":[["장수의 추억",1],["은화",1414]]},"k":0,"x":{"notes":["<b>통제사 이순신 (Lv.75)</b>는 전설 등급 이순신의 <b>9성 승급(최대 레벨 70→75)</b>을 마친 상태예요. 장수 승급 화면(2026-12-26 21:15) 기준 9성 승급 1회에 이순신의 조각 12,000 + 편지 600 + 은화 6,000,000이 들어요. 8성 이하 승급 수치는 스크린샷에 없어 담지 않았어요.","<b>편지</b>는 전설 등급 이순신의 고유장비예요(끊어진 등자와 같은 방식 · <b>1배</b>): 장수의 추억 1 + 은화 1,414. 신화 등급 장수의 고유장비는 <b>2배</b>(장수의 추억 2 + 은화 2,828)예요.","'장수 정보' 탭의 <b>고유 장비 · 신화 통제사 이순신 제작 조건</b> 카드에서 청옥석 환산을 볼 수 있어요."]}},{"id":227,"n":"통제영 거북선의 조각","c":"병기·함선 조각 · 함선","grp":"병기·함선 조각","sub":"함선","grade":"신화","part":null,"o":2000,"g":[["통제영 거북선 (Lv.65)",1],["거북선 설계도",1],["무사의 조각",6000],["돼지 석상",500]],"tree":{"무사의 조각":[["무사의 정수",12],["3급 공신교서",66],["은화",3920]],"돼지 석상":[["돼지 목상",20],["금화",800]]},"k":19},{"id":228,"n":"무사의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"전설","part":null,"o":20,"g":[["무사의 정수",12],["3급 공신교서",66],["은화",3920]],"tree":{},"k":6},{"id":229,"n":"권율의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"전설","part":null,"o":1500,"g":[["Lv.55 황진",1],["Lv.55 선거이",1],["은화",871000]],"tree":{},"k":1},{"id":230,"n":"류성룡의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"전설","part":null,"o":1500,"g":[["Lv.55 김응서",1],["Lv.55 신립",1],["은화",871000]],"tree":{},"k":7},{"id":231,"n":"이순신의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"전설","part":null,"o":1500,"g":[["Lv.55 이억기",1],["Lv.55 권준",1],["은화",871000]],"tree":{},"k":8},{"id":232,"n":"광해군의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"전설","part":null,"o":1500,"g":[["Lv.55 허준",1],["Lv.55 사야가",1],["은화",871000]],"tree":{},"k":3},{"id":233,"n":"황진의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":16},{"id":234,"n":"선거이의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":23},{"id":235,"n":"김응서의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":21},{"id":236,"n":"신립의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":28},{"id":237,"n":"이억기의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":15},{"id":238,"n":"권준의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":20},{"id":239,"n":"허준의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":24},{"id":240,"n":"사야가의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":30},{"id":241,"n":"사명대사의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":27},{"id":242,"n":"김덕령의 조각","c":"장수 조각 · 조선","grp":"장수 조각","sub":"조선","grade":"영웅","part":null,"o":20,"g":[["조선의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":22},{"id":243,"n":"고니시 유키나가의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"전설","part":null,"o":1500,"g":[["Lv.55 우키타 히데이에",1],["Lv.55 아사코",1],["은화",871000]],"tree":{},"k":2},{"id":244,"n":"구로다 나가마사의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"전설","part":null,"o":1500,"g":[["Lv.55 구루시마 미치후사",1],["Lv.55 구키 요시타카",1],["은화",871000]],"tree":{},"k":5},{"id":245,"n":"고바야카와 다카카게의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"전설","part":null,"o":1500,"g":[["Lv.55 게이테스 겐소",1],["Lv.55 시마즈 요시히로",1],["은화",871000]],"tree":{},"k":10},{"id":246,"n":"우키타 히데이에의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":31},{"id":247,"n":"고바야카와 히데아키의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":33},{"id":248,"n":"구루시마 미치후사의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":26},{"id":249,"n":"구키 요시타카의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":38},{"id":250,"n":"게이테스 겐소의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":29},{"id":251,"n":"시마즈 요시히로의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":37},{"id":252,"n":"도도 다카토라의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":32},{"id":253,"n":"아사코의 조각","c":"장수 조각 · 일본","grp":"장수 조각","sub":"일본","grade":"영웅","part":null,"o":20,"g":[["일본의 정수",12],["다이묘의 증서",14],["은화",1656]],"tree":{},"k":25},{"id":254,"n":"이여송의 조각","c":"장수 조각 · 명","grp":"장수 조각","sub":"명","grade":"전설","part":null,"o":1500,"g":[["Lv.55 양호",1],["Lv.55 마귀",1],["은화",871000]],"tree":{},"k":17},{"id":255,"n":"진린의 조각","c":"장수 조각 · 명","grp":"장수 조각","sub":"명","grade":"전설","part":null,"o":1500,"g":[["Lv.55 양호",1],["Lv.55 양무영",1],["은화",871000]],"tree":{},"k":13},{"id":256,"n":"양호의 조각","c":"장수 조각 · 명","grp":"장수 조각","sub":"명","grade":"영웅","part":null,"o":20,"g":[["명의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":34},{"id":257,"n":"마귀의 조각","c":"장수 조각 · 명","grp":"장수 조각","sub":"명","grade":"영웅","part":null,"o":20,"g":[["명의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":39},{"id":258,"n":"양무영의 조각","c":"장수 조각 · 명","grp":"장수 조각","sub":"명","grade":"영웅","part":null,"o":20,"g":[["명의 정수",12],["3급 공신교서",28],["은화",1656]],"tree":{},"k":35},{"id":259,"n":"화차의 조각","c":"병기·함선 조각 · 병기","grp":"병기·함선 조각","sub":"병기","grade":"전설","part":null,"o":20,"g":[["병기의 정수",30],["3급 공신교서",192],["은화",11000]],"tree":{},"k":9},{"id":260,"n":"대완구의 조각","c":"병기·함선 조각 · 병기","grp":"병기·함선 조각","sub":"병기","grade":"전설","part":null,"o":20,"g":[["병기의 정수",30],["3급 공신교서",192],["은화",11000]],"tree":{},"k":4},{"id":261,"n":"귀갑차의 조각","c":"병기·함선 조각 · 병기","grp":"병기·함선 조각","sub":"병기","grade":"전설","part":null,"o":20,"g":[["병기의 정수",30],["3급 공신교서",192],["은화",11000]],"tree":{},"k":11},{"id":262,"n":"대철포의 조각","c":"병기·함선 조각 · 병기","grp":"병기·함선 조각","sub":"병기","grade":"전설","part":null,"o":20,"g":[["병기의 정수",30],["3급 공신교서",192],["은화",11000]],"tree":{},"k":12},{"id":263,"n":"불랑기포의 조각","c":"병기·함선 조각 · 병기","grp":"병기·함선 조각","sub":"병기","grade":"전설","part":null,"o":20,"g":[["병기의 정수",30],["3급 공신교서",192],["은화",11000]],"tree":{},"k":18},{"id":264,"n":"수레의 조각","c":"병기·함선 조각 · 병기","grp":"병기·함선 조각","sub":"병기","grade":"희귀","part":null,"o":20,"g":[["병기의 정수",4],["3급 공신교서",24],["은화",1481]],"tree":{},"k":43},{"id":265,"n":"공성탑의 조각","c":"병기·함선 조각 · 병기","grp":"병기·함선 조각","sub":"병기","grade":"희귀","part":null,"o":20,"g":[["병기의 정수",4],["3급 공신교서",24],["은화",1481]],"tree":{},"k":48},{"id":266,"n":"거북선의 조각","c":"병기·함선 조각 · 함선","grp":"병기·함선 조각","sub":"함선","grade":"전설","part":null,"o":20,"g":[["함선의 정수",30],["3급 공신교서",320],["은화",19000]],"tree":{},"k":14},{"id":267,"n":"판옥선의 조각","c":"병기·함선 조각 · 함선","grp":"병기·함선 조각","sub":"함선","grade":"영웅","part":null,"o":20,"g":[["함선의 정수",12],["3급 공신교서",136],["은화",8014]],"tree":{},"k":40},{"id":268,"n":"아타케부네의 조각","c":"병기·함선 조각 · 함선","grp":"병기·함선 조각","sub":"함선","grade":"영웅","part":null,"o":20,"g":[["함선의 정수",12],["3급 공신교서",136],["은화",8014]],"tree":{},"k":36},{"id":269,"n":"세키부네의 조각","c":"병기·함선 조각 · 함선","grp":"병기·함선 조각","sub":"함선","grade":"영웅","part":null,"o":20,"g":[["함선의 정수",12],["3급 공신교서",136],["은화",8014]],"tree":{},"k":41},{"id":270,"n":"사선의 조각","c":"병기·함선 조각 · 함선","grp":"병기·함선 조각","sub":"함선","grade":"영웅","part":null,"o":20,"g":[["함선의 정수",12],["3급 공신교서",136],["은화",8014]],"tree":{},"k":42},{"id":271,"n":"카락선의 조각","c":"병기·함선 조각 · 함선","grp":"병기·함선 조각","sub":"함선","grade":"영웅","part":null,"o":20,"g":[["함선의 정수",12],["3급 공신교서",136],["은화",8014]],"tree":{},"k":47},{"id":272,"n":"영웅 장수 상자 (확률)","c":"상자 · 장수 상자","grp":"상자","sub":"장수 상자","grade":"영웅","part":null,"o":2,"g":[["Lv.30 장수 1(미확인)",1],["Lv.30 장수 2(미확인)",1],["Lv.30 장수 3(미확인)",1]],"tree":{},"k":532},{"id":273,"n":"영웅 장수 상자 (확률)","c":"상자 · 장수 상자","grp":"상자","sub":"장수 상자","grade":"영웅","part":null,"o":2,"g":[["장수 조각 1(미확인)",300],["장수 조각 2(미확인)",300],["장수 조각 3(미확인)",300]],"tree":{},"k":532},{"id":274,"n":"전설 병기 상자 (확률)","c":"상자 · 병기 상자","grp":"상자","sub":"병기 상자","grade":"전설","part":null,"o":1,"g":[["수레의 조각",800],["공성탑의 조각",800],["금화",30000]],"tree":{"수레의 조각":[["병기의 정수",4],["3급 공신교서",24],["은화",1481]],"공성탑의 조각":[["병기의 정수",4],["3급 공신교서",24],["은화",1481]]},"k":533},{"id":275,"n":"순환의 고리 - 호랑이","c":"재료 가공 · 순환의 고리","grp":"재료 가공","sub":"순환의 고리","grade":"희귀","part":null,"o":1,"g":[["호랑이 석상",2],["천부인 - 인",2],["금강석",10]],"tree":{"호랑이 석상":[["호랑이 목상",20],["금화",800]]},"k":103},{"id":276,"n":"순환의 고리 - 뱀","c":"재료 가공 · 순환의 고리","grp":"재료 가공","sub":"순환의 고리","grade":"희귀","part":null,"o":1,"g":[["뱀 석상",2],["천부인 - 토",2],["옥",10]],"tree":{"뱀 석상":[["뱀 목상",20],["금화",800]]},"k":109},{"id":277,"n":"순환의 고리 - 용","c":"재료 가공 · 순환의 고리","grp":"재료 가공","sub":"순환의 고리","grade":"희귀","part":null,"o":1,"g":[["용 석상",2],["천부인 - 수",2],["진주",10]],"tree":{"용 석상":[["용 목상",20],["금화",800]]},"k":104},{"id":278,"n":"순환의 고리 - 개","c":"재료 가공 · 순환의 고리","grp":"재료 가공","sub":"순환의 고리","grade":"희귀","part":null,"o":1,"g":[["개 석상",2],["천부인 - 화",2],["호박",10]],"tree":{"개 석상":[["개 목상",20],["금화",800]]},"k":105},{"id":279,"n":"순환의 고리 - 토끼","c":"재료 가공 · 순환의 고리","grp":"재료 가공","sub":"순환의 고리","grade":"희귀","part":null,"o":1,"g":[["토끼 석상",2],["천부인 - 금",2],["금",10]],"tree":{"토끼 석상":[["토끼 목상",20],["금화",800]]},"k":108},{"id":280,"n":"순환의 고리 - 돼지","c":"재료 가공 · 순환의 고리","grp":"재료 가공","sub":"순환의 고리","grade":"희귀","part":null,"o":1,"g":[["돼지 석상",2],["천부인 - 목",2],["산호",10]],"tree":{"돼지 석상":[["돼지 목상",20],["금화",800]]},"k":110},{"id":281,"n":"무기 자재(초급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["철",4],["생가죽",2],["은화",88]],"tree":{},"k":233},{"id":282,"n":"무기 자재(중급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["무기 자재(초급)",2],["어유",4],["은화",262]],"tree":{"무기 자재(초급)":[["철",4],["생가죽",2],["은화",88]],"어유":[["고등어",2],["수액",2],["은화",35]]},"k":238},{"id":283,"n":"갑주 자재(초급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["철",1],["누에",2],["은화",88]],"tree":{},"k":239},{"id":284,"n":"갑주 자재(중급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["갑주 자재(초급)",2],["풀무",5],["은화",262]],"tree":{"갑주 자재(초급)":[["철",1],["누에",2],["은화",88]],"풀무":[["뽕나무",1],["생가죽",1],["은화",9]]},"k":240},{"id":285,"n":"의복 자재(초급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["누에",2],["목화솜",1],["은화",88]],"tree":{},"k":241},{"id":286,"n":"의복 자재(중급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["의복 자재(초급)",2],["베틀",5],["은화",262]],"tree":{"의복 자재(초급)":[["누에",2],["목화솜",1],["은화",88]],"베틀":[["참나무",1],["철",1],["은화",9]]},"k":245},{"id":287,"n":"장신구 자재(초급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["목화솜",4],["생가죽",2],["은화",88]],"tree":{},"k":246},{"id":288,"n":"장신구 자재(중급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["장신구 자재(초급)",2],["어유",4],["은화",262]],"tree":{"장신구 자재(초급)":[["목화솜",4],["생가죽",2],["은화",88]],"어유":[["고등어",2],["수액",2],["은화",35]]},"k":243},{"id":289,"n":"병기 자재(초급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["생가죽",5],["참나무",2],["은화",88]],"tree":{},"k":248},{"id":290,"n":"병기 자재(중급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["병기 자재(초급)",2],["대패",6],["은화",262]],"tree":{"병기 자재(초급)":[["생가죽",5],["참나무",2],["은화",88]],"대패":[["뽕나무",1],["철",1],["은화",9]]},"k":253},{"id":291,"n":"함선 자재(초급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["참나무",4],["철",3],["은화",88]],"tree":{},"k":254},{"id":292,"n":"함선 자재(중급)","c":"재료 가공 · 자재","grp":"재료 가공","sub":"자재","grade":"고급","part":null,"o":1,"g":[["함선 자재(초급)",2],["염료",1],["은화",262]],"tree":{"함선 자재(초급)":[["참나무",4],["철",3],["은화",88]],"염료":[["쪽풀",1],["황금풀",1],["은화",79]]},"k":250},{"id":293,"n":"고추장","c":"재료 가공 · 식재료","grp":"재료 가공","sub":"식재료","grade":"고급","part":null,"o":1,"g":[["고추",3],["사과",4]],"tree":{},"k":307},{"id":294,"n":"간장","c":"재료 가공 · 식재료","grp":"재료 가공","sub":"식재료","grade":"고급","part":null,"o":1,"g":[["콩",2],["소금",1],["은화",35]],"tree":{},"k":308},{"id":295,"n":"단즙","c":"재료 가공 · 식재료","grp":"재료 가공","sub":"식재료","grade":"고급","part":null,"o":1,"g":[["꿀",1],["대추",1],["은화",88]],"tree":{},"k":313},{"id":296,"n":"어유","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":3,"g":[["고등어",2],["수액",2],["은화",35]],"tree":{},"k":287},{"id":297,"n":"베틀","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":1,"g":[["참나무",1],["철",1],["은화",9]],"tree":{},"k":282},{"id":298,"n":"대패","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":1,"g":[["뽕나무",1],["철",1],["은화",9]],"tree":{},"k":286},{"id":299,"n":"풀무","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":1,"g":[["뽕나무",1],["생가죽",1],["은화",9]],"tree":{},"k":280},{"id":300,"n":"염료","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":2,"g":[["쪽풀",1],["황금풀",1],["은화",79]],"tree":{},"k":285},{"id":301,"n":"솥","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":1,"g":[["철",10],["은화",44]],"tree":{},"k":310},{"id":302,"n":"한지","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":4,"g":[["뽕나무 껍질",4],["솥",1],["은화",419]],"tree":{"솥":[["철",10],["은화",44]]},"k":315},{"id":303,"n":"한지","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":4,"g":[["닥나무 껍질",4],["솥",1],["은화",419]],"tree":{"솥":[["철",10],["은화",44]]},"k":315},{"id":304,"n":"장인의 손가방","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":1,"g":[["장인의 기억",10],["운철",10],["장비 제련석",20]],"tree":{"장인의 기억":[["주작의 깃털",3],["도둑의 기술",6]]},"k":525},{"id":305,"n":"조선공의 손가방","c":"재료 가공 · 잡화","grp":"재료 가공","sub":"잡화","grade":"고급","part":null,"o":1,"g":[["조선공의 기억",10],["상급 은",10],["보물 제련석",20]],"tree":{"조선공의 기억":[["청룡의 비늘",5],["자연의 섭리",10]]},"k":526},{"id":306,"n":"은화(10만)","c":"재화 · 은화","grp":"재화","sub":"은화","grade":"영웅","part":null,"o":1,"g":[["철",130],["풀무",10]],"tree":{"풀무":[["뽕나무",1],["생가죽",1],["은화",9]]},"k":50},{"id":307,"n":"은화(50만)","c":"재화 · 은화","grp":"재화","sub":"은화","grade":"영웅","part":null,"o":1,"g":[["철",580],["풀무",45]],"tree":{"풀무":[["뽕나무",1],["생가죽",1],["은화",9]]},"k":50},{"id":308,"n":"은화(100만)","c":"재화 · 은화","grp":"재화","sub":"은화","grade":"전설","part":null,"o":1,"g":[["철",1000],["풀무",80]],"tree":{"풀무":[["뽕나무",1],["생가죽",1],["은화",9]]},"k":50},{"id":309,"n":"은화(100만)","c":"재화 · 은화","grp":"재화","sub":"은화","grade":"전설","part":null,"o":2,"g":[["철",2000],["풀무",160]],"tree":{"풀무":[["뽕나무",1],["생가죽",1],["은화",9]]},"k":50,"x":{"lock":true}},{"id":310,"n":"금화(1,000)","c":"재화 · 금화","grp":"재화","sub":"금화","grade":"희귀","part":null,"o":1,"g":[["금",30],["은화",1568]],"tree":{},"k":46},{"id":311,"n":"금화(5,000)","c":"재화 · 금화","grp":"재화","sub":"금화","grade":"희귀","part":null,"o":1,"g":[["금",140],["은화",15000]],"tree":{},"k":46,"x":{"lock":true}},{"id":312,"n":"금화(5,000)","c":"재화 · 금화","grp":"재화","sub":"금화","grade":"희귀","part":null,"o":2,"g":[["금",280],["은화",156000]],"tree":{},"k":46,"x":{"lock":true}},{"id":313,"n":"순간 이동 주문서 (40)","c":"증서 · 순간 이동 주문서","grp":"증서","sub":"순간 이동 주문서","grade":"희귀","part":null,"o":40,"g":[["청혼단",4],["한지",4],["은화",210]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":77},{"id":314,"n":"순간 이동 주문서 (200)","c":"증서 · 순간 이동 주문서","grp":"증서","sub":"순간 이동 주문서","grade":"희귀","part":null,"o":200,"g":[["청혼단",20],["한지",20],["은화",1046]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":77},{"id":315,"n":"순간 이동 주문서 (600)","c":"증서 · 순간 이동 주문서","grp":"증서","sub":"순간 이동 주문서","grade":"희귀","part":null,"o":600,"g":[["청혼단",60],["한지",60],["은화",3049]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":77},{"id":316,"n":"훈련도감 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":3,"g":[["다이묘의 증서",3],["한지",3],["은화",305]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":55},{"id":317,"n":"훈련도감 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":3,"g":[["다이묘의 증서",6],["한지",6],["은화",610]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":55},{"id":318,"n":"훈련도감 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":3,"g":[["다이묘의 증서",12],["한지",12],["은화",1220]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":55},{"id":319,"n":"전적비 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":4,"g":[["3급 공신교서",14],["한지",4],["은화",610]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":56},{"id":320,"n":"전적비 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":4,"g":[["3급 공신교서",28],["한지",8],["은화",1220]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":56},{"id":321,"n":"전적비 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":4,"g":[["3급 공신교서",56],["한지",16],["은화",2440]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":56},{"id":322,"n":"결투장 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"고급","part":null,"o":2,"g":[["도둑의 기술",4],["한지",2],["은화",340]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":59},{"id":323,"n":"결투장 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"고급","part":null,"o":2,"g":[["도둑의 기술",8],["한지",4],["은화",680]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":59},{"id":324,"n":"결투장 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"고급","part":null,"o":2,"g":[["도둑의 기술",16],["한지",8],["은화",1394]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":59},{"id":325,"n":"통제영 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":3,"g":[["다이묘의 증서",3],["한지",3],["은화",305]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":61},{"id":326,"n":"통제영 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":3,"g":[["다이묘의 증서",6],["한지",6],["은화",610]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":61},{"id":327,"n":"통제영 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":3,"g":[["다이묘의 증서",12],["한지",12],["은화",1220]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":61},{"id":328,"n":"신수 소환 주문서","c":"증서 · 소환·결계부","grp":"증서","sub":"소환·결계부","grade":"희귀","part":null,"o":1,"g":[["금줄",5],["한지",1],["은화",253]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":60},{"id":329,"n":"신수 소환 주문서","c":"증서 · 소환·결계부","grp":"증서","sub":"소환·결계부","grade":"희귀","part":null,"o":1,"g":[["에마",5],["한지",1],["은화",244]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":60},{"id":330,"n":"결계부","c":"증서 · 소환·결계부","grp":"증서","sub":"소환·결계부","grade":"고급","part":null,"o":1,"g":[["동물의 피",1],["한지",1],["은화",305]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":534},{"id":331,"n":"결계부","c":"증서 · 소환·결계부","grp":"증서","sub":"소환·결계부","grade":"고급","part":null,"o":100,"g":[["한지",100],["금화",20000]],"tree":{"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":534},{"id":332,"n":"공방 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":10,"g":[["대패",10],["한지",10],["은화",436]],"tree":{"대패":[["뽕나무",1],["철",1],["은화",9]],"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":62},{"id":333,"n":"공방 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":10,"g":[["풀무",20],["한지",20],["은화",854]],"tree":{"풀무":[["뽕나무",1],["생가죽",1],["은화",9]],"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":62},{"id":334,"n":"공방 이용권","c":"증서 · 이용권","grp":"증서","sub":"이용권","grade":"희귀","part":null,"o":10,"g":[["베틀",40],["한지",40],["은화",1656]],"tree":{"베틀":[["참나무",1],["철",1],["은화",9]],"한지":[["뽕나무 껍질",4],["솥",1],["은화",419]]},"k":62}],"iconByName":{"통제사 이순신의 조각":0,"권율의 조각":1,"고니시 유키나가의 조각":2,"광해군의 조각":3,"대완구의 조각":4,"무사의 조각":6,"류성룡의 조각":7,"이순신의 조각":8,"화차의 조각":9,"고바야카와 다카카게의 조각":10,"귀갑차의 조각":11,"대철포의 조각":12,"진린의 조각":13,"거북선의 조각":14,"이억기의 조각":15,"황진의 조각":16,"이여송의 조각":17,"불랑기포의 조각":18,"통제영 거북선의 조각":19,"권준의 조각":20,"김응서의 조각":21,"김덕령의 조각":22,"선거이의 조각":23,"허준의 조각":24,"아사코의 조각":25,"구루시마 미치후사의 조각":26,"사명대사의 조각":27,"신립의 조각":28,"사야가의 조각":30,"우키타 히데이에의 조각":31,"도도 다카토라의 조각":32,"고바야카와 히데아키의 조각":33,"양호의 조각":34,"양무영의 조각":35,"아타케부네의 조각":36,"시마즈 요시히로의 조각":37,"구키 요시타카의 조각":38,"마귀의 조각":39,"판옥선의 조각":40,"세키부네의 조각":41,"사선의 조각":42,"수레의 조각":43,"귀납의 조각":44,"방독의 조각":45,"금화":46,"카락선의 조각":47,"금옥의 조각":49,"은화":50,"상급 임명장":51,"연구서":52,"혼천의":53,"장비 제련석":54,"훈련도감 이용권":55,"전적비 이용권":56,"호롱불":57,"보물 제련석":58,"결투장 이용권":59,"신수 소환 주문서":60,"통제영 이용권":61,"공방 이용권":62,"조선의 정수":63,"명의 정수":64,"함선의 정수":65,"3급 공신교서":66,"노동":67,"일본의 정수":68,"병기의 정수":69,"무사의 정수":70,"다이묘의 증서":71,"의욕(제조)":72,"카타나 조각":73,"무당 부채":74,"두목의 비밀 장부":75,"거대한 백호 발톱":76,"순간 이동 주문서":77,"찢겨진 군기 조각":78,"주술 방울":79,"두목 인장 반지":80,"얼어붙은 정수":81,"금색 군바":82,"약탈한 주화":83,"불길한 기운의 곡옥":84,"소 목상":85,"토끼 목상":86,"도우란":87,"원혼의 정수":88,"잠망경":89,"호랑이 목상":90,"용 목상":91,"뱀 목상":92,"개 목상":93,"소 석상":94,"토끼 석상":95,"뱀 석상":96,"원숭이 목상":97,"돼지 목상":98,"호랑이 석상":99,"용 석상":100,"원숭이 석상":101,"개 석상":102,"순환의 고리 - 호랑이":103,"순환의 고리 - 용":104,"순환의 고리 - 개":105,"천부인 - 인":106,"돼지 석상":107,"순환의 고리 - 토끼":108,"순환의 고리 - 뱀":109,"순환의 고리 - 돼지":110,"천부인 - 토":111,"천부인 - 수":112,"천부인 - 금":113,"호랑이 수호수 상자":114,"보물 상자[4티어]":115,"일본 보물 상자 [4~5티어]":116,"천부인 - 화":117,"천부인 - 목":118,"곰 수호수 상자":119,"보물 상자[5티어]":120,"귀보살의 비밀 보따리 (확률)":121,"수문장의 비밀 보따리 (확률)":122,"우두머리의 비밀 보따리 (확률)":123,"귀면 무사의 비밀 보따리 Lv.2":124,"함대장의 비밀 보따리 Lv.1":125,"산중왕의 비밀 보따리 (확률)":126,"귀면 무사의 비밀 보따리 Lv.1":127,"귀면 무사의 비밀 보따리 Lv.3":128,"함대장의 비밀 보따리 Lv.2":129,"함대장의 비밀 보따리 Lv.3":130,"자연의 섭리":131,"장인의 기억":132,"현무의 심장":133,"청룡의 비늘":134,"도둑의 기술":135,"장수의 추억":136,"조선공의 기억":137,"주작의 깃털":138,"강근환[초급]":139,"강근환[중급]":140,"철갑환[초급]":141,"철갑환[상급]":142,"장수환[중급]":143,"진격단[초급]":144,"강근환[상급]":145,"철갑환[중급]":146,"장수환[초급]":147,"장수환[상급]":148,"진격단[중급]":149,"진격단[상급]":150,"유연고[중급]":151,"총명탕[초급]":152,"총명탕[상급]":153,"부귀탕[중급]":154,"유연고[초급]":155,"유연고[상급]":156,"총명탕[중급]":157,"부귀탕[초급]":158,"부귀탕[상급]":159,"주먹밥":160,"3첩 반상":161,"7첩 반상":162,"수리 목판":163,"2단 수리공구":164,"찬합":165,"5첩 반상":166,"가이세키":167,"1단 수리공구":168,"3단 수리공구":169,"4단 수리공구":170,"조련의 달인":171,"병장도설(2권)":172,"병장도설(4권)":173,"경험의 서 (5만)":174,"5단 수리공구":175,"병장도설(1권)":176,"병장도설(3권)":177,"경험의 서 (1만)":178,"경험의 서 (10만)":179,"경험의 서 (30만)":180,"된장 미끼":181,"누에 미끼":182,"초식 동물 사료(중급)":183,"육식 동물 사료(초급)":184,"기본 미끼":185,"생선 미끼":186,"초식 동물 사료(초급)":187,"초식 동물 사료(고급)":188,"육식 동물 사료(중급)":189,"육식 동물 사료(고급)":190,"요괴 사료(중급)":191,"수문장의 투구":192,"함대장의 방패":193,"산중왕 발톱":194,"요괴 사료(초급)":195,"요괴 사료(고급)":196,"저주받은 귀면":197,"소환령":198,"불상의 파편":199,"녹용":200,"웅담":201,"호랑이 가죽":202,"박쥐 날개":203,"대장의 인장":204,"멧돼지 어금니":205,"늑대 가죽":206,"반짝이는 패물":207,"깃털":208,"두꺼운 장갑판":209,"용병 계약서":210,"항해일지":211,"화약":212,"나침반":213,"그물망":214,"말린 육포":215,"해도":216,"망원경":217,"고대의 청동솥":218,"상급 은":219,"목화씨":220,"도토리":221,"집게발":222,"공세록":223,"홍패":224,"운철":225,"서리태":226,"동력 장치":227,"공명첩":228,"부시":229,"인로":230,"토벌 칙서":231,"강철 압력관":232,"무기 자재(초급)":233,"무기 자재(상급)":234,"피묻은 복면":235,"강철 이빨":236,"강철 귀박쇄":237,"무기 자재(중급)":238,"갑주 자재(초급)":239,"갑주 자재(중급)":240,"의복 자재(초급)":241,"의복 자재(상급)":242,"장신구 자재(중급)":243,"갑주 자재(상급)":244,"의복 자재(중급)":245,"장신구 자재(초급)":246,"장신구 자재(상급)":247,"병기 자재(초급)":248,"병기 자재(상급)":249,"함선 자재(중급)":250,"정화수":251,"고추":252,"병기 자재(중급)":253,"함선 자재(초급)":254,"함선 자재(상급)":255,"청혼단":256,"콩":257,"쌀":258,"대추":259,"뽕나무":260,"수액":261,"금":262,"사과":263,"꿀":264,"참나무":265,"누에":266,"상급 금":267,"금강석":268,"석탄":269,"옥":270,"호박":271,"고기(초급)":272,"상급 금강석":273,"철":274,"상급 옥":275,"상급 호박":276,"고기(중급)":277,"목화솜":278,"쪽풀":279,"풀무":280,"건조 목재":281,"베틀":282,"생가죽":283,"황금풀":284,"염료":285,"대패":286,"어유":287,"산삼":288,"인삼":289,"숙지황":290,"천궁":291,"차가버섯":292,"동충하초":293,"영지":294,"송이버섯":295,"황기":296,"감초":297,"은":298,"마늘":299,"금강 원석":300,"호박 원석":301,"진주 조개":302,"쑥":303,"금 원석":304,"옥 원석":305,"산호 조각":306,"고추장":307,"간장":308,"뽕나무 껍질":309,"솥":310,"닥나무":311,"에마":312,"닥나무 껍질":314,"한지":315,"금줄":316,"메뚜기":317,"미꾸라지":318,"전복":319,"고등어":320,"홍어":321,"소금":322,"팔괘경":323,"대구":324,"꽃게":325,"오징어":326,"산호":327,"상급 산호":328,"상급 진주":329,"곰방대":330,"[조선 주식] 낚시터 채집지":331,"[조선 주식] 콩 밭 채집지":332,"진주":333,"참빗":334,"화롯대":335,"[조선 주식] 어장 채집지":336,"[조선 주식] 논 채집지":337,"[조선 주식] 목화 밭 채집지":338,"[조선 주식] 참나무 숲 채집지":339,"[조선 주식] 닥나무 밭 채집지":340,"[조선 주식] 철 광산 채집지":341,"[조선 주식] 뽕나무 밭 채집지":342,"[조선 주식] 약초 밭 채집지":343,"[조선 주식] 석탄 광산 채집지":344,"[조선 주식] 옥 광산 채집지":345,"[조선 주식] 서낭당 채집지":346,"[일본 주식] 콩 밭 채집지":347,"[일본 주식] 뽕나무 밭 채집지":348,"[일본 주식] 약초 밭 채집지":349,"[일본 주식] 석탄 광산 채집지":350,"[일본 주식] 어장 채집지":351,"[일본 주식] 논 채집지":352,"[일본 주식] 참나무 숲 채집지":353,"[일본 주식] 금강석 광산 채집지":354,"[일본 주식] 철 광산 채집지":355,"[일본 주식] 은 광산 채집지":356,"[명 주식] 논 채집지":357,"[명 주식] 석탄 광산 채집지":358,"[일본 주식] 신사 채집지":359,"[명 주식] 약초 밭 채집지":360,"[명 주식] 사당 채집지":361,"자청비의 탕국":362,"의욕(제조)·13":364,"의욕(제조)·14":365,"낡은 환도":366,"짧은 환도":367,"장인의 환도":368,"내금위 환도":369,"장군검":370,"사인검":371,"별운검":372,"죽장창":373,"장창":374,"낭선":375,"철퇴창":376,"당파":377,"구마노야리":378,"쌍두창":379,"낡은활":380,"목궁":381,"각궁":382,"다이큐":383,"전각궁":384,"시계토유미":385,"내금위 각궁":386,"조총":387,"천보총":388,"하자마즈츠":389,"타네가시마":390,"장인의 조총":391,"사무라이즈츠":392,"금위영 조총":393,"호준포":394,"황자총통":395,"백절포":396,"타카시마류":397,"별황자총통":398,"불랑기포":399,"시바츠지포":400,"낡은 지팡이":401,"청목장":402,"봉화장":403,"귀목장":404,"야마쿠라게":405,"오봉장":406,"쿠로마도이":407,"수련복":408,"염심갑":409,"철갑":410,"비단답호":411,"도오마루":412,"유카타":413,"경번갑":414,"방령":415,"구소쿠":416,"닌자복":417,"수련모":418,"염심갑 투구":419,"철갑 투구":420,"비단 답호모":421,"도오마루 투구":422,"유카타모":423,"경번갑 투구":424,"방령모":425,"구소쿠 투구":426,"닌자복모":427,"낡은 장갑":428,"가죽 장갑":429,"목화 장갑":430,"면 장갑":431,"비단 장갑":432,"주단장갑":433,"흑 장갑":434,"낡은 혁대":435,"가죽 혁대":436,"목화 혁대":437,"면 혁대":438,"비단 혁대":439,"주단 혁대":440,"금사 혁대":441,"낡은 짚신":442,"짚신":443,"삼베신":444,"목화신":445,"가죽신":446,"태사혜":447,"흑혜":448,"통제사 이순신 (Lv.75)":528,"통제영 거북선 (Lv.65)":530,"거북선 설계도":531,"낡은 방패":451,"나무 방패":452,"광목 방패":453,"가죽 방패":454,"철 방패":455,"귀면 방패":456,"중갑 방패":457,"낡은 깃발":458,"천 깃발":459,"표식 깃발":460,"대오방기":461,"사시모노":462,"황 선기":463,"수자기":464,"낡은 손잡이":465,"참나무 손잡이":466,"단단한 손잡이":467,"정교한 손잡이":468,"장인의 손잡이":469,"철환 손잡이":470,"공성 손잡이":471,"낡은 밧줄":472,"삼베 밧줄":473,"굵은 밧줄":474,"단단한 밧줄":475,"강화 밧줄":476,"공성 밧줄":477,"낡은 바퀴":478,"목제 바퀴":479,"중형 바퀴":480,"보강 바퀴":481,"강화 바퀴":482,"대형 바퀴":483,"철제 바퀴":484,"낡은 용골":485,"참나무 용골":486,"단단한 용골":487,"정교한 용골":488,"짜맞춤 용골":489,"장인의 용골":490,"철보강 용골":491,"낡은 닻":492,"참나무 닻":493,"단단한 닻":494,"정교한 닻":495,"개량된 닻":496,"장인의 닻":497,"철보강 닻":498,"낡은 충각":499,"구리 충각":500,"단단한 충각":501,"정교한 충각":502,"청동 충각":503,"장인의 충각":504,"철보강 충각":505,"낡은 노":506,"참나무 노":507,"단단한 노":508,"정교한 노":509,"개량된 노":510,"장인의 노":511,"철보강 노":512,"낡은 돛":513,"삼베 돛":514,"단단한 돛":515,"정교한 돛":516,"개량된 돛":517,"장인의 돛":518,"보강된 돛":519,"장비의 조각 (거래불가)":520,"경험의 서 (200만)":522,"세공 망치":523,"진품 돋보기":524,"구로다 나가마사의 조각":5,"게이테스 겐소의 조각":29,"공성탑의 조각":48,"장인의 손가방":525,"조선공의 손가방":526,"영웅 장수 상자 (확률)":532,"전설 병기 상자 (확률)":533,"결계부":534,"Lv.30 장수 1(미확인)":539,"Lv.30 장수 2(미확인)":540,"Lv.30 장수 3(미확인)":541,"장수 조각 2(미확인)":542,"장수 조각 3(미확인)":543,"Lv.55 황진":544,"Lv.55 선거이":545,"Lv.55 김응서":546,"Lv.55 신립":547,"Lv.55 이억기":548,"Lv.55 권준":549,"Lv.55 허준":550,"Lv.55 사야가":551,"Lv.55 우키타 히데이에":552,"Lv.55 아사코":553,"Lv.55 구루시마 미치후사":554,"Lv.55 구키 요시타카":555,"Lv.55 게이테스 겐소":556,"Lv.55 시마즈 요시히로":557,"Lv.55 양호":558,"Lv.55 마귀":559,"Lv.55 양무영":560,"장수 조각 1(미확인)":539,"단즙":313,"편지":529,"옥주":363,"동물의 피":537},"jangsu":{"grade":"영웅","steps":[{"step":"성급 1회","lvl":"최대 레벨 50 → 55","shards":1500,"silver":15000},{"step":"성급 2회","lvl":"최대 레벨 55 → 60","shards":3000,"silver":30000}],"heroShardPriceDefault":8.5,"mythCraft":{"lv55Count":2,"shardsPerLv55":1500,"silverLv55":15000,"silver":871000,"out":1500},"source":"신립·구루시마 미치후사 승급 화면 2장 (영웅 등급 공통)","gohyu":[{"n":"편지","grade":"전설 · 이순신 고유장비","note":"끊어진 등자와 같은 방식 · 1배","g":[["장수의 추억",1],["은화",1414]]},{"n":"끊어진 등자","grade":"전설 · 조선 장수 고유장비","note":"1배","g":[["장수의 추억",1],["은화",1414]]},{"n":"신화 등급 장수 고유장비","grade":"신화","note":"2배","g":[["장수의 추억",2],["은화",2828]]}],"legendUpgrade":{"name":"전설 이순신 9성 승급 (최대 레벨 70→75)","g":[["이순신의 조각",12000],["편지",600],["은화",6000000]],"source":"장수 승급 화면 2026-12-26 21:15"},"mythAdmiral":{"shard":"통제사 이순신의 조각","out":6000,"g":[["통제사 이순신 (Lv.75)",1],["편지",1],["무사의 조각",6000],["토끼 석상",500]]}},"gearCraft":{"편지":[["장수의 추억",1],["은화",1414]],"끊어진 등자":[["장수의 추억",1],["은화",1414]]},"noTrade":{"옥주":{"label":"현금 결제 재화 · 거래소 미거래","note":"<b>옥주</b>는 현금 결제 재화예요(거래소 미거래 · 청옥석 시세 없음). 기간 상점(2026-12-26 21:13) 기준 <b>[7일] 옥주 ₩12,000</b> = 즉시 320 + 일일 50×6일(2~7일) = <b>620개</b>(약 ₩19.35/개 · 임명장 5 + 은화 16,000 포함) / <b>[14일] 옥주 1+4 ₩12,000</b> = 즉시 320 + 일일 100×13일(2~14일) = <b>1,620개</b>(약 ₩7.41/개 · 행동력 ×10 42 + 은화 23,000 포함)."},"동물의 피":{"label":"거래 불가 · 거래소 미거래","cost":0,"note":"<b>동물의 피</b>는 거래 불가 아이템이에요(거래소 미거래). 그래서 재료 원가를 <b>0</b>으로 계산했어요. <b>결계부</b> 1회 제작에 1개 들어요."}}};
+(function(){
+  'use strict';
+  const $=(s,r=document)=>r.querySelector(s);
+  const $$=(s,r=document)=>Array.prototype.slice.call(r.querySelectorAll(s));
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function icoHtml(k, cls){
+    if(k==null||k<0||!isFinite(k)) return '';
+    const sh=Math.floor(k/100), c=k%100;
+    return '<span class="ico '+(cls||'')+'" style="--cx:'+(c%10)+';--cy:'+Math.floor(c/10)+';--bg:url(sheets/s'+sh+'.webp)" aria-hidden="true"></span>';
+  }
+  const store={
+    get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+    set(k,v){try{localStorage.setItem(k,v);}catch(e){}},
+    del(k){try{localStorage.removeItem(k);}catch(e){}}
+  };
+
+  const items=DATA.items.slice();
+  const itemBy={}; items.forEach(it=>itemBy[it.n]=it);
+  const iconByName=DATA.iconByName||{};
+  const recipes=DATA.recipes;
+  const recByName={};
+  recipes.forEach(r=>{ if(!recByName[r.n] || r.id<recByName[r.n].id) recByName[r.n]=r; });
+  const BUNDLE={'은화':100000,'금화':1000};
+  const GRADE_COLOR={'일반':'#9AA0A6','고급':'#4C9A5B','희귀':'#4A80CC','영웅':'#8E63B8','전설':'#C7912E','신화':'#B44A47'};
+  const isTrade=(r)=>r.grp==='소모품'||rawP(r.n)!=null;
+  const dupCount=(()=>{const c={};recipes.forEach(r=>{c[r.n]=(c[r.n]||0)+1;});return c;})();
+  const dupIdx=(r)=>{ let n=0; for(const x of recipes){ if(x.n===r.n){ n++; if(x.id===r.id) return n; } } return 1; };
+  const fee=()=>state.fee;
+  const feeRate=()=>state.fee/100;
+
+  const state={fee:30, feeMode:'30', krw:null, matMode:'buy', tab:'rank', sort:'net', grp:'전체', sub:'전체', rq:'', rgrp:'전체', rsub:'전체', mcat:'전체', mq:'', mLimit:60, showMat:false};
+
+  function loadCfg(){
+    const fm=store.get('cfg:feeMode'); if(fm){state.feeMode=fm;}
+    if(state.feeMode==='30') state.fee=30;
+    else if(state.feeMode==='20') state.fee=20;
+    else { const v=parseFloat(store.get('cfg:fee')); state.fee=(isFinite(v)&&v>=0)?v:30; }
+    const krw=parseFloat(store.get('cfg:krw')); state.krw=(isFinite(krw)&&krw>0)?krw:null;
+    const mm=store.get('cfg:matMode'); if(mm==='buy'||mm==='gather') state.matMode=mm;
+  }
+  function saveFeeMode(mode){
+    state.feeMode=mode; store.set('cfg:feeMode',mode);
+    if(mode==='30'){state.fee=30;}
+    else if(mode==='20'){state.fee=20;}
+    else { const v=parseFloat($('#feeIn').value); state.fee=(isFinite(v)&&v>=0&&v<95)?v:30; store.set('cfg:fee', String(state.fee)); }
+  }
+  function saveMatMode(mode){ state.matMode=mode; store.set('cfg:matMode',mode); }
+
+  const SELL_ALIAS={'은화(10만)':['은화',100000],'은화(50만)':['은화',500000],'은화(100만)':['은화',1000000],'금화(1,000)':['금화',1000],'금화(5,000)':['금화',5000],'순간 이동 주문서 (40)':['순간 이동 주문서',1],'순간 이동 주문서 (200)':['순간 이동 주문서',1],'순간 이동 주문서 (600)':['순간 이동 주문서',1]};
+  const LV55_SHARDS=1500, LV55_SILVER=15000;
+  const LV55_NAMES=new Set();
+  recipes.forEach(r=>{ if(r.grp==='장수 조각'&&r.grade==='전설'){ r.g.forEach(g=>{ if(g[0].indexOf('Lv.55 ')===0) LV55_NAMES.add(g[0]); }); } });
+  function rawP(name){
+    const o=store.get('price:'+name);
+    if(o!=null&&o!==''){const v=parseFloat(o); if(isFinite(v)&&v>=0) return v;}
+    const it=itemBy[name]; if(it&&it.p!=null) return it.p;
+    const al=SELL_ALIAS[name]; if(al){ const ub=unitP(al[0]); if(ub!=null) return ub*al[1]; }
+    return null;
+  }
+  function heroShardStat(){
+    let mn=null, cnt=0;
+    for(const r of recipes){ if(r.grp==='장수 조각'&&r.grade==='영웅'){ const p=rawP(r.n); if(p!=null&&(mn==null||p<mn)) mn=p; cnt++; } }
+    return {min:mn, count:cnt};
+  }
+  function lv55Price(){
+    const hs=heroShardStat().min; const sv=unitP('은화');
+    if(hs==null||sv==null) return null;
+    return LV55_SHARDS*hs + LV55_SILVER*sv;
+  }
+  function isOver(name){
+    const o=store.get('price:'+name);
+    if(o==null||o==='') return false;
+    const it=itemBy[name]; const v=parseFloat(o);
+    return !(it&&it.p!=null&&Math.abs(v-it.p)<1e-9);
+  }
+  const NO_TRADE=DATA.noTrade||{};
+  const GEAR_CRAFT=DATA.gearCraft||{};
+  function unitP(name, seen){
+    if(LV55_NAMES.has(name)) return lv55Price();
+    const p=rawP(name); if(p!=null) return p/(BUNDLE[name]||1);
+    if(GEAR_CRAFT[name]!=null){
+      seen=seen||{}; if(seen[name]) return null; seen[name]=1;
+      let t=0, ok=true;
+      for(const it of GEAR_CRAFT[name]){ const u=unitP(it[0], seen); if(u==null){ ok=false; break; } t+=u*it[1]; }
+      if(ok) return t;
+    }
+    if(NO_TRADE[name]&&NO_TRADE[name].cost!=null) return NO_TRADE[name].cost;
+    return null;
+  }
+  function ownOf(name){
+    const o=store.get('own:'+name);
+    if(o!=null&&o!==''){const v=parseFloat(o); if(isFinite(v)&&v>=0) return v;}
+    return 0;
+  }
+  function needOf(id){ const v=parseFloat(store.get('need:'+id)); return (isFinite(v)&&v>0)?v:null; }
+  function timeOf(id){ const v=parseFloat(store.get('time:'+id)); return (isFinite(v)&&v>0)?v:null; }
+
+  function commaStr(s){ const p=String(s).split('.'); let a=p[0]; a=a.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p[1]? a+'.'+p[1] : a; }
+  function fmt(v,d){
+    if(v==null||!isFinite(v)) return '–';
+    const a=Math.abs(v); let dp;
+    if(d!==undefined) dp=d;
+    else if(a>=1000) dp=0; else if(a>=100) dp=1; else if(a>=1) dp=2; else dp=3;
+    let s=a.toFixed(dp);
+    if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,'');
+    return (v<0?'-':'')+commaStr(s);
+  }
+  function won(v){ if(state.krw==null||v==null) return ''; const w=v*state.krw/10000; return ' ≈ '+commaStr(Math.round(w))+'원'; }
+  function fmtP(v){ if(v==null||!isFinite(v)) return '–'; const a=Math.abs(v); if(a<0.01) return fmt(v,4); if(a<1) return fmt(v,3); return fmt(v,2); }
+
+  function calc(r){
+    const f=feeRate();
+    const buy=(state.matMode==='buy');
+    const sp=rawP(r.n); const out=r.o;
+    const rev=(sp==null)?null:sp*out;
+    let cost=0, miss=[];
+    for(const g of r.g){ const u=unitP(g[0]); if(u==null) miss.push(g[0]); else cost+=u*g[1]; }
+    const costOK=miss.length===0;
+    let net=null, roi=null, eff=null, sold=null;
+    if(rev!=null && costOK){
+      if(buy){ net=rev*(1-f)-cost; eff=cost; }
+      else { net=(rev-cost)*(1-f); eff=cost*(1-f); }
+      roi=(eff>0)? net/eff*100 : null;
+      sold=rev*(1-f);
+    }
+    // 시세가 없는 품목: 1단계 구매 원가 / 2단계 하위 재료 직접 제작 원가
+    const isC=(r.grp==='소모품');
+    let c1=null, c2=null, m1=[], m2=[];
+    if(!isC){
+      let s1=0;
+      for(const g of r.g){ const u=unitP(g[0]); if(u==null) m1.push(g[0]); else s1+=u*g[1]; }
+      c1 = m1.length? null : s1;
+      let s2=0; const tree=r.tree||{};
+      for(const g of r.g){
+        const tr=tree[g[0]];
+        if(tr){ const rr=recByName[g[0]]; const oo=(rr&&rr.o>0)?rr.o:1; for(const s of tr){ const u=unitP(s[0]); if(u==null) m2.push(s[0]); else s2+=u*s[1]*g[1]/oo; } }
+        else { const u=unitP(g[0]); if(u==null) m2.push(g[0]); else s2+=u*g[1]; }
+      }
+      c2 = m2.length? null : s2;
+    }
+    const effCost = costOK ? (buy? cost : cost*(1-f)) : null;
+    const eqCost = c1==null ? null : (buy? c1 : c1*(1-f));
+    return {sp,rev,cost:costOK?cost:null,net,roi,miss,costOK,sold,effCost,c1,c2,m1,m2,eqCost};
+  }
+  /* =================== TABS =================== */
+  function setTab(t){
+    state.tab=t;
+    $$('.tabs button').forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle('on',on); if(on&&b.scrollIntoView){ try{b.scrollIntoView({inline:'center',block:'nearest'});}catch(e){} } });
+    $$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));
+    try{sessionStorage.setItem('mjtab',t);}catch(e){}
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+
+  const GROUPS=['전체','소모품','무기','방어구','병기','함선','장수·성장','장수 조각','병기·함선 조각','재료 가공','재화','증서','상자'];
+  const SUBS={'소모품':['전체','한약','동물 먹이','낚시','수리 공구','음식','의욕'],'무기':['전체','칼','창','활','총포','화포','지팡이'],'방어구':['전체','옷','투구','장갑','혁대','신발'],'병기':['전체','방패','깃발','손잡이','밧줄','바퀴'],'함선':['전체','충각','노','돛','닻','용골'],'장수·성장':['전체','성장','장비조각','기타'],'장수 조각':['전체','조선','일본','명'],'병기·함선 조각':['전체','병기','함선'],'재료 가공':['전체','순환의 고리','자재','식재료','잡화'],'재화':['전체','은화','금화'],'증서':['전체','순간 이동 주문서','이용권','소환·결계부'],'상자':['전체','장수 상자','병기 상자']};
+
+  function grpMatch(r){ if(state.grp==='전체') return true; if(r.grp!==state.grp) return false; return state.sub==='전체' || r.sub===state.sub; }
+  function rgrpMatch(r){ if(state.rgrp==='전체') return true; if(r.grp!==state.rgrp) return false; return state.rsub==='전체' || r.sub===state.rsub; }
+
+  function chipsHtml(list, cur, attr){
+    return list.map(c=>`<button class="chip${cur===c?' on':''}" data-${attr}="${esc(c)}">${esc(c)}</button>`).join('');
+  }
+
+  /* =================== RANK =================== */
+  function renderRankChips(){
+    $('#rankGroups').innerHTML=chipsHtml(GROUPS, state.grp, 'rk');
+    const subs = SUBS[state.grp];
+    const el=$('#rankSubs');
+    if(subs){ el.innerHTML=chipsHtml(subs, state.sub, 'rks'); el.hidden=false; }
+    else { el.innerHTML=''; el.hidden=true; }
+  }
+  function cmpRank(a,b){
+    const r1=a.r, c1=a.c, r2=b.r, c2=b.c;
+    const e1=!isTrade(r1), e2=!isTrade(r2); // 시세 없음 = 원가 기준
+    if(state.sort==='net'){
+      if(e1!==e2) return e1?1:-1; // 순수익 정렬에서는 시세 있는 품목 먼저
+      if(e1){ const v1=c1.c1==null?Infinity:c1.c1, v2=c2.c1==null?Infinity:c2.c1; if(v1!==v2) return v1<v2?-1:1; return r1.id-r2.id; }
+      const v1=c1.net==null?-Infinity:c1.net, v2=c2.net==null?-Infinity:c2.net;
+      if(v1!==v2) return v1>v2?-1:1; return r1.id-r2.id;
+    }
+    if(state.sort==='cost'){
+      const v1= e1? (c1.c1==null?Infinity:c1.c1) : (c1.cost==null?Infinity:c1.cost);
+      const v2= e2? (c2.c1==null?Infinity:c2.c1) : (c2.cost==null?Infinity:c2.cost);
+      if(v1!==v2) return v1<v2?-1:1; return r1.id-r2.id;
+    }
+    if(e1!==e2) return e1?1:-1; // 수익률·의욕당·시간당은 시세 있는 품목만
+    let v1,v2;
+    if(state.sort==='roi'){ v1=c1.roi==null?-Infinity:c1.roi; v2=c2.roi==null?-Infinity:c2.roi; }
+    else if(state.sort==='perui'){ const n1=needOf(r1.id), n2=needOf(r2.id); v1=(c1.net!=null&&n1)?c1.net/n1:-Infinity; v2=(c2.net!=null&&n2)?c2.net/n2:-Infinity; }
+    else { const t1=timeOf(r1.id), t2=timeOf(r2.id); v1=(c1.net!=null&&t1)?c1.net/(t1/60):-Infinity; v2=(c2.net!=null&&t2)?c2.net/(t2/60):-Infinity; }
+    if(v1!==v2) return v1>v2?-1:1; return r1.id-r2.id;
+  }
+  function dupTag(r){ return (dupCount[r.n]>1)?` · 구성 ${dupIdx(r)}/${dupCount[r.n]}`:''; }
+  function lockBadge(r){ return (r.x&&r.x.lock)?' <span class="badge edit">잠금</span>':''; }
+  function gradeBadge(r){ return r.grade?`<span class="badge gr"><i style="background:${GRADE_COLOR[r.grade]||'#999'}"></i>${esc(r.grade)}</span>`:''; }
+  function renderRank(){
+    renderRankChips();
+    const rows=recipes.map(r=>({r,c:calc(r)}));
+    let good=0,bad=0,etcl=0, eqKnown=0, eqUnknown=0;
+    const gcnt={};
+    rows.forEach(x=>{
+      gcnt[x.r.grp]=(gcnt[x.r.grp]||0)+1;
+      if(isTrade(x.r)){ if(x.c.net==null) etcl++; else if(x.c.net>=0) good++; else bad++; }
+      else { if(x.c.c1!=null) eqKnown++; else eqUnknown++; }
+    });
+    const list=rows.filter(x=>grpMatch(x.r));
+    list.sort(cmpRank);
+    const buy=(state.matMode==='buy');
+    const gsum=GROUPS.filter(g=>g!=='전체').map(g=>g+' '+(gcnt[g]||0)).join(' · ');
+    $('#rankSummary').innerHTML=`총 <b>${recipes.length}종</b> (${gsum}) · 수수료 <b>${fmt(state.fee,1)}%</b> · 재료 <b>${buy?'구매 100%':'직접 채집(기회비용 '+fmt((1-feeRate())*100,0)+'%)'}</b> 기준 — 직접 제작 이득 <b>${good}종</b> / 재료 판매 이득 ${bad}종 / 계산 불가 ${etcl}종 · 원가 확인 ${eqKnown}종(미확인 재료 포함 ${eqUnknown}종)`;
+    $('#rankList').innerHTML=list.map(x=>{
+      const r=x.r, c=x.c;
+      if(isTrade(r)){
+        const nv=c.net;
+        const cls=nv==null?'zero':(nv>0.0001?'pos':(nv<-0.0001?'neg':'zero'));
+        const badge=(nv==null)?'<span class="badge calc">계산 불가 · '+(c.miss.length?esc(c.miss[0])+' 시세 없음':'완제품 시세 없음')+'</span>'
+          :(nv>=0?'<span class="badge good">직접 제작 이득</span>':'<span class="badge bad">재료 판매 이득</span>');
+        const nd=needOf(r.id), tm=timeOf(r.id);
+        const perui=(nv!=null&&nd)?fmt(nv/nd,2)+' 청옥석':'–';
+        const perhr=(nv!=null&&tm)?fmt(nv/(tm/60),1)+' 청옥석':'–';
+        const roi=c.roi!=null? (c.roi>=0?'+':'')+fmt(c.roi,1)+'%':'–';
+        const over=isOver(r.n)?' <span class="badge edit">시세 수정됨</span>':'';
+        const gb=(r.grp==='소모품')?'':gradeBadge(r);
+        return `<button class="rcard" data-rid="${r.id}">
+          <div class="topline">
+            ${icoHtml(r.k,'ic')}
+            <div style="min-width:0">
+              <div class="nm">${esc(r.n)}${dupTag(r)}</div>
+              <div class="meta">${esc(r.grp)} · ${esc(r.sub)}${r.grade?' · '+esc(r.grade):''} · 1회 제작 ${r.o}개</div>
+            </div>
+            <div class="right">
+              <div class="big ${cls}">${nv==null?'–':(nv>0?'+':'')+fmt(nv,1)}</div>
+              <div class="unit">청옥석 순수익</div>
+            </div>
+          </div>
+          <div class="flags">${badge}${gb}${lockBadge(r)}${over}<span class="sub">수익률 ${roi}</span></div>
+          <div class="line3"><span>판매 ${c.rev==null?'–':fmt(c.sold,1)}</span><span>${buy?'− 재료':'− 재료 기회비용'} ${c.cost==null?'–':fmt(c.effCost,1)}</span><span>의욕당 ${perui}</span><span>시간당 ${perhr}</span></div>
+        </button>`;
+      }
+      // 시세 없는 품목(장수 장비·병기·함선·일부 장수 성장) 카드
+      const eqc = c.eqCost;
+      const diff = (c.c1!=null&&c.c2!=null)? (c.c2-c.c1) : null;
+      let cmpBadge='';
+      if(diff!=null){
+        if(diff<-0.005) cmpBadge=`<span class="badge good">2단계 제작 ${fmt(-diff,2)} 저렴</span>`;
+        else if(diff>0.005) cmpBadge=`<span class="badge edit">1단계 구매 ${fmt(diff,2)} 저렴</span>`;
+        else cmpBadge=`<span class="badge calc">1·2단계 원가 같음</span>`;
+      } else {
+        cmpBadge=`<span class="badge calc">미확인 재료 포함</span>`;
+      }
+      return `<button class="rcard" data-rid="${r.id}">
+        <div class="topline">
+          ${icoHtml(r.k,'ic')}
+          <div style="min-width:0">
+            <div class="nm">${esc(r.n)}${dupTag(r)}</div>
+            <div class="meta">${esc(r.grp)} · ${esc(r.sub)} · ${esc(r.grade)}${r.part?' · '+esc(r.part):''}</div>
+          </div>
+          <div class="right">
+            <div class="big zero">${eqc==null?'–':fmt(eqc,2)}</div>
+            <div class="unit">${buy?'제작 원가 (구매)':'제작 원가 (채집)'} 청옥석</div>
+          </div>
+        </div>
+        <div class="flags">${gradeBadge(r)}<span class="badge calc">거래소 시세 없음</span>${cmpBadge}${lockBadge(r)}</div>
+        <div class="line3"><span>1단계 구매 ${c.c1==null?'–':fmt(c.c1,2)}</span><span>2단계 제작 ${c.c2==null?'–':fmt(c.c2,2)}</span><span>1회 제작 ${r.o}개</span></div>
+      </button>`;
+    }).join('') || '<div class="empty">조건에 맞는 레시피가 없어요.</div>';
+  }
+
+  /* =================== SHEET =================== */
+  let sheetOpen=false;
+  function openSheet(html){
+    $('#sheetBody').innerHTML=html;
+    $('#sheet').classList.add('on'); $('#sheetBack').classList.add('on');
+    $('#sheet').scrollTop=0;
+    sheetOpen=true;
+  }
+  function closeSheet(){
+    $('#sheet').classList.remove('on'); $('#sheetBack').classList.remove('on');
+    sheetOpen=false;
+  }
+  $('#sheetBack').addEventListener('click',closeSheet);
+  $('#sheetClose').addEventListener('click',closeSheet);
+
+  function subNodeHtml(name, qty, depth, r){
+    const bp=BUNDLE[name];
+    const up=unitP(name);
+    const line=(up==null)?null:up*qty;
+    const ov=isOver(name);
+    const isLv55=LV55_NAMES.has(name);
+    const priceInput = isLv55 ? '' : ((up!=null||itemBy[name]) ? `<input type="number" inputmode="decimal" step="any" min="0" data-ingprice="${esc(name)}" value="${up==null?'':(bp?rawP(name):up)}" aria-label="${esc(name)} 단가">` : '');
+    return `<div class="tnode">
+        ${icoHtml(iconByName[name],'tic')}
+        <div class="tmid">
+          <div class="tnm">${esc(name)} <b>× ${qty}</b></div>
+          <div class="tsub">${NO_TRADE[name]?esc(NO_TRADE[name].label):(isLv55?'영웅 조각 1,500 + 은화 15,000 환산':(bp?(bp===100000?'10만개':'1,000개')+' 단가':'1개 단가'))} · 합계 ${line==null?'–':fmtP(line)}${ov?' · 수정됨':''}</div>
+        </div>
+        <div class="tq">${priceInput}</div>
+      </div>`;
+  }
+  function childNodesHtml(r, l1name, l1qty, depth){
+    // 2단계: 장비는 r.tree, 소모품은 다른 레시피(recByName)
+    let subs=null;
+    if(r.tree && r.tree[l1name]) subs=r.tree[l1name];
+    else if(recByName[l1name] && recByName[l1name].id!==r.id) subs=recByName[l1name].g;
+    if(!subs || depth>2) return '';
+    let out='';
+    for(const g of subs){
+      const line = (unitP(g[0])==null)?null:unitP(g[0])*g[1];
+      out+=`<div class="tnode child" style="margin-left:${18+depth*16}px">
+        ${icoHtml(iconByName[g[0]],'tic')}
+        <div class="tmid"><div class="tnm"><b>${esc(g[0])}</b> × ${g[1]}</div><div class="tsub">1회 제작 기준 · 단가 ${unitP(g[0])==null?'–':fmtP(unitP(g[0]))}${line==null?'':' · 합계 '+fmtP(line)}</div></div>
+        <div class="tq"></div>
+      </div>`;
+    }
+    return out;
+  }
+
+  function openRecipeSheet(id){
+    const r=recipes.find(x=>x.id===id); if(!r) return;
+    openRecipeSheet._id=id;
+    const c=calc(r);
+    if(isTrade(r)) openConsumableSheet(r,c); else openEquipSheet(r,c);
+  }
+
+  function openConsumableSheet(r,c){
+    const buy=(state.matMode==='buy');
+    const nd=needOf(r.id), tm=timeOf(r.id);
+    const badge=(c.net==null)?`<span class="badge calc">계산 불가</span>`:(c.net>=0?`<span class="badge good">직접 제작 이득</span>`:`<span class="badge bad">재료 판매 이득</span>`);
+    const perui=(c.net!=null&&nd)?fmt(c.net/nd,2)+' 청옥석':'–';
+    const perhr=(c.net!=null&&tm)?fmt(c.net/(tm/60),1)+' 청옥석':'–';
+    let rowsHtml='';
+    for(const g of r.g){
+      const gn=g[0], gq=g[1];
+      rowsHtml+=subNodeHtml(gn,gq,0,r)+childNodesHtml(r,gn,gq,1);
+    }
+    const notes=[];
+    if(r.x&&r.x.badge) notes.push(`아이콘 좌상단 배지 <b>${r.x.badge}</b> (원문 표시)${r.x.timer?` · 아이콘 시계 <b>${r.x.timer}</b>`:''}`);
+    if(r.x&&r.x.name_note) notes.push(esc(r.x.name_note));
+    if(r.x&&r.x.notes) r.x.notes.forEach(n=>notes.push(n));
+    for(const g of r.g){ if(NO_TRADE[g[0]]&&NO_TRADE[g[0]].note) notes.push(NO_TRADE[g[0]].note); }
+    if(r.x&&r.x.lock) notes.push('화면 아이콘에 <b>자물쇠(잠금)</b> 표시가 있어요'+(r.x.timer?` · 남은 시간 <b>${esc(r.x.timer)}</b>`:'')+'.');
+    if(dupCount[r.n]>1) notes.push(`같은 이름의 레시피가 ${dupCount[r.n]}종(이 화면은 ${dupIdx(r)}번째 구성)이에요.`);
+    if(c.miss.length) notes.push('시세를 못 찾은 재료: '+c.miss.map(esc).join(', '));
+
+    const html=`
+      <div class="sh-head">
+        ${icoHtml(r.k,'ic')}
+        <div style="min-width:0">
+          <h2>${esc(r.n)}${dupTag(r)}</h2>
+          <div class="sub">${esc(r.grp)} · ${esc(r.sub)} · 1회 제작 시 ${r.o}개</div>
+          <div style="margin-top:4px">${badge}${r.grp==='소모품'?'':gradeBadge(r)}${lockBadge(r)}</div>
+        </div>
+      </div>
+      <div class="kv">
+        <div class="kvr"><span class="k">완제품 최저가 (청옥석/개)</span>
+          <span class="v"><input type="number" inputmode="decimal" step="any" min="0" data-sellprice="${esc(r.n)}" value="${rawP(r.n)==null?'':rawP(r.n)}" style="width:110px;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 10px;text-align:right;font-size:14px;font-weight:700;color:var(--text)"></span></div>
+        <div class="kvr"><span class="k">판매 수수료 ${fmt(state.fee,1)}% 후 (${r.o}개)</span><span class="v">${c.sold==null?'–':fmt(c.sold,2)+' 청옥석'}</span></div>
+        <div class="kvr"><span class="k">재료 거래소 구매 합계</span><span class="v">${c.cost==null?'–':fmt(c.cost,2)+' 청옥석'}</span></div>
+        <div class="kvr"><span class="k">${buy?'재료 원가 (구매 100%)':'재료 기회비용 (채집, '+fmt((1-feeRate())*100,0)+'%)'}</span><span class="v">${c.effCost==null?'–':fmt(c.effCost,2)+' 청옥석'}</span></div>
+        <div class="kvr big"><span class="k">순수익</span><span class="v ${c.net==null?'':(c.net>=0?'pos':'neg')}">${c.net==null?'–':(c.net>0?'+':'')+fmt(c.net,2)+' 청옥석'}${won(c.net)}</span></div>
+        <div class="kvr"><span class="k">수익률</span><span class="v">${c.roi==null?'–':(c.roi>=0?'+':'')+fmt(c.roi,1)+'%'}</span></div>
+        <div class="kvr"><span class="k">재료를 그대로 팔면 (수수료 후)</span><span class="v">${c.cost==null?'–':fmt(c.cost*(1-feeRate()),2)+' 청옥석'}</span></div>
+      </div>
+      <div class="note" style="margin-top:2px">${buy?'재료 구매 기준: 순수익 = 판매가 × (1 − 수수료) − 재료 거래소 최저가 100%':'직접 채집 기준: 순수익 = (판매가 − 재료비) × (1 − 수수료) — 직접 얻은 재료를 팔았을 때의 기회비용을 반영했어요.'}</div>
+      <div class="fld"><span>필요 의욕</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="미확인" data-need="${r.id}" value="${nd==null?'':nd}"><span>소요 시간(분)</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="미확인" data-time="${r.id}" value="${tm==null?'':tm}"></div>
+      <div class="sub" style="margin-top:4px">스크린샷에 없던 값이에요. 게임에서 확인해 적어 두면 카드의 의욕당·시간당 수익이 계산됩니다. (의욕당 ${perui} · 시간당 ${perhr})</div>
+      <div class="sect">
+        <h3>필요 재료와 단가 (청옥석) · 하위 트리는 그 재료 1회 제작 기준</h3>
+        <div class="tree">${rowsHtml}</div>
+      </div>
+      <div class="note">${notes.join('<br>')}</div>
+      <div class="fld" style="margin-top:12px">
+        <button class="btn" data-resetprice="${esc(r.n)}">완제품 시세 초기화</button>
+        <button class="btn" data-reseting="${esc(r.g.map(g=>g[0]).join('|'))}">재료 시세 초기화</button>
+        <button class="btn key" data-close="1">닫기</button>
+      </div>`;
+    openSheet(html);
+  }
+
+  function openEquipSheet(r,c){
+    const buy=(state.matMode==='buy');
+    const diff=(c.c1!=null&&c.c2!=null)?(c.c2-c.c1):null;
+    let cmpLine='–';
+    if(diff!=null){
+      if(diff<-0.005) cmpLine=`<span style="color:var(--accent)">2단계 직접 제작이 ${fmt(-diff,2)} 청옥석 저렴</span>`;
+      else if(diff>0.005) cmpLine=`<span style="color:var(--amber)">1단계 그대로 구매가 ${fmt(diff,2)} 청옥석 저렴</span>`;
+      else cmpLine='같음';
+    }
+    let rowsHtml='';
+    for(const g of r.g){
+      rowsHtml+=subNodeHtml(g[0],g[1],0,r)+childNodesHtml(r,g[0],g[1],1);
+    }
+    const miss=[];
+    (c.m1||[]).forEach(n=>{ if(miss.indexOf(n)<0) miss.push(n); });
+    (c.m2||[]).forEach(n=>{ if(miss.indexOf(n)<0) miss.push(n); });
+    const notes=[];
+    notes.push(`등급 <b>${esc(r.grade)}</b>은 아이콘 테두리 색으로 판별한 값이에요(회색 일반 · 녹색 고급 · 파랑 희귀 · 보라 영웅 · 노랑 전설 · 빨강 신화).`);
+    if(r.part) notes.push(`부품 라벨: <b>${esc(r.part)}</b>`);
+    if(r.x&&r.x.notes) r.x.notes.forEach(n=>notes.push(n));
+    for(const g of r.g){ if(NO_TRADE[g[0]]&&NO_TRADE[g[0]].note) notes.push(NO_TRADE[g[0]].note); }
+    if(r.x&&r.x.lock) notes.push('화면 아이콘에 <b>자물쇠(잠금)</b> 표시가 있어요'+(r.x.timer?` · 남은 시간 <b>${esc(r.x.timer)}</b>`:'')+'.');
+    if(dupCount[r.n]>1) notes.push(`같은 이름의 레시피가 ${dupCount[r.n]}종(이 화면은 ${dupIdx(r)}번째 구성)이에요.`);
+    if(miss.length) notes.push('시세를 못 찾은 재료: '+miss.map(esc).join(', ')+' — 이 재료가 든 장비는 원가를 계산하지 못해요.');
+
+    const html=`
+      <div class="sh-head">
+        ${icoHtml(r.k,'ic')}
+        <div style="min-width:0">
+          <h2>${esc(r.n)}${dupTag(r)}</h2>
+          <div class="sub">${esc(r.grp)} · ${esc(r.sub)} · 1회 제작 ${r.o}개</div>
+          <div style="margin-top:4px">${gradeBadge(r)} <span class="badge calc">거래소 시세 없음</span>${lockBadge(r)}</div>
+        </div>
+      </div>
+      <div class="kv">
+        <div class="kvr big"><span class="k">${buy?'제작 원가 (재료 구매 기준)':'제작 원가 (직접 채집 기준)'}</span><span class="v">${c.eqCost==null?'–':fmt(c.eqCost,2)+' 청옥석'}${won(c.eqCost)}</span></div>
+        <div class="kvr"><span class="k">1단계 재료 그대로 구매</span><span class="v">${c.c1==null?'–':fmt(c.c1,2)+' 청옥석'}</span></div>
+        <div class="kvr"><span class="k">2단계 하위 재료 직접 제작</span><span class="v">${c.c2==null?'–':fmt(c.c2,2)+' 청옥석'}</span></div>
+        <div class="kvr"><span class="k">1단계 vs 2단계 비교</span><span class="v">${cmpLine}</span></div>
+      </div>
+      <div class="note" style="margin-top:2px">${buy?'재료 구매 기준: 순수익 = 판매가 × (1 − 수수료) − 재료 거래소 최저가 100% · 이 품목은 거래소에 팔리지 않아 제작 원가(청옥석)만 보여요.':'직접 채집 기준: 재료를 직접 모으면 시세의 (1 − 수수료)만큼 기회비용이 남아 원가가 '+(fmt((1-feeRate())*100,0))+'%로 줄어요.'}</div>
+      <div class="sect">
+        <h3>필요 재료 × 수량 (단가 수정하면 원가가 바로 다시 계산돼요)</h3>
+        <div class="tree">${rowsHtml}</div>
+      </div>
+      <div class="note">${notes.join('<br>')}</div>
+      <div class="fld" style="margin-top:12px">
+        <button class="btn" data-reseting="${esc(r.g.map(g=>g[0]).join('|'))}">재료 시세 초기화</button>
+        <button class="btn key" data-close="1">닫기</button>
+      </div>`;
+    openSheet(html);
+  }
+
+  function openMarketSheet(name){
+    const it=itemBy[name]||{n:name,c:'재료/광물',p:null,s:null,v:null,k:iconByName[name]};
+    const bp=BUNDLE[name];
+    const ov=isOver(name);
+    const html=`
+      <div class="sh-head">
+        ${icoHtml(it.k,'ic')}
+        <div style="min-width:0">
+          <h2>${esc(it.n)}</h2>
+          <div class="sub">${esc(it.c||'재료/광물')} · 거래소 최저가 기준</div>
+        </div>
+      </div>
+      <div class="kv">
+        <div class="kvr"><span class="k">최저가 (청옥석${bp?'/'+(bp===100000?'10만개':'1,000개'):'/개'})</span>
+          <span class="v"><input type="number" inputmode="decimal" step="any" min="0" data-mkprice="${esc(it.n)}" value="${rawP(it.n)==null?'':rawP(it.n)}" style="width:120px;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 10px;text-align:right;font-size:14px;font-weight:700;color:var(--text)"></span></div>
+        <div class="kvr"><span class="k">▽ 등록 매물(추정)</span><span class="v">${it.s==null?'–':commaStr(it.s)}</span></div>
+        <div class="kvr"><span class="k">🍚 거래량(추정)</span><span class="v">${it.v==null?'–':commaStr(it.v)}</span></div>
+        ${bp?`<div class="kvr"><span class="k">1개당으로 환산</span><span class="v">${unitP(name)==null?'–':fmt(unitP(name),4)+' 청옥석'}</span></div>`:''}
+      </div>
+      <div class="fld">
+        <button class="btn" data-resetmk="${esc(it.n)}">시세 초기화</button>
+        <button class="btn key" data-close="1">닫기</button>
+      </div>
+      <div class="note">${ov?'지금은 내가 수정한 시세를 쓰고 있어요.':'스크린샷 시세를 그대로 쓰고 있어요.'} 고치면 랭킹·제조 계산에 바로 반영돼요.</div>`;
+    openSheet(html);
+  }
+
+  // sheet input delegation
+  $('#sheet').addEventListener('change',e=>{
+    const t=e.target;
+    if(t.dataset.sellprice){ const n=t.dataset.sellprice; if(t.value==='') store.del('price:'+n); else store.set('price:'+n,String(parseFloat(t.value))); refreshAll(); openRecipeSheet(openRecipeSheet._id); }
+    if(t.dataset.ingprice){ const n=t.dataset.ingprice; const bp=BUNDLE[n]; if(t.value==='') store.del('price:'+n); else store.set('price:'+n,String(parseFloat(t.value))); refreshAll(); openRecipeSheet(openRecipeSheet._id); }
+    if(t.dataset.mkprice){ const n=t.dataset.mkprice; if(t.value==='') store.del('price:'+n); else store.set('price:'+n,String(parseFloat(t.value))); refreshAll(); openMarketSheet(n); }
+    if(t.dataset.need){ const id=t.dataset.need; if(t.value==='') store.del('need:'+id); else store.set('need:'+id,String(parseFloat(t.value))); refreshAll(); openRecipeSheet(+id); }
+    if(t.dataset.time){ const id=t.dataset.time; if(t.value==='') store.del('time:'+id); else store.set('time:'+id,String(parseFloat(t.value))); refreshAll(); openRecipeSheet(+id); }
+  });
+  $('#sheet').addEventListener('click',e=>{
+    const t=e.target.closest('[data-close],[data-resetprice],[data-reseting],[data-resetmk]'); if(!t) return;
+    if(t.dataset.close){ closeSheet(); return; }
+    if(t.dataset.resetprice){ store.del('price:'+t.dataset.resetprice); refreshAll(); openRecipeSheet(openRecipeSheet._id); return; }
+    if(t.dataset.reseting){ t.dataset.reseting.split('|').forEach(n=>store.del('price:'+n)); refreshAll(); openRecipeSheet(openRecipeSheet._id); return; }
+    if(t.dataset.resetmk){ store.del('price:'+t.dataset.resetmk); refreshAll(); openMarketSheet(t.dataset.resetmk); return; }
+  });
+
+  /* =================== TAB2: 보유 재료 / 만들기 =================== */
+  const matNames=(()=>{ const cnt={}; recipes.forEach(r=>r.g.forEach(g=>{cnt[g[0]]=(cnt[g[0]]||0)+1;})); return Object.keys(cnt).sort((a,b)=> cnt[b]-cnt[a] || a.localeCompare(b,'ko')); })();
+
+  function renderMatList(){
+    $('#matList').innerHTML=matNames.map(n=>{
+      const v=store.get('own:'+n);
+      return `<div class="matrow">${icoHtml(iconByName[n],'ic')}<span class="mn">${esc(n)}</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-own="${esc(n)}" value="${v==null?'':esc(v)}" aria-label="${esc(n)} 보유 수량"></div>`;
+    }).join('');
+    const edited=matNames.filter(n=>store.get('own:'+n)!=null).length;
+    $('#matCount').textContent=`재료 ${matNames.length}종`+(edited?` · 입력됨 ${edited}종`:'');
+  }
+  function ownAny(){ return matNames.some(n=>{ const v=store.get('own:'+n); return v!=null&&v!==''; }); }
+
+  function craftableList(){
+    const out=[];
+    for(const r of recipes){
+      if(!isTrade(r)) continue;
+      let crafts=Infinity; let missIng=null;
+      for(const g of r.g){ const own=ownOf(g[0]); const k=Math.floor(own/g[1]); if(k<crafts){crafts=k;} if(k===0&&!missIng) missIng=g[0]; }
+      if(!isFinite(crafts)) crafts=0;
+      if(crafts>0){ out.push({r,crafts,c:calc(r)}); }
+    }
+    out.sort((a,b)=>((b.c.net==null?-Infinity:b.c.net*b.crafts)-(a.c.net==null?-Infinity:a.c.net*a.crafts)));
+    return out;
+  }
+  function renderCanMake(){
+    if(!ownAny()){
+      $('#canMake').innerHTML='<div class="empty">아직 보유 재료가 비어 있어요. 위 <b>보유 재료 수정</b>에서 수량을 적거나, 보유템 사진을 올려 주세요.</div>';
+      $('#suggestList').innerHTML='<div class="empty">보유 재료를 입력하면 추천 조합이 여기에 떠요.</div>';
+      return;
+    }
+    const list=craftableList();
+    $('#canMake').innerHTML=list.length? list.map(x=>{
+      const r=x.r,c=x.c; const total= x.crafts*r.o;
+      const gain=c.net==null?null:c.net*x.crafts;
+      return `<button class="mkrow" data-rid="${r.id}" style="background:none;text-align:left;width:100%">
+        ${icoHtml(r.k,'ic')}
+        <div class="mid"><div class="nm">${esc(r.n)}</div><div class="meta">${commaStr(x.crafts)}회 제작 가능 → ${commaStr(total)}개</div></div>
+        <div class="rt">${gain==null?'<span class="sub">시세 미확인</span>':((gain>0?'+':'')+fmt(gain,1))}<small>${gain==null?'':(gain>=0?'예상 순수익':'예상 손실')}</small></div>
+      </button>`;
+    }).join('') : '<div class="empty">보유 재료로 바로 만들 수 있는 품목이 없어요.</div>';
+
+    const pos=list.filter(x=>x.c.net!=null&&x.c.net>0).slice(0,3);
+    $('#suggestList').innerHTML=pos.length? pos.map((x,i)=>{
+      const r=x.r,c=x.c;
+      return `<button class="mkrow" data-rid="${r.id}" style="background:none;text-align:left;width:100%">
+        ${icoHtml(r.k,'ic')}
+        <div class="mid"><div class="nm">${i+1}. ${esc(r.n)}</div><div class="meta">${commaStr(x.crafts)}회 · ${commaStr(x.crafts*r.o)}개 · 순수익 ${fmt(c.net,1)}/회</div></div>
+        <div class="rt">+${fmt(c.net*x.crafts,1)}<small>청옥석</small></div>
+      </button>`;
+    }).join('') : '<div class="empty">지금 보유 재료로는 순수익이 남는 조합이 없어요.</div>';
+  }
+
+  function renderRecipeChips(){
+    $('#recGroups').innerHTML=chipsHtml(GROUPS, state.rgrp, 'rcg');
+    const subs=SUBS[state.rgrp];
+    const el=$('#recSubs');
+    if(subs){ el.innerHTML=chipsHtml(subs, state.rsub, 'rcs'); el.hidden=false; }
+    else { el.innerHTML=''; el.hidden=true; }
+  }
+  function renderRecipeList(){
+    renderRecipeChips();
+    const q=state.rq.trim();
+    const list=recipes.filter(r=>{
+      if(!rgrpMatch(r)) return false;
+      if(!q) return true;
+      if(r.n.indexOf(q)>=0) return true;
+      if(r.g.some(g=>g[0].indexOf(q)>=0)) return true;
+      if(r.tree){ for(const k in r.tree){ if(r.tree[k].some(s=>s[0].indexOf(q)>=0)) return true; } }
+      return false;
+    });
+    $('#recTitle').textContent='('+list.length+'종)';
+    const buy=(state.matMode==='buy');
+    $('#recList').innerHTML=list.map(r=>{
+      const ings=r.g.map(g=>`<span class="lbl">${esc(g[0])} ×${g[1]}</span>${icoHtml(iconByName[g[0]],'ic')}`).join('');
+      if(isTrade(r)){
+        const sp=rawP(r.n);
+        return `<button class="rrow" data-rid="${r.id}">
+          ${icoHtml(r.k,'ic')}
+          <div class="mid">
+            <div class="nm">${esc(r.n)}${dupTag(r)}${r.x&&r.x.lock?' 🔒':''}</div>
+            <div class="meta">${esc(r.grp)} · ${esc(r.sub)}${r.grade?' · '+esc(r.grade):''} · 1회 ${r.o}개</div>
+            <div class="ing-icons">${ings}</div>
+          </div>
+          <div class="rt">${sp==null?'<span class="sub">시세 없음</span>':fmt(sp,2)}<small>${sp==null?'':(r.o>1?('×'+r.o+'개'):'청옥석')}</small></div>
+        </button>`;
+      }
+      const c=calc(r);
+      return `<button class="rrow" data-rid="${r.id}">
+        ${icoHtml(r.k,'ic')}
+        <div class="mid">
+          <div class="nm">${esc(r.n)}${dupTag(r)}${r.x&&r.x.lock?' 🔒':''}</div>
+          <div class="meta">${esc(r.grp)} · ${esc(r.sub)} · ${esc(r.grade)}${r.part?' · '+esc(r.part):''} · 1회 ${r.o}개</div>
+          <div class="ing-icons">${ings}</div>
+        </div>
+        <div class="rt">${c.eqCost==null?'<span class="sub">원가 –</span>':fmt(c.eqCost,2)}<small>${c.eqCost==null?'미확인 재료':(buy?'제작 원가':'채집 원가')}</small></div>
+      </button>`;
+    }).join('') || '<div class="empty">검색 결과가 없어요.</div>';
+  }
+
+  /* =================== TAB3: MARKET =================== */
+  const MKT_CATS=['전체','재료/광물','전리품','완제품','자재 상자','장수/병기/함선 조각','이용권/정수/기타'];
+  function renderMktChips(){
+    $('#mktChips').innerHTML=chipsHtml(MKT_CATS, state.mcat, 'mkc');
+  }
+  function mktFiltered(){
+    const q=state.mq.trim();
+    return items.filter(it=>{
+      if(state.mcat!=='전체'&&it.c!==state.mcat) return false;
+      if(q&&it.n.indexOf(q)<0) return false;
+      return true;
+    });
+  }
+  function renderMarket(){
+    renderMktChips();
+    const all=mktFiltered();
+    $('#mktCount').textContent=`${commaStr(all.length)}종 · 최저가 청옥석 기준 · 탭해서 시세 수정`;
+    const show=all.slice(0,state.mLimit);
+    $('#mktList').innerHTML=show.map(it=>{
+      const p=rawP(it.n); const ov=isOver(it.n);
+      return `<button class="mrow" data-mk="${esc(it.n)}">
+        ${icoHtml(it.k,'ic')}
+        <div class="mid"><div class="nm">${esc(it.n)}</div><div class="meta">${esc(it.c)} · ▽ ${it.s==null?'–':commaStr(it.s)} · 🍚 ${it.v==null?'–':commaStr(it.v)}</div></div>
+        <div class="pr${ov?' over':''}">${p==null?'<span class="sub">매물 없음</span>':fmt(p,2)}<small>${p==null?'':(BUNDLE[it.n]?('청옥석 / '+(BUNDLE[it.n]===100000?'10만개':'1,000개')):'청옥석')}</small></div>
+      </button>`;
+    }).join('') || '<div class="empty">검색 결과가 없어요.</div>';
+    const more=$('#mktMore');
+    if(all.length>state.mLimit){ more.hidden=false; more.textContent=`더 보기 (${commaStr(all.length-state.mLimit)}종 남음)`; }
+    else more.hidden=true;
+  }
+
+  /* =================== TAB5: 장수 정보 =================== */
+  function renderJangsu(){
+    const js=DATA.jangsu; if(!js) return;
+    const buy=(state.matMode==='buy');
+    const f=feeRate();
+    const hs=heroShardStat(), sv=unitP('은화');
+    $('#jsSteps').innerHTML=js.steps.map(s=>`<div class="kvr"><span class="k">${esc(s.step)} · ${esc(s.lvl)}</span><span class="v">영웅 조각 ${commaStr(s.shards)}개 + 은화 ${commaStr(s.silver)}</span></div>`).join('');
+    $('#jsStepsNote').innerHTML=`${esc(js.source)}에서 판독한 <b>영웅 등급 공통</b> 표예요. 승급 확률 100%. 개인 보유 조각·현재 레벨·성급 진행률은 화면에만 있고 앱에는 넣지 않았어요.`;
+    const mc=js.mythCraft;
+    const lv55=(hs.min!=null&&sv!=null)?(mc.shardsPerLv55*hs.min + mc.silverLv55*sv):null;
+    const shardTotal=mc.lv55Count*mc.shardsPerLv55;
+    const shardCost=hs.min!=null?shardTotal*hs.min:null;
+    const silverTotal=mc.lv55Count*mc.silverLv55+mc.silver;
+    const silverCost=sv!=null?silverTotal*sv:null;
+    const cost=(lv55!=null&&sv!=null)?(mc.lv55Count*lv55+mc.silver*sv):null;
+    let mythMin=null, list=[];
+    for(const r of recipes){
+      if(r.grp==='장수 조각'&&r.g.some(x=>x[0].indexOf('Lv.55 ')===0)){
+        const p=rawP(r.n); if(p!=null){ list.push({r,p}); if(mythMin==null||p<mythMin) mythMin=p; }
+      }
+    }
+    list.sort((a,b)=>a.p-b.p||a.r.id-b.r.id);
+    const rev=mythMin!=null?mythMin*mc.out:null;
+    const sold=rev!=null?rev*(1-f):null;
+    const net=(cost!=null&&rev!=null)?(buy?sold-cost:(rev-cost)*(1-f)):null;
+    const own=(rev!=null&&cost!=null)?(rev-cost):null;
+    $('#jsMyth').innerHTML=`
+      <div class="kvr"><span class="k">영웅 장수 조각 최저 시세 (영웅 ${hs.count}종)</span><span class="v">${hs.min==null?'–':fmt(hs.min,2)+' 청옥석'}</span></div>
+      <div class="kvr"><span class="k">은화 1개 단가 (10만 개 묶음 기준)</span><span class="v">${sv==null?'–':fmt(sv,6)+' 청옥석'}</span></div>
+      <div class="kvr"><span class="k">Lv.55 영웅 장수 1명 = 영웅 조각 ${commaStr(mc.shardsPerLv55)}개 + 은화 ${commaStr(mc.silverLv55)}</span><span class="v">${lv55==null?'–':fmt(lv55,2)+' 청옥석'}</span></div>
+      <div class="kvr"><span class="k">필요 영웅 장수 조각 총량 (${mc.lv55Count}명 × ${commaStr(mc.shardsPerLv55)}개)</span><span class="v">${commaStr(shardTotal)}개 · ${shardCost==null?'–':fmt(shardCost,1)} 청옥석</span></div>
+      <div class="kvr"><span class="k">은화 합계 (성급 ${mc.lv55Count}×${commaStr(mc.silverLv55)} + 제작 ${commaStr(mc.silver)})</span><span class="v">${commaStr(silverTotal)} 은화 · ${silverCost==null?'–':fmt(silverCost,1)} 청옥석</span></div>
+      <div class="kvr big"><span class="k">신화 등급 조각 [II] 1회 제작 환산 원가</span><span class="v">${cost==null?'–':fmt(cost,2)+' 청옥석'}</span></div>
+      <div class="kvr"><span class="k">1회 산출 ${commaStr(mc.out)}개 · 최저 시세 ${mythMin==null?'–':fmt(mythMin,2)} 기준 판매</span><span class="v">${rev==null?'–':fmt(rev,2)+' 청옥석'}</span></div>
+      <div class="kvr"><span class="k">수수료 ${fmt(state.fee,1)}% 차감 후 판매</span><span class="v">${sold==null?'–':fmt(sold,2)+' 청옥석'}</span></div>
+      <div class="kvr big"><span class="k">${buy?'순수익 (재료 구매 100%)':'순수익 (직접 채집, 기회비용 '+Math.round((1-f)*100)+'%)'}</span><span class="v ${net==null?'':(net>=0?'pos':'neg')}">${net==null?'–':(net>0?'+':'')+fmt(net,2)+' 청옥석'}</span></div>`;
+    $('#jsMythNote').innerHTML=`• 직접 쓸 목적이면: 제작 환산 원가 ${cost==null?'–':fmt(cost,2)} vs 거래소에서 ${commaStr(mc.out)}개 구매 ${rev==null?'–':fmt(rev,2)} → ${own==null?'–':(own>=0?'제작이 '+fmt(own,2)+' 청옥석 저렴':'구매가 '+fmt(-own,2)+' 청옥석 저렴')}.<br>• [II] 재료의 <b>Lv.55 영웅 장수</b>는 화면에 'Lv.55'로만 표시돼, 기존 조각 초상과 대조해 이름을 붙였어요(추정). Lv.55 장수 1명 = 성급 1회(영웅 조각 1,500개 + 은화 15,000).<br>• 아이콘 테두리 색 판별 등급은 '전설'(노랑)이고, 선택하신 표현대로 '신화 등급 조각'이라 적었어요. 상단 수수료·재료 토글을 바꾸면 바로 다시 계산돼요.`;
+    $('#jsMythList').innerHTML=list.map(x=>`<button class="rrow" data-rid="${x.r.id}">${icoHtml(x.r.k,'ic')}<div class="mid"><div class="nm">${esc(x.r.n)}</div><div class="meta">Lv.55 영웅 장수 2명 + 은화 87.1만 · 1회 ${commaStr(x.r.o)}개</div></div><div class="rt">${fmt(x.p,2)}<small>청옥석 / 1개</small></div></button>`).join('')||'<div class="empty">[II] 조합식이 없어요.</div>';
+    const gcost=(arr)=>{ let t=0; for(const g of arr){ const u=unitP(g[0]); if(u==null) return null; t+=u*g[1]; } return t; };
+    const gline=(arr)=>arr.map(g=>esc(g[0])+' '+commaStr(g[1])).join(' + ');
+    let gh='';
+    for(const x of (js.gohyu||[])){ const c=gcost(x.g); gh+=`<div class="kvr"><span class="k">${esc(x.n)} <span class="sub">${esc(x.grade||'')}${x.note?' · '+esc(x.note):''}</span></span><span class="v">${gline(x.g)}${c==null?'':' → '+fmt(c,2)+' 청옥석'}</span></div>`; }
+    if(js.legendUpgrade){ const lu=js.legendUpgrade, c=gcost(lu.g); gh+=`<div class="kvr"><span class="k">${esc(lu.name)} <span class="sub">${esc(lu.source||'')}</span></span><span class="v">${gline(lu.g)}${c==null?'':' → '+fmt(c,1)+' 청옥석'}</span></div>`; }
+    if(js.mythAdmiral){ const ma=js.mythAdmiral; gh+=`<div class="kvr"><span class="k">신화 ${esc(ma.shard)} 1회(${commaStr(ma.out)}개) 레시피</span><span class="v">${gline(ma.g)}</span></div>`; }
+    const gEl=$('#jsGohyu'); if(gEl) gEl.innerHTML=gh;
+    const gnEl=$('#jsGohyuNote'); if(gnEl) gnEl.innerHTML=`• <b>편지</b>는 전설 등급 이순신의 고유장비라 <b>1배</b>(장수의 추억 1 + 은화 1,414)이고, <b>신화 등급 장수 고유장비</b>만 <b>2배</b>(장수의 추억 2 + 은화 2,828)예요.<br>• 신화 <b>통제사 이순신</b>을 제작하려면 전설 이순신을 <b>9성</b>(최대 레벨 75)까지 승급해야 해요. 승급 화면에서 확인된 70→75(9성) 승급 1회에 이순신의 조각 12,000 + 편지 600 + 은화 6,000,000이 들어요. 8성 이하 승급 수치는 스크린샷에 없어 담지 않았어요.<br>• 신화 '통제사 이순신의 조각' 레시피(1회 6,000개)의 '통제사 이순신 (Lv.75)' 칸이 바로 그 9성 전설 이순신이에요(편지 1 + 무사의 조각 6,000 + 토끼 석상 500 추가).<br>• 편지 단가는 고유 장비 제작식(장수의 추억 1 + 은화 1,414)으로 계산하고, 거래소 시세를 바꾸면 바로 다시 계산돼요.`;
+  }
+
+  /* =================== TAB4: MINE =================== */
+  function renderMine(){
+    const notes=[
+      `거래소 시세는 2026-12-24 22:28~22:35 스크린샷(전체 탭)을 바탕으로, <b>5차 2026-12-26 21:11~21:12</b>(청옥석 교환 탭 3장)와 <b>21:52</b>(거래소 검색 '수' 결과)에서 화면에 이름까지 보인 <b>39종</b>을 최신값으로 갱신했어요. 수수료 표시는 화면 하단 <b>수수료: 30%</b>였어요. 기본 계산은 30%로 두었습니다.`,
+      `제조 화면 스냅샷: 1차 소모품 <b>2026-12-25 23:23~23:27</b> · 2차 장수 장비 <b>2026-12-26 01:19~01:24</b> · 3차 병기·함선·장수 성장 <b>2026-12-26 01:32~01:38</b> · <b>4차 장수 조각·병기·함선 조각·상자·순환의 고리·자재·식재료·잡화·재화·증서 2026-12-26 15:35~15:44</b>(111장, md5 중복 1장 제거). 4차 제조 화면 배너에는 이벤트 표시가 없었어요. '수수료 직접 입력'으로 조정해 보세요.`,
+      `<b>보유 수량은 표시하지 않아요.</b> 스크린샷에 찍힌 보유량(24/1, 6.3만/10, 2.3억/264 등)은 앱에 넣지 않았고, 오직 <b>필요 수량</b>만 보여요. 재료 보유량은 직접 입력한 값만 저장돼요.`,
+      `상단 <b>재료 구매(100%) / 직접 채집(기회비용 70%)</b> 토글: 구매 기준은 순수익 = 판매가 × (1 − 수수료) − 재료 거래소 최저가 100%, 직접 채집 기준은 순수익 = (판매가 − 재료비) × (1 − 수수료)예요. 수수료 30%일 때 재료 기회비용이 70%로 반영됩니다. 토글을 바꾸면 랭킹·배지·순수익·수익률이 바로 다시 계산돼요.`,
+      `전체 레시피 <b>334종</b>: 소모품 51 · 무기 42 · 방어구 41 · 병기 34 · 함선 35 · 장수·성장 22 · <b>장수 조각 32</b>(조선 16·일본 11·명 5) · <b>병기·함선 조각 14</b>(병기 7·함선 7) · <b>재료 가공 31</b>(순환의 고리 6·자재 12·식재료 3·잡화 10) · <b>재화 7</b>(은화 4·금화 3) · <b>증서 22</b>(순간 이동 주문서 3·이용권 15·소환·결계부 4) · <b>상자 3</b>. (4차에서 107종 추가; 신화 등급 통제사 이순신의 조각은 장수 조각·조선, 통제영 거북선의 조각은 병기·함선 조각·함선으로 옮겼어요)`,
+      `병기·함선과 시세 없는 장수 장비·장비의 조각 등은 거래소에 팔리지 않아 <b>제작 원가(청옥석)</b>만 계산해요. 각 품목 상세에서 <b>1단계 재료 그대로 구매</b>와 <b>2단계 하위 재료 직접 제작</b> 원가를 나란히 비교해 보여줘요.`,
+      `장수·성장 중 거래소 시세가 있는 품목(혼천의 · 경험의 서 1만/5만/30만 · 십이지신상 8종 · 장수의 추억 · 장인의 기억 · 조선공의 기억 · 조련의 달인)은 <b>매도 순수익</b>으로 계산해 랭킹에 넣었어요. 신화 등급 통제사 이순신의 조각(장수 조각·조선)과 통제영 거북선의 조각(병기·함선 조각·함선)도 시세가 있어 <b>매도 순수익</b>으로 계산해요. 경험의 서 (200만)·세공 망치·진품 돋보기는 거래소 매물이 없어 원가만 보여줘요.`,
+      `<b>등급</b>은 아이콘 테두리 색으로 판별한 값이에요: 회색 일반 · 녹색 고급 · 파랑 희귀 · 보라 영웅 · 노랑 전설(경험의 서 200만) · 빨강 신화(통제사 이순신/통제영 거북선의 조각). 게임 표기 등급명이 다르면 알려 주세요.`,
+      `<b>미확인 재료</b>: 5차(2026-12-26 21:11~21:52 거래소 스크린샷 + 사용자 확인)에서 임시 이름 9종이 모두 실제 이름으로 바뀌었어요. ① 손에 쥔 원석(미확인) → <b>노동</b>(13.46 · 93개 레시피) ② 천 묶음(미확인) → <b>옥 원석</b>(5.9 · 7개 레시피) ③ 붉은 보석 원석(미확인) → <b>조선공의 기억</b>(100 · 장인의 손가방 재료는 <b>장인의 기억</b> 40) ④ 주황 보석(미확인) → <b>장비 제련석</b>(9.7) ⑤ 무지개 보석(미확인) → <b>보물 제련석</b>(14.1) ⑥ 물고기(미확인) → <b>수액</b>(3.1 · 어유 재료) ⑦ 붉은 액체(미확인) → <b>동물의 피</b>(거래 불가 · 결계부 재료 · 원가 0으로 계산) ⑧ 쪽지(미확인) → <b>편지</b>(전설 이순신 고유장비) ⑨ 청옥 구슬(미확인) → <b>옥주</b>(현금 결제 재화 · 거래소 미거래 · 자청비의 탕국 재료). 남은 미확인은 영웅 장수 상자 재료 'Lv.30 장수 1~3(미확인)' · '장수 조각 1~3(미확인)'뿐이에요.`,
+      `'통제사 이순신 (Lv.75)' · '통제영 거북선 (Lv.65)' · '거북선 설계도'는 92·93번 화면에 이름이 표시돼 있어 그대로 적었어요. 두 조각 레시피의 1단계 왼쪽 칸은 장수/함선 카드(레벨)와 고유장비가 나란히 있는 구성이라 두 재료로 나눠 적었어요. 5차에서 쪽지(미확인)는 <b>편지</b>(전설 이순신 고유장비)로 이름을 확정했어요.`,
+      `화면에 <b>자물쇠(잠금)</b>가 표시된 품목: 수자기 · 공성 손잡이 · 철제 바퀴 · 조련의 달인(08:32:10 타이머) · 4차 <b>은화(100만) 2개짜리 · 금화(5,000) 2종</b>. 아이콘은 스크린샷 그대로 담았어요.`,
+      `같은 이름의 여러 구성(카드에 '구성 1/N' 표시): 조련의 달인 2 · 장비의 조각 (거래불가) 2 · 4차 <b>한지 2 · 영웅 장수 상자 (확률) 2 · 훈련도감/전적비/결투장/통제영/공방 이용권 각 3 · 신수 소환 주문서 2 · 결계부 2 · 은화(100만) 2 · 금화(5,000) 2</b>.`,
+      `장비 <b>부품 라벨</b>: 칼·창은 '근거리 무기', 활·총포·화포·지팡이는 '원거리 무기', 일부 옷·투구는 '근거리/원거리 무기 전용 장비'가 붙어 있었고 나머지(옷·투구 일부, 장갑·혁대·신발)는 화면에 라벨이 없었어요.`,
+      `거래소 목록의 ▽ 숫자·🍚 숫자는 화면에 항목 이름이 없어 각각 등록 매물 수 · 거래량으로 추정해 표기했습니다.`,
+      `제조 스크린샷에는 <b>필요 의욕 · 소요 시간</b> 항목이 없었어요. 그래서 의욕·시간 기반 정렬은 상세 화면에 직접 입력한 값으로만 계산됩니다.`,
+      `의욕(제조)은 아이콘·제작 수량만 다른 4가지 레시피(2/4/6/18개)가 같은 이름이라 '의욕(제조)' 시세(232)를 공통 적용했어요.`,
+      `자청비의 탕국은 거래소 목록에 없고 재료 옥주도 현금 결제 재화라 시세 계산이 불가해요. 은화·금화는 거래소에서 각각 10만개·1,000개 묶음으로 팔려서 1개당 단가로 환산해 계산했어요.`,
+      `<b>4차 장수 조각</b>: [I] 조각(영웅 21종)은 정수 12 + 교서/증서 14~28 + 은화 1,656(1회 20개), 5성 [전설] 장수·병기·함선 조각은 교서·증서 192·320 등(1회 20개), [II] 조각 9종은 <b>Lv.55 영웅 장수 2명 + 은화 87.1만(1회 1,500개)</b>. [II]의 Lv.55 재료 이름은 화면에 없어 기존 조각 초상과 대조한 추정이에요. '장수 정보' 탭에서 성급 필요 조각 표와 환산 원가를 볼 수 있어요.`,
+      `4차에서 이름을 바로잡은 것: 구루다→<b>구로다 나가마사</b> · 케이테스 젠쇼→<b>게이테스 겐소</b> · 궁성탑→<b>공성탑</b>(4차 화면 제목 기준). <b>무사의 조각</b> 은화는 3차 트리 3,958 → 4차 제작 화면 3,920으로 최신값 적용.`,
+      `4차 <b>재화</b> 제작(은화 10/50/100만 · 금화 1,000/5,000)은 거래소 묶음 시세(은화 10만 186.7 · 금화 1,000 70.2)로 환산하고, <b>순간 이동 주문서 (40/200/600)</b>은 거래소 1개 시세 1.1로 계산해요(1회 산출 40/200/600개).`,
+      `2단계 제작 원가는 하위 재료의 <b>1회 제작 산출 수량</b>(예: 조각 20개, 한지 4개, 어유 3개)으로 나눠 1개당으로 환산해요.`,
+      `<b>5차 시세 갱신</b>(2026-12-26 21:11~21:12 · 21:52 · 청옥석 교환 탭 3장 + 검색 '수' 결과): 이름까지 읽힌 <b>39종</b>의 시세·▽ 등록 매물·🍚 거래량을 바꿨어요. 가격이 바뀐 11종: 훈련도감 이용권 22.2→<b>25.98</b> · 노동 15.99→<b>13.46</b> · 장수의 추억 32→<b>30.99</b> · 장인의 기억 30→<b>40</b> · 조선공의 기억 110→<b>100</b> · 주작의 깃털 35.9→<b>38.91</b> · 강근환[초급] 53.05→<b>24</b> · 강근환[상급] 705.03→<b>580</b> · 단즙 21.06→<b>16.62</b> · 2단 수리공구 13.61→<b>40</b> · 3단 수리공구 11.6→<b>65</b>. 이름 정정: 단줌 → <b>단즙</b>. 스크린샷 위아래가 잘려 이름이 안 보이는 행(3.2 · 54.1 · 10.9 · 48.8 · 1 · 81 · 168 등)은 이름을 확인할 수 없어 손대지 않았어요(3.2 · 54.1 · 10.9 · 48.8은 기존 시세와 같은 값).`,
+      `<b>5차 고유 장비</b>(2026-12-26 21:14~21:15): 끊어진 등자 = 장수의 추억 1 + 은화 1,414(장수의 추억 = 현무의 심장 1 + 다이묘의 증서 2). <b>편지</b>는 전설 등급 이순신의 고유장비로 끊어진 등자와 같은 방식(<b>1배</b>) = 장수의 추억 1 + 은화 1,414(현 시세 30.99 기준 <b>33.63 청옥석</b>). <b>신화 등급 장수 고유장비</b>는 <b>2배</b> = 장수의 추억 2 + 은화 2,828(67.26 청옥석).`,
+      `<b>신화 통제사 이순신 제작 조건</b>: 전설 이순신을 <b>9성</b>(최대 레벨 75)까지 승급해야 해요. 승급 화면(2026-12-26 21:15)에서 확인된 70→75(9성) 승급 1회에 <b>이순신의 조각 12,000 + 편지 600 + 은화 6,000,000</b>이 들어요(8성 이하 승급 수치는 스크린샷에 없어 담지 않았어요). 신화 '통제사 이순신의 조각' 레시피(1회 6,000개)는 통제사 이순신 (Lv.75) 1 + 편지 1 + 무사의 조각 6,000 + 토끼 석상 500이에요. '장수 정보' 탭에 환산 표를 넣었어요.`,
+      `<b>옥주</b>(청옥 구슬 → 옥주): <b>현금 결제 재화</b>라 거래소에서 거래되지 않아요. 기간 상점(2026-12-26 21:13) 기준 <b>[7일] 옥주 ₩12,000</b> = 즉시 320 + 일일 50×6일(2~7일) = <b>620개</b>(약 ₩19.35/개 · 임명장 5 + 은화 16,000 포함) / <b>[14일] 옥주 1+4 ₩12,000</b> = 즉시 320 + 일일 100×13일(2~14일) = <b>1,620개</b>(약 ₩7.41/개 · 행동력 ×10 42 + 은화 23,000 포함). 청옥석 시세가 없어 자청비의 탕국은 시세 계산이 불가해요.`,
+      `<b>동물의 피</b>(붉은 액체 → 동물의 피): 거래 불가 아이템(거래소 미거래)이라 결계부 재료 원가를 0으로 계산했어요.`,
+      `5차에서 바로잡은 것: <b>장인의 손가방</b> = 장인의 기억 10 + 운철 10 + 장비 제련석 20 · <b>조선공의 손가방</b> = 조선공의 기억 10 + 상급 은 10 + 보물 제련석 20(4차 화면의 첫 재료 아이콘을 다시 대조해 장인의 손가방을 장인의 기억으로 정정).`,
+      `시세·보유량 수정값은 이 화면(localStorage)에 저장돼요. 되돌리려면 상세의 '시세 초기화'나 값을 비우면 됩니다.`
+    ];
+    $('#footNotes').innerHTML=notes.map(n=>`<li>${n}</li>`).join('');
+  }
+  /* =================== EVENTS =================== */
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('button,a'); if(!t) return;
+    if(t.closest('.tabs')){ setTab(t.dataset.tab); return; }
+    if(t.dataset.matmode){ saveMatMode(t.dataset.matmode); syncCtl(); refreshAll(); return; }
+    if(t.dataset.rk){ state.grp=t.dataset.rk; state.sub='전체'; renderRank(); return; }
+    if(t.dataset.rks){ state.sub=t.dataset.rks; renderRank(); return; }
+    if(t.dataset.rcg){ state.rgrp=t.dataset.rcg; state.rsub='전체'; renderRecipeList(); return; }
+    if(t.dataset.rcs){ state.rsub=t.dataset.rcs; renderRecipeList(); return; }
+    if(t.dataset.mkc){ state.mcat=t.dataset.mkc; state.mLimit=60; renderMarket(); return; }
+    if(t.dataset.rid){ openRecipeSheet(+t.dataset.rid); return; }
+    if(t.dataset.mk){ openMarketSheet(t.dataset.mk); return; }
+    if(t.dataset.fee){ saveFeeMode(t.dataset.fee); $$('.segbtn[data-fee]').forEach(b=>b.classList.toggle('on', b.dataset.fee===t.dataset.fee)); if(t.dataset.fee!=='custom'){ $('#feeIn').value=''; } refreshAll(); return; }
+    if(t.id==='matToggle'){ state.showMat=!state.showMat; $('#matList').hidden=!state.showMat; $('#matToggle').textContent=state.showMat?'보유 재료 접기':'보유 재료 수정 펼치기'; return; }
+  });
+  $('#sortSel').addEventListener('change',e=>{ state.sort=e.target.value; renderRank(); });
+  $('#recSearch').addEventListener('input',e=>{ state.rq=e.target.value; renderRecipeList(); });
+  $('#mktSearch').addEventListener('input',e=>{ state.mq=e.target.value; state.mLimit=60; renderMarket(); });
+  $('#mktMore').addEventListener('click',()=>{ state.mLimit+=60; renderMarket(); });
+  $('#feeIn').addEventListener('change',e=>{
+    const v=parseFloat(e.target.value);
+    if(isFinite(v)&&v>=0&&v<95){ state.feeMode='custom'; state.fee=v; store.set('cfg:feeMode','custom'); store.set('cfg:fee',String(v)); $$('.segbtn[data-fee]').forEach(b=>b.classList.toggle('on', b.dataset.fee==='custom')); refreshAll(); }
+  });
+  $('#krwIn').addEventListener('change',e=>{
+    const v=parseFloat(e.target.value);
+    state.krw=(isFinite(v)&&v>0)?v:null;
+    if(state.krw==null) store.del('cfg:krw'); else store.set('cfg:krw',String(state.krw));
+    refreshAll();
+  });
+  $('#matList').addEventListener('change',e=>{
+    const t=e.target; if(!t.dataset.own) return;
+    const n=t.dataset.own; const v=parseFloat(t.value);
+    if(t.value==='' || !isFinite(v)){ store.del('own:'+n); }
+    else store.set('own:'+n,String(Math.max(0,Math.floor(v))));
+    const edited=matNames.filter(x=>store.get('own:'+x)!=null).length;
+    $('#matCount').textContent=`재료 ${matNames.length}종`+(edited?` · 입력됨 ${edited}종`:'');
+    renderCanMake();
+  });
+
+  function syncCtl(){
+    $$('.segbtn[data-matmode]').forEach(b=>b.classList.toggle('on', b.dataset.matmode===state.matMode));
+    const gp=Math.round((1-feeRate())*100);
+    $('#gatherBtn').textContent='직접 채집(기회비용 '+gp+'%)';
+    $$('.segbtn[data-fee]').forEach(b=>b.classList.toggle('on', b.dataset.fee===state.feeMode));
+  }
+
+  function refreshAll(){
+    syncCtl();
+    renderRank(); renderCanMake(); renderRecipeList(); renderMarket(); renderJangsu(); renderMine();
+    const buy=(state.matMode==='buy');
+    $('#capNote').innerHTML=`기준: 거래소 <b>2026-12-24 22:28~22:35</b> → 5차 갱신 <b>2026-12-26 21:11~21:12 · 21:52</b> · 제조 1차 <b>2026-12-25 23:23~23:27</b> · 2차 <b>2026-12-26 01:19~01:24</b> · 3차 <b>2026-12-26 01:32~01:38</b> · 4차(장수 조각·재료 가공·재화·증서) <b>2026-12-26 15:35~15:44</b> · 5차 고유 장비·상점·승급 <b>2026-12-26 21:13~21:17</b> 스크린샷 · 수수료 <b>${fmt(state.fee,1)}%</b> · 재료 <b>${buy?'구매 100%':'직접 채집 (기회비용 '+Math.round((1-feeRate())*100)+'%)'}</b>`;
+  }
+
+  function init(){
+    loadCfg();
+    syncCtl();
+    if(state.feeMode==='custom') $('#feeIn').value=state.fee;
+    if(state.krw!=null) $('#krwIn').value=state.krw;
+    $('#sortSel').value=state.sort;
+    try{ const t=sessionStorage.getItem('mjtab'); if(t&&$('#tab-'+t)) state.tab=t; }catch(e){}
+    setTab(state.tab);
+    renderMatList();
+    refreshAll();
+    if(!state.showMat){ $('#matList').hidden=true; }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
