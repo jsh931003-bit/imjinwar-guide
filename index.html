@@ -56,10 +56,13 @@ img{display:block}
 .krw input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .capnote{margin:0;font-size:12.5px;color:var(--quiet)}
 
-/* tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:4px 0 8px;margin:0 -2px 8px;min-width:0}
+/* tabs (single row, horizontally draggable) */
+.tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 8px;margin:0 -2px 8px;min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
 .tabs button:active{transform:scale(.97)}
+.tabs.dragging{cursor:grabbing}
+.tabs.dragging button{transform:none}
 .tabs button.on{background:var(--key);color:var(--on-key)}
 
 .tab{display:none}
@@ -70,18 +73,23 @@ h3{font-size:15px;margin:0 0 6px}
 .sub{font-size:12.5px;color:var(--quiet)}
 .rowline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
-/* chips */
-.chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:2px 0;min-width:0}
+/* chips (single row, horizontally draggable) */
+.chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 0;scrollbar-width:none;min-width:0;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chips.dragging{cursor:grabbing}
+.chips.dragging .chip{transform:none}
 .chips.subchips{margin-top:6px}
+/* faint edge fade cue, only on a side that can still scroll */
+.dragscroll.can-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%)}
+.dragscroll.can-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px);mask-image:linear-gradient(to right,transparent 0,#000 18px)}
+.dragscroll.can-l.can-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 .chip{flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
 .chip:active{transform:scale(.97)}
 .chip.on{background:var(--key);color:var(--on-key)}
 
 /* controls row */
 .ctrlrow{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.ctrlrow > div{min-width:0;width:100%}
-.ctrlrow select{width:100%;flex:0 0 auto}
-@media(min-width:760px){ .ctrlrow select{width:420px;max-width:100%} }
+@media(min-width:760px){ .ctrlrow{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:12px} .ctrlrow .chips{flex:1} .ctrlrow select{width:270px;flex:0 0 auto} }
 select{appearance:none;-webkit-appearance:none;min-height:44px;border:0;border-radius:12px;background:var(--fill) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235E5849' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center;padding:0 34px 0 12px;font:inherit;font-size:14px;font-weight:600;color:var(--text);width:100%}
 select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .search{display:block;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--fill);padding:0 12px;font-size:14px}
@@ -117,6 +125,35 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rcard .line3{font-size:12.5px;color:var(--quiet);margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
 .rcard .line3 b{color:var(--text);font-weight:600}
 
+/* ownership comparison (재료 그대로 판매 vs 제조해서 판매) */
+.cmpbox{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin-top:8px;padding:7px 10px;border-radius:var(--r-fill);background:var(--fill)}
+.cmpbox .ci{display:inline-flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--quiet);white-space:nowrap}
+.cmpbox .ci b{font-size:13.5px;font-weight:800;color:var(--text)}
+.cmpbox .win{margin-left:auto;display:inline-flex;align-items:center;min-height:24px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.cmpbox .win.craft{background:var(--accent);color:var(--card)}
+.cmpbox .win.mat{background:var(--amber);color:var(--card)}
+.cmpbox .win.na{background:var(--card);color:var(--quiet);font-weight:600;white-space:normal;text-align:right;line-height:1.3}
+@media (prefers-color-scheme: dark){ .cmpbox .win.craft,.cmpbox .win.mat{color:#101312} }
+.quickcmp{margin:0 0 8px}
+/* detail sheet comparison */
+.cmp2{margin-top:6px}
+.cmp2 h3{font-size:13.5px;color:var(--quiet);font-weight:700;margin:0 0 6px;line-height:1.4}
+.cmp2grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp2c{border-radius:var(--r-fill);background:var(--fill);padding:10px 11px;min-width:0}
+.cmp2c.win{outline:2px solid var(--accent);outline-offset:-2px}
+.cmp2c.mat.win{outline-color:var(--amber)}
+.cmp2t{font-size:12.5px;font-weight:700;color:var(--quiet)}
+.cmp2v{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:2px;line-height:1.2}
+.cmp2v small{font-size:11.5px;font-weight:600;color:var(--quiet);margin-left:2px}
+.cmp2s{font-size:11.5px;color:var(--quiet);margin-top:3px;line-height:1.35}
+.winbar{margin-top:8px;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;line-height:1.4}
+.winbar.craft{background:var(--accent);color:var(--card)}
+.winbar.mat{background:var(--amber);color:var(--card)}
+.winbar.eq{background:var(--fill);color:var(--text)}
+.winbar.na{background:var(--fill);color:var(--quiet);font-weight:600}
+@media (prefers-color-scheme: dark){ .winbar.craft,.winbar.mat{color:#101312} }
+.kvhead{font-size:13px;font-weight:700;color:var(--quiet);margin:16px 0 2px}
+
 /* recipe list (tab2) */
 .rows{display:flex;flex-direction:column}
 .rrow{display:flex;gap:10px;align-items:center;min-height:56px;padding:7px 0;width:100%;text-align:left;background:none}
@@ -143,7 +180,6 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .btn:active{transform:scale(.97)}
 .btn.key{background:var(--key);color:var(--on-key)}
 .btn.wide{width:100%}
-.btn:disabled{opacity:.45;cursor:default}
 
 /* can make */
 .mklist{display:flex;flex-direction:column}
@@ -214,6 +250,93 @@ details.foot summary{min-height:44px;display:flex;align-items:center;font-size:1
 details.foot ul{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--quiet);line-height:1.65}
 .hr{height:1px;background:var(--line);margin:12px 0}
 
+/* ===== 2026-12-27 통합 업데이트: 멀티 계정 · 퀘스트 · 연금술 · 승급표 ===== */
+/* account switcher bar */
+.acctbar{display:flex;flex-direction:column;gap:6px;margin:0 0 8px;min-width:0}
+.acctbar .chips{align-items:center}
+.acctbar .achip{display:inline-flex;align-items:center;gap:6px}
+.acctbar .achip small{font-size:11.5px;font-weight:600;opacity:.8}
+.acctact{display:flex;flex-wrap:wrap;gap:6px}
+.btn.sm{min-height:44px;padding:0 11px;font-size:13px;border-radius:11px}
+.btn.warn{color:var(--neg)}
+.acctedit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--fill);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--quiet)}
+.acctedit input{flex:1 1 150px;min-width:0;min-height:44px;border:0;border-radius:10px;background:var(--card);padding:0 10px;font-size:14px;font-weight:600;color:var(--text)}
+.acctedit input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.acctedit .msg{flex:1 1 100%;font-size:12.5px;color:var(--text);font-weight:600}
+
+/* account dashboard / shared list rows */
+.acctrow{display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 0;border-bottom:1px solid var(--line)}
+.acctrow:last-child{border-bottom:0}
+.acctrow .am{flex:1;min-width:0}
+.acctrow .at{font-weight:700;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.acctrow .as{font-size:12px;color:var(--quiet);margin-top:2px;overflow-wrap:anywhere}
+.acctrow .ic{width:34px;height:34px;border-radius:9px}
+.iconbtn{flex:0 0 auto;min-width:44px;min-height:44px;padding:0 10px;border-radius:11px;background:var(--fill);font-size:13px;font-weight:700;color:var(--text);transition:transform .12s ease-out}
+.iconbtn:active{transform:scale(.96)}
+.iconbtn.warn{color:var(--neg)}
+.formrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.formrow input{flex:1 1 120px;min-height:44px;min-width:0;border:0;border-radius:10px;background:var(--fill);padding:0 10px;font-size:13.5px;font-weight:600;color:var(--text)}
+.formrow input.num{flex:0 1 96px;text-align:right}
+.formrow input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.formrow .btn{flex:0 0 auto}
+.acctrow .qtyin{flex:0 0 auto;width:98px;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 9px;text-align:right;font-size:13.5px;font-weight:700;color:var(--text)}
+.acctrow .qtyin:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.acctrow .tot{flex:0 0 auto;text-align:right;font-size:12px;color:var(--quiet);line-height:1.3}
+.acctrow .tot b{display:block;font-size:13.5px;color:var(--text);font-weight:800}
+.subhead{font-size:13px;font-weight:700;color:var(--quiet);margin:10px 0 2px}
+
+/* quest tab */
+.qbar{height:10px;border-radius:999px;background:var(--fill);overflow:hidden;margin:8px 0 2px}
+.qbar i{display:block;height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .2s ease-out}
+.qrow{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0}
+.qchk{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--quiet);transition:transform .12s ease-out,background .15s ease-out}
+.qchk:active{transform:scale(.94)}
+.qchk.on{background:var(--accent);color:var(--card)}
+@media (prefers-color-scheme: dark){ .qchk.on{color:#101312} }
+.qrow .qm{flex:1;min-width:0}
+.qrow .qt{font-weight:700;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.qrow .qs{font-size:12px;color:var(--quiet);margin-top:2px;overflow-wrap:anywhere}
+.qrow.done .qt{text-decoration:line-through;color:var(--quiet)}
+.qrow.editing{display:block;padding:8px 0}
+.qempty{padding:12px 12px;border-radius:var(--r-fill);background:var(--fill);font-size:13px;color:var(--quiet);line-height:1.55}
+.qempty b{color:var(--text)}
+
+/* jangsu promotion tables */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border-radius:12px;border:1px solid var(--line);max-width:100%}
+table.ptable{border-collapse:collapse;width:100%;min-width:660px;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.ptable th,table.ptable td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+table.ptable tr:last-child td{border-bottom:0}
+table.ptable th{background:var(--fill);color:var(--quiet);font-weight:700}
+table.ptable td:first-child,table.ptable th:first-child{text-align:left;font-weight:700}
+table.ptable td.wrap,table.ptable th.wrap{white-space:normal;min-width:150px;text-align:left}
+table.ptable tr.hl td{background:var(--fill);font-weight:700}
+table.ptable tr.top td{font-weight:800}
+.cumbox{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+@media(min-width:700px){ .cumbox{grid-template-columns:1fr 1fr} }
+.cumrow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--fill);border-radius:10px;padding:8px 10px;font-size:13px}
+.cumrow b{font-weight:800;font-size:14px}
+.cumrow .sub{font-size:11.5px}
+
+/* alchemy tab */
+.arow{display:flex;align-items:center;gap:10px;min-height:56px;padding:7px 0;border-bottom:1px solid var(--line)}
+.arow:last-child{border-bottom:0}
+.arow .ic{width:38px;height:38px;border-radius:10px}
+.arow .am{flex:1;min-width:0}
+.arow .at{font-weight:700;font-size:14px;line-height:1.25}
+.arow .as{font-size:12px;color:var(--quiet);margin-top:2px;line-height:1.4}
+.arow .rt{flex:0 0 auto;text-align:right;font-size:13px;font-weight:800;line-height:1.3}
+.arow .rt small{display:block;font-weight:600;color:var(--quiet);font-size:11.5px}
+.arow .rt.na{color:var(--quiet);font-weight:600}
+.gtag{display:inline-block;min-height:20px;padding:1px 7px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:11px;font-weight:700;margin-right:5px;vertical-align:1px}
+.evgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:700px){ .evgrid{grid-template-columns:repeat(4,1fr)} }
+.evc{border-radius:12px;background:var(--fill);padding:10px 11px;min-width:0}
+.evc .t{font-size:12px;color:var(--quiet);font-weight:700;line-height:1.3}
+.evc .v{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-top:2px}
+.evc .u{font-size:11.5px;color:var(--quiet)}
+.evc.avg{outline:2px solid var(--accent);outline-offset:-2px}
+.gohyu-cards .note{margin-top:8px}
 /* share tab */
 .ss-stage{position:relative;margin-top:10px;border-radius:14px;background:#0d0f0e;overflow:hidden;min-height:160px;display:flex;align-items:center;justify-content:center}
 .ss-stage video{display:block;width:100%;height:auto;max-height:62vh;background:#0d0f0e}
@@ -259,7 +382,7 @@ input[type=file].search{padding:10px 12px;height:auto}
   <header class="top">
     <div class="hd">
       <h1>임진왜란 공략 보드</h1>
-      <p class="sub">제조 레시피 334종(소모품 51 · 무기 42 · 방어구 41 · 병기 34 · 함선 35 · 장수·성장 22 · 장수 조각 32 · 병기·함선 조각 14 · 재료 가공 31 · 재화 7 · 증서 22 · 상자 3) · 거래소 시세 362종 · 실제 아이템 아이콘</p>
+      <p class="sub">제조 레시피 334종(소모품 51 · 무기 42 · 방어구 41 · 병기 34 · 함선 35 · 장수·성장 22 · 장수 조각 32 · 병기·함선 조각 14 · 재료 가공 31 · 재화 7 · 증서 22 · 상자 3) · 거래소 시세 362종 · 보유재료 「재료 그대로 판매 vs 제조 판매」 비교 · 실제 아이템 아이콘</p>
     </div>
     <div class="ctl">
       <div class="seg" role="group" aria-label="재료 조달 기준">
@@ -277,12 +400,25 @@ input[type=file].search{padding:10px 12px;height:auto}
     <p class="capnote" id="capNote"></p>
   </header>
 
+  <div class="acctbar" id="acctBar" aria-label="계정 선택과 관리">
+    <div class="chips" id="acctChips" role="group" aria-label="계정 전환"></div>
+    <div class="acctact">
+      <button class="btn sm" id="acctAddBtn" data-acedit="add">＋ 계정 추가</button>
+      <button class="btn sm" id="acctRenameBtn" data-acedit="rename">✏️ 이름 변경</button>
+      <button class="btn sm warn" id="acctDelBtn" data-acedit="del">🗑 계정 삭제</button>
+    </div>
+    <div class="acctedit" id="acctEdit" hidden></div>
+  </div>
+
   <nav class="tabs" aria-label="화면 선택">
     <button data-tab="rank" class="on">🏆 제작 효율 랭킹</button>
-    <button data-tab="recipe">🧺 제작 레시피 &amp; 보유 재료</button>
+    <button data-tab="recipe">🧺 레시피·보유 재료</button>
     <button data-tab="market">💎 거래소 시세판</button>
     <button data-tab="jangsu">🎖️ 장수 정보</button>
-    <button data-tab="mine">📋 내 보유·확장</button>
+    <button data-tab="alchemy">⚗️ 연금술</button>
+    <button data-tab="quest">📋 퀘스트</button>
+    <button data-tab="account">👤 계정</button>
+    <button data-tab="mine">📋 보유·확장</button>
     <button data-tab="share">📺 화면 공유</button>
   </nav>
 
@@ -294,14 +430,18 @@ input[type=file].search{padding:10px 12px;height:auto}
           <div class="chips subchips" id="rankSubs"></div>
         </div>
         <select id="sortSel" aria-label="정렬 기준">
-          <option value="net">순수익 높은 순 (시세 없는 품목은 원가순)</option>
+          <option value="net">구매→제조 순수익 높은 순 (시세 없는 품목은 원가순)</option>
+          <option value="sellcraft">보유재료 비교 · 제조 후 판매 유리순 (차액 큰 순)</option>
+          <option value="sellmat">보유재료 비교 · 재료 그대로 판매 유리순 (손실 큰 순)</option>
           <option value="cost">제작 원가 낮은 순</option>
           <option value="roi">수익률(%)</option>
           <option value="perui">의욕 1당 청옥석 수익</option>
           <option value="perhr">시간당 수익</option>
         </select>
       </div>
+      <div class="chips quickcmp" id="quickSort" aria-label="빠른 정렬"></div>
       <p class="summary" id="rankSummary"></p>
+      <p class="summary" id="cmpSummary"></p>
       <div class="rlist" id="rankList"></div>
     </section>
 
@@ -342,6 +482,20 @@ input[type=file].search{padding:10px 12px;height:auto}
 
     <section class="tab" id="tab-jangsu" aria-label="장수 정보">
       <div class="card">
+        <h2>🎖️ 장수 승급표 — 1~13성 (일반 · 희귀 · 전설 · 무사)</h2>
+        <p class="sub" style="margin:0 0 6px">2026-12-27 장수 승급 화면 스크린샷에서 확인한 값이에요. <b>‘확인’</b>은 실제 화면에서 본 값, <b>‘제보 기준’</b>은 커뮤니티 제보만 있어 아직 게임 화면으로 확인하지 못한 값이에요.</p>
+        <div class="tablewrap"><table class="ptable" id="promoTable"></table></div>
+        <div class="cumbox" id="promoCum"></div>
+        <p class="note">• 8성부터 <b>무사</b> 조각 수가 다른 장수보다 많아져요(9성까지 동일 · 10성 18,000 · 11성 24,000).<br>• 12성부터 파란 별이 붙고 <b>희귀</b>는 고유장비 없이 조각만, <b>전설</b>은 고유장비가 함께 들어요. 13성 전설은 <b>미확인</b>이에요.<br>• 화면에 닉네임으로 표시되던 무사 장수는 이 표에서 <b>무사</b>로만 적었어요.</p>
+      </div>
+      <div class="card">
+        <h2>🛡️ 고유장비 승급표 — 0→10성 (현재 최대 10성)</h2>
+        <p class="sub" style="margin:0 0 6px">고유장비 성급은 <b>전 장수 동일</b> 수치예요. 8→9성 은화만 끊어진 등자(1,984,126)와 거북선 설계도(2,000,000)가 달라서 둘 다 적었어요.</p>
+        <div class="tablewrap"><table class="ptable" id="uniqTable"></table></div>
+        <div class="cumbox" id="uniqCum"></div>
+        <p class="note">• 현재 고유장비 최대 성급은 <b>10성</b>이고, 0→10성 누적 조각은 <b>12,200개</b>(전 장수 동일)예요.<br>• 괄호 안 아이템 이름은 승급 화면에 보인 고유장비 이름이에요(단계별로 화면에 보인 이름 그대로).</p>
+      </div>
+      <div class="card">
         <h2>영웅 등급(보라) 성급 · 승급 필요 조각</h2>
         <p class="sub" style="margin:0 0 6px">영웅 등급 장수 <b>전체 공통</b> 수치예요. 승급 화면에서 확인한 값만 담았어요.</p>
         <div class="kv" id="jsSteps"></div>
@@ -362,6 +516,127 @@ input[type=file].search{padding:10px 12px;height:auto}
         <p class="sub" style="margin:0 0 6px">고유 장비 화면(2026-12-26 21:14)과 장수 승급 화면(21:15)에서 확인한 값만 담았어요. 청옥석 환산은 거래소 최저가 100% 기준이에요.</p>
         <div class="kv" id="jsGohyu"></div>
         <div class="note" id="jsGohyuNote"></div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-alchemy" aria-label="연금술">
+      <div class="card">
+        <h2>⚗️ 연금술 공식 규칙</h2>
+        <div class="kv">
+          <div class="kvr"><span class="k">재료 투입</span><span class="v">재료 3종 · 최소 가치 충족 시 제조법 등록</span></div>
+          <div class="kvr"><span class="k">반복 쿨타임</span><span class="v">5분</span></div>
+          <div class="kvr"><span class="k">유효기간</span><span class="v">7일 (횟수 소진·만료 시 자동 삭제)</span></div>
+          <div class="kvr"><span class="k">배율 확률</span><span class="v">초대박 3% → 6배 · 중박 65% → 2배 · 기본 32% → 1배</span></div>
+          <div class="kvr big"><span class="k">평균 기대 배율 (EV)</span><span class="v pos">1.80배</span></div>
+        </div>
+        <p class="note">EV = 0.03×6 + 0.65×2 + 0.32×1 = <b>1.80배</b>. 화면에 표시되는 기본 수량은 최저(1배) 기준이에요.</p>
+        <h3 style="margin-top:12px">등록 시 제조 가능 횟수 (등록 확률 2종)</h3>
+        <div class="kv">
+          <div class="kvr"><span class="k">일반</span><span class="v">30% → 80회 · 70% → 50회 (평균 59회)</span></div>
+          <div class="kvr"><span class="k">상급 임명장 · 전설 장수 상자</span><span class="v">30% → 20회 · 70% → 10회 (평균 13회)</span></div>
+          <div class="kvr"><span class="k">청옥석</span><span class="v">30% → 60회 · 70% → 30회 (평균 39회)</span></div>
+        </div>
+        <p class="note">제조 레벨 버프(<b>제조 아이템 2배 획득 확률</b> · Lv.13 3.9% → Lv.14 4.2%)는 <b>연금술 · 임무 · 장수 장비에는 제외</b>돼요.</p>
+      </div>
+      <div class="card">
+        <h2>🔄 재료 가치 갱신 · 청옥석 비율</h2>
+        <div class="ph">
+          • 재료 가치는 <b>약 3시간 주기</b>로 <b>^^ 가치 상승 / vv 가치 하락</b>이 갱신돼요 (화면의 ‘재료 가치 갱신’ 남은 시간 기준).<br>
+          • <b>연금술 가치 ÷ 거래소 청옥석 최저가</b> 비율은 게임 안에서 재료 1종을 1개만 넣은 <b>단건 측정 스샷</b>이 확보되면 자동 연결 예정이에요. 지금은 비율을 계산하지 않아요.
+        </div>
+      </div>
+      <div class="card">
+        <h2>연금술 11종 — 최소 가치 · 일일 한도</h2>
+        <p class="sub" style="margin:0 0 2px">연금술_기본 7종 + 연금술_장수 4종 · 2026-12-27 스크린샷 53장 기준</p>
+        <div id="alchCats"></div>
+        <p class="note">일일 한도가 스샷에 없던 항목은 ‘–’로 두었어요(추측해서 채우지 않았어요). 일일 제조 가능 수량은 매일 <b>KST 09:00</b> 초기화예요.</p>
+      </div>
+      <div class="card">
+        <h2>🧮 기대 배율(EV) 계산기 <span class="badge good">평균 1.80배</span></h2>
+        <p class="sub" style="margin:0 0 6px">기본 수량(1배)을 넣으면 1배 · 2배 · 6배 · 평균(1.80배) 수량을 바로 계산해요.</p>
+        <div class="fld"><span>기본 수량(1배)</span><input id="evBase" type="number" inputmode="numeric" min="0" step="1" value="25" aria-label="기본 수량(1배)"><span>개</span></div>
+        <div class="evgrid" id="evOut"></div>
+        <p class="note">게임 표시는 기본값이 소수일 때 반올림해서 보여줘요 — 예: 7첩 반상 툴팁 <b>기본 25개(25.5) · 중박 51개 · 초대박 153개</b>.</p>
+      </div>
+      <div class="card">
+        <h2>📜 실제 확인된 등록 제조법 샘플</h2>
+        <p class="sub" style="margin:0 0 2px">사용자 스크린샷의 ‘제조 → 연금술’ 화면에 보인 제조법 <b>9건 + 추가 2건</b>이에요. 결과 옆 숫자는 1회 제조 산출량, 재료는 필요한 수량이에요.</p>
+        <div id="alchSamples"></div>
+        <p class="note">• 아이콘만으로 이름을 확정하지 못한 재료는 <b>수량만</b> 적었어요(이름을 지어내지 않았어요).<br>• 제조 가능 횟수 · 사용 기한은 스샷 촬영 시점 값이에요.</p>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-quest" aria-label="퀘스트">
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">📋 <span id="questAcct">계정 1</span> 퀘스트</h2><span class="sub" id="questHint"></span></div>
+        <div class="chips" id="questPeriods" role="group" aria-label="퀘스트 주기" style="margin-top:8px"></div>
+        <div class="rowline" style="margin-top:8px"><span class="sub" id="questProgressText">완료 0/0</span><button class="btn sm" id="questResetChecks">체크 전체 초기화</button></div>
+        <div class="qbar" role="progressbar" aria-label="퀘스트 완료 진행률"><i id="questBar"></i></div>
+        <p class="sub" id="questResetNote" style="margin:6px 0 0"></p>
+      </div>
+      <div class="card">
+        <h2 id="questListTitle">항목</h2>
+        <div id="questList"></div>
+        <div class="formrow">
+          <input type="text" id="qName" placeholder="할 일 이름 (예: 일일 임무 3회)" aria-label="퀘스트 이름">
+          <input type="text" id="qMemo" placeholder="메모 (선택)" aria-label="퀘스트 메모">
+          <button class="btn key" id="qAdd">＋ 퀘스트 추가</button>
+        </div>
+        <p class="note">퀘스트 항목은 계정마다 따로 저장돼요. 지금은 비어 있고, 나중에 <b>퀘스트 스크린샷</b>을 보내면 항목을 채워 드려요 · 직접 추가·수정·삭제도 할 수 있어요.</p>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-account" aria-label="계정 대시보드">
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">👤 <span id="acctTitle">계정 1</span> 대시보드</h2><span class="sub" id="acctStamp"></span></div>
+        <p class="sub" id="acctSummary" style="margin:4px 0 0"></p>
+        <p class="note" style="margin-top:6px">계정마다 <b>장수 상태 · 장비 상태 · 보물 상태 · 아이템 수량 · 퀘스트 체크</b>가 따로 저장돼요. 위 계정 바에서 계정을 바꾸거나 추가·이름 변경·삭제할 수 있어요.</p>
+      </div>
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">🎖️ 장수 상태</h2><span class="sub" id="acctJangsuMeta"></span></div>
+        <div id="acctJangsuList"></div>
+        <div class="formrow">
+          <input type="text" id="aJName" placeholder="장수 이름 (예: 이순신)" aria-label="장수 이름">
+          <input type="text" id="aJSub" placeholder="등급·성급·레벨 (예: 전설 11성 Lv.80)" aria-label="장수 등급·성급·레벨">
+          <input type="text" id="aJMemo" placeholder="메모 (선택)" aria-label="장수 메모">
+          <button class="btn key" data-aadd="jangsu">＋ 장수 추가</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">⚔️ 장비 상태</h2><span class="sub" id="acctGearMeta"></span></div>
+        <div id="acctGearList"></div>
+        <div class="formrow">
+          <input type="text" id="aGName" placeholder="장비 이름 (예: 사인검)" aria-label="장비 이름">
+          <input type="text" id="aGSub" placeholder="강화·등급 (예: +10 · 영웅)" aria-label="장비 강화·등급">
+          <input type="text" id="aGMemo" placeholder="메모 (선택)" aria-label="장비 메모">
+          <button class="btn key" data-aadd="gear">＋ 장비 추가</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">💎 보물 상태</h2><span class="sub" id="acctTreasureMeta"></span></div>
+        <div id="acctTreasureList"></div>
+        <div class="formrow">
+          <input type="text" id="aTName" placeholder="보물 이름" aria-label="보물 이름">
+          <input type="text" id="aTSub" placeholder="등급·상태 (예: 전설 5성)" aria-label="보물 등급·상태">
+          <input type="text" id="aTMemo" placeholder="메모 (선택)" aria-label="보물 메모">
+          <button class="btn key" data-aadd="treasure">＋ 보물 추가</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">🎒 아이템 수량 요약</h2><span class="sub" id="acctItemMeta"></span></div>
+        <p class="sub" style="margin:4px 0 0">‘🧺 레시피·보유 재료’ 탭과 같은 계정별 보유 수량이에요. 여기서 고치면 제작 추천과 랭킹 계산에도 바로 반영돼요. (기본값은 비어 있어요)</p>
+        <div id="acctItemList"></div>
+        <div class="formrow">
+          <input type="text" id="aIItem" list="acctItemNames" placeholder="아이템 이름 (예: 쌀)" aria-label="아이템 이름">
+          <datalist id="acctItemNames"></datalist>
+          <input type="number" class="num" id="aIQty" min="0" step="1" inputmode="numeric" placeholder="수량" aria-label="보유 수량">
+          <button class="btn key" data-aown="1">＋ 수량 저장</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>⚡ 계정 상태 기반 효율 추천</h2>
+        <p class="sub" style="margin:0 0 6px">지금 입력된 보유 수량 · 레시피 334종 · 거래소 시세 기준으로 계산해요. (수수료 <span id="acctRecFee">30%</span> · 재료 <span id="acctRecMat">구매 100%</span>)</p>
+        <div id="acctRecs"></div>
       </div>
     </section>
 
@@ -393,8 +668,18 @@ input[type=file].search{padding:10px 12px;height:auto}
         <ul id="footNotes"></ul>
       </details>
     </section>
-
     <section class="tab" id="tab-share" aria-label="화면 공유">
+      <div class="card">
+        <div class="rowline"><h2 style="margin:0">📺 화면 공유 · 감지 모드</h2><span class="badge calc" id="ssTarget">대상: 계정 1</span></div>
+        <p class="sub" style="margin:4px 0 0">게임 화면을 공유하거나 녹화·스샷을 올린 뒤, 아래 모드 칩에서 원하는 감지를 골라요. 화면과 판독 결과는 <b>이 브라우저 안에서만</b> 다뤄져요.</p>
+        <div class="chips" id="ssModes" role="group" aria-label="화면 공유 감지 모드" style="margin-top:8px">
+          <button class="chip on" type="button" data-ssmode="price" aria-pressed="true">거래소 시세 v2 (자동 OCR)</button>
+          <button class="chip" type="button" data-ssmode="acct" aria-pressed="false">계정 감지: 장수·장비·보물·아이템 (Beta)</button>
+          <button class="chip" type="button" data-ssmode="alch" aria-pressed="false">연금술 ^^/vv 가치 감지 (Beta)</button>
+        </div>
+        <p class="note">• <b>거래소 시세 v2</b>만 자동 인식(아이콘 대조 + OCR)이 동작해요.<br>• <b>계정 감지 · 연금술 가치 감지</b>는 아직 자동 OCR이 없는 <b>Beta(수동 반영)</b>예요. 프레임을 보고 직접 적어 선택 계정에 반영해요.</p>
+      </div>
+
       <div class="card">
         <div class="rowline"><h2 style="margin:0">📺 PC 실시간 화면 공유</h2><span class="badge calc">v1 Beta</span></div>
         <p class="sub" style="margin:4px 0 0">PC 브라우저에서 게임 창을 고르면 그 화면이 여기에 실시간(5fps)으로 비춰져요. 화면은 <b>이 브라우저 안에서만</b> 다뤄지고 어디에도 업로드되지 않아요.</p>
@@ -436,7 +721,7 @@ input[type=file].search{padding:10px 12px;height:auto}
         <p class="sub" id="ssThumbEmpty">캡처한 프레임이 없어요. 프레임을 캡처하면 여기에 쌓여요.</p>
       </div>
 
-      <div class="card" id="scanCard">
+      <div class="card" data-ssgroup="price" id="scanCard">
         <div class="rowline"><h2 style="margin:0">🧩 장수 조각 자동 인식</h2><span class="badge calc">v2 Beta</span></div>
         <p class="sub" style="margin:4px 0 0">거래소 <b>청옥석 교환</b> 목록 화면에서 카드 아이콘을 사이트 시트(<b>sheets/s0~s5.webp</b>)와 대조해 아이템을 찾고, 아이콘 옆 <b>청옥석 시세 숫자</b>를 OCR로 읽어요. 아이콘 대조·OCR 모두 <b>이 브라우저 안에서만</b> 돌고 화면은 어디에도 올라가지 않아요. OCR 엔진(Tesseract.js)만 처음 스캔할 때 한 번 내려받아요.</p>
         <div class="fld scan-pools" id="scanPools" role="group" aria-label="아이콘 대조 대상">
@@ -460,7 +745,7 @@ input[type=file].search{padding:10px 12px;height:auto}
         <p class="note">🧪 Beta 안내: 스크린샷(2048×970) 기준으로 맞춘 거래소 <b>2열 카드 목록</b>용이에요. PC 창모드에서 게임 화면 둘레에 여백이 크면 거래소 창이 꽉 차게 공유하거나 스샷을 쓰면 인식률이 높아요. 아이콘이 비슷한 품목(예: 강근환·수리공구 단계)과 OCR 소수점은 틀릴 수 있으니 <b>표의 이름·시세를 꼭 확인하고</b> 필요하면 표에서 고친 뒤 반영해 주세요. 신뢰도가 낮은 카드와 숫자를 못 읽은 카드는 자동으로 걸러지거나 “확인 필요”로 표시돼요.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-ssgroup="price">
         <h2>💎 시세 바로 고치기 <span class="badge calc">간단 v1</span></h2>
         <p class="sub" style="margin:0 0 8px">공유 화면을 보면서 바뀐 <b>청옥석 최저가</b>를 바로 적으면 <b>제작 효율 랭킹 334종</b>이 즉시 다시 계산돼요. 고친 값은 지금처럼 이 브라우저(localStorage)에 저장돼요.</p>
         <input class="search" id="ssPriceSearch" type="search" placeholder="아이템 이름 검색 (예: 쌀, 조각, 은화)" aria-label="시세 바꿀 아이템 검색">
@@ -468,6 +753,41 @@ input[type=file].search{padding:10px 12px;height:auto}
         <p class="sub" id="ssPriceCount" style="margin:4px 0 0"></p>
       </div>
 
+
+      <div class="card" data-ssgroup="acct" hidden>
+        <div class="rowline"><h2 style="margin:0">👤 계정 감지 — 장수 · 장비 · 보물 · 아이템</h2><span class="badge edit">Beta · 수동 반영</span></div>
+        <p class="sub" style="margin:4px 0 0"><b>자동 OCR은 아직 없어요(Beta).</b> 위에서 공유·녹화·스샷으로 담은 프레임을 고르고, 화면을 보면서 아래 칸에 적어 <b>선택 계정</b>에 반영해요. 반영한 값은 미니앱 <b>👤 계정</b> 탭과 같은 계정별 저장소에 들어가요.</p>
+        <div class="rowline" style="margin-top:8px"><h3 style="margin:0">1) 프레임 고르기</h3><span class="sub" id="ssAcctPickNote"></span></div>
+        <div class="ss-thumbs" id="ssAcctFrames"></div>
+        <div class="ss-stage" id="ssAcctStage"><div class="ss-empty" id="ssAcctEmpty">캡처한 프레임이 없어요. 위 “현재 화면 캡처” 또는 “현재 프레임 캡처”로 먼저 담아 주세요.</div><img id="ssAcctImg" alt="고른 계정 감지 프레임" hidden style="display:block;max-width:100%;height:auto"></div>
+        <h3 style="margin-top:14px">2) 선택 계정에 반영 <span class="sub">— 대상: <b id="ssAcctTarget">계정 1</b></span></h3>
+        <div class="formrow"><input type="text" id="ssAJName" placeholder="장수 이름 (예: 이순신)" aria-label="장수 이름"><input type="text" id="ssAJSub" placeholder="등급·성급·레벨" aria-label="장수 상태"><input type="text" id="ssAJMemo" placeholder="메모 (선택)" aria-label="장수 메모"><button class="btn key" type="button" data-ssadd="jangsu">장수에 반영</button></div>
+        <div class="formrow"><input type="text" id="ssAGName" placeholder="장비 이름 (예: 사인검)" aria-label="장비 이름"><input type="text" id="ssAGSub" placeholder="강화·등급" aria-label="장비 상태"><input type="text" id="ssAGMemo" placeholder="메모 (선택)" aria-label="장비 메모"><button class="btn key" type="button" data-ssadd="gear">장비에 반영</button></div>
+        <div class="formrow"><input type="text" id="ssATName" placeholder="보물 이름" aria-label="보물 이름"><input type="text" id="ssATSub" placeholder="등급·상태" aria-label="보물 상태"><input type="text" id="ssATMemo" placeholder="메모 (선택)" aria-label="보물 메모"><button class="btn key" type="button" data-ssadd="treasure">보물에 반영</button></div>
+        <div class="formrow"><input type="text" id="ssAIItem" list="acctItemNames" placeholder="아이템 이름 (예: 쌀)" aria-label="아이템 이름"><input type="number" class="num" id="ssAIQty" min="0" step="1" inputmode="numeric" placeholder="수량" aria-label="아이템 수량"><button class="btn key" type="button" id="ssAItemAdd">아이템 수량 반영</button></div>
+        <p class="sub" id="ssAcctStatus" aria-live="polite">아직 반영한 항목이 없어요.</p>
+      </div>
+
+      <div class="card" data-ssgroup="alch" hidden>
+        <div class="rowline"><h2 style="margin:0">⚗️ 연금술 ^^/vv 가치 감지</h2><span class="badge edit">Beta · 수동 반영</span></div>
+        <p class="sub" style="margin:4px 0 0"><b>화살표 자동 판독은 아직 없어요(Beta).</b> 3시간 주기로 바뀌는 재료 가치(<b>^^ 가치 상승 / vv 가치 하락</b>)를 화면에서 보고 직접 표시해 모아 두는 기능이에요. <b>연금술 가치 ÷ 거래소 청옥석 최저가</b> 비율은 <b>단건 측정 스샷이 확보되면 자동 연결 예정</b>이에요.</p>
+        <div class="rowline" style="margin-top:8px"><h3 style="margin:0">1) 기준 프레임 고르기</h3><span class="sub" id="ssAlchPickNote"></span></div>
+        <div class="ss-thumbs" id="ssAlchFrames"></div>
+        <div class="ss-stage" id="ssAlchStage"><div class="ss-empty" id="ssAlchEmpty">캡처한 프레임이 없어요. 위 “현재 화면 캡처” 또는 “현재 프레임 캡처”로 먼저 담아 주세요.</div><img id="ssAlchImg" alt="고른 연금술 감지 프레임" hidden style="display:block;max-width:100%;height:auto"></div>
+        <h3 style="margin-top:14px">2) 카테고리 · 재료 표시</h3>
+        <div class="chips" id="ssAlchCats" role="group" aria-label="연금술 카테고리" style="margin-top:6px"></div>
+        <div class="formrow">
+          <input type="text" id="ssAlchName" placeholder="재료 이름 (화면에 보인 이름)" aria-label="연금술 재료 이름">
+          <div class="acctact" id="ssAlchDirs" role="group" aria-label="가치 방향">
+            <button class="btn key" type="button" data-ssdir="up" aria-pressed="true">^^ 상승</button>
+            <button class="btn" type="button" data-ssdir="down" aria-pressed="false">vv 하락</button>
+          </div>
+          <button class="btn key" type="button" id="ssAlchAdd">기록에 추가</button>
+        </div>
+        <p class="sub" id="ssAlchStatus" aria-live="polite">아직 기록한 재료가 없어요.</p>
+        <div id="ssAlchList"></div>
+        <div class="fld"><button class="btn" type="button" id="ssAlchClear">기록 전체 삭제</button></div>
+      </div>
     </section>
   </main>
 </div>
@@ -570,7 +890,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     return null;
   }
   function ownOf(name){
-    const o=store.get('own:'+name);
+    const o=ownRaw(name);
     if(o!=null&&o!==''){const v=parseFloat(o); if(isFinite(v)&&v>=0) return v;}
     return 0;
   }
@@ -603,8 +923,8 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
       if(buy){ net=rev*(1-f)-cost; eff=cost; }
       else { net=(rev-cost)*(1-f); eff=cost*(1-f); }
       roi=(eff>0)? net/eff*100 : null;
-      sold=rev*(1-f);
     }
+    if(rev!=null) sold=rev*(1-f);
     // 시세가 없는 품목: 1단계 구매 원가 / 2단계 하위 재료 직접 제작 원가
     const isC=(r.grp==='소모품');
     let c1=null, c2=null, m1=[], m2=[];
@@ -622,15 +942,101 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     }
     const effCost = costOK ? (buy? cost : cost*(1-f)) : null;
     const eqCost = c1==null ? null : (buy? c1 : c1*(1-f));
-    return {sp,rev,cost:costOK?cost:null,net,roi,miss,costOK,sold,effCost,c1,c2,m1,m2,eqCost};
+    // 보유 재료 기준 비교: 재료 그대로 판매(실수령) vs 제조해서 판매(실수령)
+    const craftNet = sold; // 완제품 판매 실수령 = 최저가 × 1회 산출 × (1 − 수수료)
+    const matNet = costOK ? cost*(1-f) : null; // 재료를 그대로 팔았을 때 실수령
+    const sellDiff = (craftNet!=null && matNet!=null) ? craftNet-matNet : null;
+    const sellPct = (sellDiff!=null && matNet>0) ? sellDiff/matNet*100 : null;
+    const nonExch = [];
+    r.g.forEach(g=>{ const nm=g[0]; if(rawP(nm)==null && !LV55_NAMES.has(nm)) nonExch.push(nm); });
+    const hasLv55 = r.g.some(g=>LV55_NAMES.has(g[0]));
+    return {sp,rev,cost:costOK?cost:null,net,roi,miss,costOK,sold,effCost,c1,c2,m1,m2,eqCost,craftNet,matNet,sellDiff,sellPct,nonExch,hasLv55};
   }
   /* =================== TABS =================== */
   function setTab(t){
     state.tab=t;
-    $$('.tabs button').forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle('on',on); if(on&&b.scrollIntoView){ try{b.scrollIntoView({inline:'center',block:'nearest'});}catch(e){} } });
+    $$('.tabs button').forEach(b=>{ const on=b.dataset.tab===t; b.classList.toggle('on',on); if(on&&b.scrollIntoView){ try{b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}catch(e){} } });
     $$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));
     try{sessionStorage.setItem('mjtab',t);}catch(e){}
     window.scrollTo({top:0,behavior:'auto'});
+    refreshScrollCues();
+  }
+  /* =================== DRAG SCROLL (tabs & chips) =================== */
+  const DRAG_THRESHOLD=6;
+  function updateScrollCues(el){
+    if(!el) return;
+    const max=Math.max(0,el.scrollWidth-el.clientWidth);
+    el.classList.toggle('can-l',el.scrollLeft>2);
+    el.classList.toggle('can-r',max>2&&el.scrollLeft<max-2);
+  }
+  function refreshScrollCues(){ $$('.dragscroll').forEach(updateScrollCues); }
+  let cueRaf=0;
+  function scheduleScrollCues(){ if(cueRaf) return; cueRaf=requestAnimationFrame(()=>{ cueRaf=0; refreshScrollCues(); }); }
+  function revealActive(el,inline){
+    if(!el) return;
+    const on=el.querySelector('.on');
+    if(on&&on.scrollIntoView){ try{ on.scrollIntoView({behavior:'smooth',inline:inline||'nearest',block:'nearest'}); }catch(e){} }
+  }
+  function enableDragScroll(el){
+    if(!el||el.__dragScroll) return;
+    el.__dragScroll=true;
+    el.classList.add('dragscroll');
+    let pid=null, startX=0, startLeft=0, dragging=false, suppressClick=false, suppressTimer=0;
+    function endDrag(e){
+      if(pid===null||(e&&e.pointerId!==pid)) return;
+      pid=null;
+      window.removeEventListener('pointermove',onMove);
+      window.removeEventListener('pointerup',onUp);
+      window.removeEventListener('pointercancel',onUp);
+      if(dragging){
+        el.classList.remove('dragging');
+        dragging=false;
+        suppressClick=true;
+        clearTimeout(suppressTimer);
+        suppressTimer=setTimeout(()=>{ suppressClick=false; },80);
+      }
+      scheduleScrollCues();
+    }
+    function onMove(e){
+      if(pid===null||e.pointerId!==pid) return;
+      const dx=e.clientX-startX;
+      if(!dragging){
+        if(Math.abs(dx)<DRAG_THRESHOLD) return;
+        dragging=true;
+        el.classList.add('dragging');
+      }
+      if(e.pointerType==='touch') return; // touch uses the browser's native momentum scroll
+      const max=el.scrollWidth-el.clientWidth;
+      if(max<=0) return;
+      el.scrollLeft=Math.max(0,Math.min(max,startLeft-dx));
+      if(e.cancelable) e.preventDefault();
+    }
+    function onUp(e){ endDrag(e); }
+    el.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse'&&e.button!==0) return;
+      if(pid!==null) endDrag(null);
+      pid=e.pointerId; startX=e.clientX; startLeft=el.scrollLeft; dragging=false;
+      window.addEventListener('pointermove',onMove,{passive:false});
+      window.addEventListener('pointerup',onUp);
+      window.addEventListener('pointercancel',onUp);
+    });
+    el.addEventListener('click',e=>{
+      if(!suppressClick) return;
+      suppressClick=false;
+      clearTimeout(suppressTimer);
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    },true);
+    el.addEventListener('wheel',e=>{
+      const max=el.scrollWidth-el.clientWidth;
+      if(max<=0||Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;
+      const dy=e.deltaMode===1?e.deltaY*16:(e.deltaMode===2?e.deltaY*el.clientWidth:e.deltaY);
+      if((dy>0&&el.scrollLeft>=max-1)||(dy<0&&el.scrollLeft<=1)) return; // at the end: let the page scroll vertically
+      el.scrollLeft=Math.max(0,Math.min(max,el.scrollLeft+dy));
+      e.preventDefault();
+    },{passive:false});
+    el.addEventListener('scroll',()=>updateScrollCues(el),{passive:true});
   }
 
   const GROUPS=['전체','소모품','무기','방어구','병기','함선','장수·성장','장수 조각','병기·함선 조각','재료 가공','재화','증서','상자'];
@@ -653,6 +1059,14 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
   }
   function cmpRank(a,b){
     const r1=a.r, c1=a.c, r2=b.r, c2=b.c;
+    if(state.sort==='sellcraft' || state.sort==='sellmat'){
+      const v1=c1.sellDiff, v2=c2.sellDiff;
+      const n1=(v1==null), n2=(v2==null);
+      if(n1!==n2) return n1?1:-1; // 비교 가능한 품목 먼저
+      if(n1) return r1.id-r2.id;
+      if(v1!==v2) return (state.sort==='sellcraft') ? (v1>v2?-1:1) : (v1<v2?-1:1);
+      return r1.id-r2.id;
+    }
     const e1=!isTrade(r1), e2=!isTrade(r2); // 시세 없음 = 원가 기준
     if(state.sort==='net'){
       if(e1!==e2) return e1?1:-1; // 순수익 정렬에서는 시세 있는 품목 먼저
@@ -675,28 +1089,52 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
   function dupTag(r){ return (dupCount[r.n]>1)?` · 구성 ${dupIdx(r)}/${dupCount[r.n]}`:''; }
   function lockBadge(r){ return (r.x&&r.x.lock)?' <span class="badge edit">잠금</span>':''; }
   function gradeBadge(r){ return r.grade?`<span class="badge gr"><i style="background:${GRADE_COLOR[r.grade]||'#999'}"></i>${esc(r.grade)}</span>`:''; }
+  function renderQuickSort(){
+    const opts=[['sellcraft','🔨 제조 후 판매 유리순'],['sellmat','💰 재료 그대로 판매 유리순']];
+    $('#quickSort').innerHTML=opts.map(o=>`<button class="chip${state.sort===o[0]?' on':''}" data-qs="${o[0]}" title="한 번 더 누르면 구매→제조 순수익순으로 돌아가요">${o[1]}</button>`).join('');
+  }
+  function cmpBoxHtml(c){
+    if(c.sellDiff!=null){
+      const win = c.sellDiff>0.0001 ? `<span class="win craft">🔨 제조 +${fmt(c.sellDiff,1)} 유리</span>`
+        : (c.sellDiff<-0.0001 ? `<span class="win mat">💰 재료 +${fmt(-c.sellDiff,1)} 유리</span>` : `<span class="win na">둘 다 같음</span>`);
+      return `<div class="cmpbox"><span class="ci">💰 재료판매 <b>${fmt(c.matNet,1)}</b></span><span class="ci">🔨 제조판매 <b>${fmt(c.craftNet,1)}</b></span>${win}</div>`;
+    }
+    if(c.craftNet!=null){
+      const why=(c.miss.length?esc(c.miss[0])+' 시세 없음':'재료 시세 없음');
+      return `<div class="cmpbox"><span class="ci">🔨 제조판매 <b>${fmt(c.craftNet,1)}</b></span><span class="win na">💰 재료판매 계산 불가 · ${why}</span></div>`;
+    }
+    if(c.matNet!=null){
+      return `<div class="cmpbox"><span class="ci">💰 재료판매 <b>${fmt(c.matNet,1)}</b></span><span class="win na">🔨 제조판매 불가 · 완제품 시세 없음</span></div>`;
+    }
+    return `<div class="cmpbox"><span class="win na">비교 불가 · 완제품 시세 없음${c.miss.length?' · '+esc(c.miss[0])+' 시세 없음':''}</span></div>`;
+  }
   function renderRank(){
-    renderRankChips();
+    renderRankChips(); renderQuickSort();
     const rows=recipes.map(r=>({r,c:calc(r)}));
     let good=0,bad=0,etcl=0, eqKnown=0, eqUnknown=0;
+    let cCraft=0,cMat=0,cEq=0,cNoOut=0,cMiss=0;
     const gcnt={};
     rows.forEach(x=>{
       gcnt[x.r.grp]=(gcnt[x.r.grp]||0)+1;
       if(isTrade(x.r)){ if(x.c.net==null) etcl++; else if(x.c.net>=0) good++; else bad++; }
       else { if(x.c.c1!=null) eqKnown++; else eqUnknown++; }
+      if(x.c.sellDiff!=null){ if(x.c.sellDiff>0.0001) cCraft++; else if(x.c.sellDiff<-0.0001) cMat++; else cEq++; }
+      else if(x.c.craftNet==null) cNoOut++;
+      else cMiss++;
     });
     const list=rows.filter(x=>grpMatch(x.r));
     list.sort(cmpRank);
     const buy=(state.matMode==='buy');
     const gsum=GROUPS.filter(g=>g!=='전체').map(g=>g+' '+(gcnt[g]||0)).join(' · ');
-    $('#rankSummary').innerHTML=`총 <b>${recipes.length}종</b> (${gsum}) · 수수료 <b>${fmt(state.fee,1)}%</b> · 재료 <b>${buy?'구매 100%':'직접 채집(기회비용 '+fmt((1-feeRate())*100,0)+'%)'}</b> 기준 — 직접 제작 이득 <b>${good}종</b> / 재료 판매 이득 ${bad}종 / 계산 불가 ${etcl}종 · 원가 확인 ${eqKnown}종(미확인 재료 포함 ${eqUnknown}종)`;
+    $('#rankSummary').innerHTML=`총 <b>${recipes.length}종</b> (${gsum}) · 수수료 <b>${fmt(state.fee,1)}%</b> · 재료 <b>${buy?'구매 100%':'직접 채집(기회비용 '+fmt((1-feeRate())*100,0)+'%)'}</b> 기준 — ${buy?'구매→제조 순수익':'직접 채집 순수익'} 이득 <b>${good}종</b> / 손실 ${bad}종 / 계산 불가 ${etcl}종 · 원가 확인 ${eqKnown}종(미확인 재료 포함 ${eqUnknown}종)`;
+    $('#cmpSummary').innerHTML=`<b>보유재료 기준</b> (💰 재료 그대로 판매 vs 🔨 제조해서 판매 · 수수료 <b>${fmt(state.fee,1)}%</b> 차감 후 실수령 비교) — 🔨 제조 후 판매 유리 <b>${cCraft}종</b> · 💰 재료 그대로 판매 유리 <b>${cMat}종</b>${cEq?` · 같음 ${cEq}종`:''} · 비교 불가 ${cNoOut+cMiss}종(완제품 시세 없음 ${cNoOut} · 재료 시세 미확인 ${cMiss}) · 수수료율이 바뀌어도 우열은 같고 차액만 바뀌어요`;
     $('#rankList').innerHTML=list.map(x=>{
       const r=x.r, c=x.c;
       if(isTrade(r)){
         const nv=c.net;
         const cls=nv==null?'zero':(nv>0.0001?'pos':(nv<-0.0001?'neg':'zero'));
         const badge=(nv==null)?'<span class="badge calc">계산 불가 · '+(c.miss.length?esc(c.miss[0])+' 시세 없음':'완제품 시세 없음')+'</span>'
-          :(nv>=0?'<span class="badge good">직접 제작 이득</span>':'<span class="badge bad">재료 판매 이득</span>');
+          :(nv>=0?`<span class="badge good">${buy?'구매→제조 이득':'제조 후 판매 유리'}</span>`:`<span class="badge bad">${buy?'구매→제조 손실':'재료 그대로 판매 유리'}</span>`);
         const nd=needOf(r.id), tm=timeOf(r.id);
         const perui=(nv!=null&&nd)?fmt(nv/nd,2)+' 청옥석':'–';
         const perhr=(nv!=null&&tm)?fmt(nv/(tm/60),1)+' 청옥석':'–';
@@ -712,10 +1150,11 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
             </div>
             <div class="right">
               <div class="big ${cls}">${nv==null?'–':(nv>0?'+':'')+fmt(nv,1)}</div>
-              <div class="unit">청옥석 순수익</div>
+              <div class="unit">${buy?'구매→제조 순수익':'보유재료 제조이득'} 청옥석</div>
             </div>
           </div>
           <div class="flags">${badge}${gb}${lockBadge(r)}${over}<span class="sub">수익률 ${roi}</span></div>
+          ${cmpBoxHtml(c)}
           <div class="line3"><span>판매 ${c.rev==null?'–':fmt(c.sold,1)}</span><span>${buy?'− 재료':'− 재료 기회비용'} ${c.cost==null?'–':fmt(c.effCost,1)}</span><span>의욕당 ${perui}</span><span>시간당 ${perhr}</span></div>
         </button>`;
       }
@@ -744,6 +1183,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
         </div>
         <div class="flags">${gradeBadge(r)}<span class="badge calc">거래소 시세 없음</span>${cmpBadge}${lockBadge(r)}</div>
         <div class="line3"><span>1단계 구매 ${c.c1==null?'–':fmt(c.c1,2)}</span><span>2단계 제작 ${c.c2==null?'–':fmt(c.c2,2)}</span><span>1회 제작 ${r.o}개</span></div>
+        ${cmpBoxHtml(c)}
       </button>`;
     }).join('') || '<div class="empty">조건에 맞는 레시피가 없어요.</div>';
   }
@@ -797,6 +1237,57 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     return out;
   }
 
+  function cmp2Html(r,c){
+    const f=feeRate();
+    const hasCraft=c.craftNet!=null, hasMat=c.matNet!=null, hasDiff=c.sellDiff!=null;
+    const craftWin=hasDiff&&c.sellDiff>0.0001, matWin=hasDiff&&c.sellDiff<-0.0001;
+    const matSub = hasMat ? `실수령 · 수수료 ${fmt(state.fee,1)}% 차감 후` : ('계산 불가'+(c.miss.length?' · '+esc(c.miss[0])+' 시세 없음':''));
+    const craftSub = hasCraft ? `실수령 · ${fmt(c.sp,2)} × ${r.o}개 · 수수료 ${fmt(state.fee,1)}% 차감 후` : '판매 불가 · 거래소 시세 없음';
+    const matVal = hasMat ? `${fmt(c.matNet,2)}<small>청옥석</small>` : '<span style="font-size:15px">계산 불가</span>';
+    const craftVal = hasCraft ? `${fmt(c.craftNet,2)}<small>청옥석</small>` : '<span style="font-size:15px">판매 불가</span>';
+    let bar='', expl='';
+    if(hasDiff){
+      if(craftWin){
+        bar=`<div class="winbar craft">🔨 제조해서 판매가 +${fmt(c.sellDiff,2)} 청옥석${c.sellPct==null?'':' ('+(c.sellPct>=0?'+':'')+fmt(c.sellPct,1)+'%)'} 유리</div>`;
+        expl=`재료를 그대로 파는 실수령(${fmt(c.matNet,2)})보다 제조해서 파는 실수령(${fmt(c.craftNet,2)})이 <b>${fmt(c.sellDiff,2)} 청옥석</b> 더 많아요.`;
+      } else if(matWin){
+        bar=`<div class="winbar mat">💰 재료 그대로 판매가 +${fmt(-c.sellDiff,2)} 청옥석${c.sellPct==null?'':' ('+fmt(-c.sellPct,1)+'%)'} 유리</div>`;
+        expl=`제조해서 판매하면 실수령(${fmt(c.craftNet,2)})이 재료를 그대로 팔 때(${fmt(c.matNet,2)})보다 <b>${fmt(-c.sellDiff,2)} 청옥석</b> 적어요. 재료를 그대로 파는 게 이득이에요.`;
+      } else {
+        bar=`<div class="winbar eq">두 방법의 실수령이 같아요</div>`;
+      }
+      expl+=` 이 차액은 <b>직접 채집(기회비용 ${fmt((1-f)*100,0)}%) 기준 순수익</b>과 같은 값이에요.`;
+      if(state.matMode==='buy') expl+=` 아래 구매→제조 순수익은 재료를 100% 가격에 산다고 보고 계산해서, 이 차액보다 재료 구매가 × 수수료율 ${fmt(state.fee,1)}%만큼 작아요.`;
+    } else {
+      const why=[];
+      if(!hasCraft) why.push('완제품 거래소 시세 없음');
+      if(!hasMat) why.push('재료 시세 미확인'+(c.miss.length?' ('+c.miss.map(esc).join(', ')+')':''));
+      bar=`<div class="winbar na">비교 불가 — ${why.join(' · ')}</div>`;
+    }
+    const notes=[];
+    const nxKnown=c.nonExch.filter(n=>unitP(n)!=null);
+    if(nxKnown.length) notes.push('거래소에서 팔지 않는 재료: '+nxKnown.map(esc).join(', ')+' (동물의 피는 0, 편지 같은 고유장비는 제작 환산가로 계산)');
+    if(c.hasLv55) notes.push("Lv.55 영웅 장수는 시세 대신 '영웅 조각 1,500개 + 은화 15,000' 환산가로 계산했어요.");
+    return `<div class="cmp2">
+        <h3>보유 재료 기준 — 💰 재료 그대로 판매 vs 🔨 제조해서 판매 (수수료 ${fmt(state.fee,1)}% 차감 후 실수령)</h3>
+        <div class="cmp2grid">
+          <div class="cmp2c mat${matWin?' win':''}">
+            <div class="cmp2t">💰 재료 그대로 판매</div>
+            <div class="cmp2v">${matVal}</div>
+            <div class="cmp2s">${matSub}</div>
+          </div>
+          <div class="cmp2c craft${craftWin?' win':''}">
+            <div class="cmp2t">🔨 제조해서 판매</div>
+            <div class="cmp2v">${craftVal}</div>
+            <div class="cmp2s">${craftSub}</div>
+          </div>
+        </div>
+        ${bar}
+        ${expl?`<div class="note" style="margin-top:6px">${expl}</div>`:''}
+        ${notes.length?`<div class="note">${notes.join('<br>')}</div>`:''}
+      </div>`;
+  }
+
   function openRecipeSheet(id){
     const r=recipes.find(x=>x.id===id); if(!r) return;
     openRecipeSheet._id=id;
@@ -807,7 +1298,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
   function openConsumableSheet(r,c){
     const buy=(state.matMode==='buy');
     const nd=needOf(r.id), tm=timeOf(r.id);
-    const badge=(c.net==null)?`<span class="badge calc">계산 불가</span>`:(c.net>=0?`<span class="badge good">직접 제작 이득</span>`:`<span class="badge bad">재료 판매 이득</span>`);
+    const badge=(c.net==null)?`<span class="badge calc">계산 불가</span>`:(c.net>=0?`<span class="badge good">${buy?'구매→제조 이득':'제조 후 판매 유리'}</span>`:`<span class="badge bad">${buy?'구매→제조 손실':'재료 그대로 판매 유리'}</span>`);
     const perui=(c.net!=null&&nd)?fmt(c.net/nd,2)+' 청옥석':'–';
     const perhr=(c.net!=null&&tm)?fmt(c.net/(tm/60),1)+' 청옥석':'–';
     let rowsHtml='';
@@ -833,6 +1324,8 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
           <div style="margin-top:4px">${badge}${r.grp==='소모품'?'':gradeBadge(r)}${lockBadge(r)}</div>
         </div>
       </div>
+      ${cmp2Html(r,c)}
+      <div class="kvhead">${buy?'구매→제조 판매 계산 · 재료를 구매(100%)해서 제조·판매할 때':'직접 채집 기준 계산 · 기회비용 '+(fmt((1-feeRate())*100,0))+'%'}</div>
       <div class="kv">
         <div class="kvr"><span class="k">완제품 최저가 (청옥석/개)</span>
           <span class="v"><input type="number" inputmode="decimal" step="any" min="0" data-sellprice="${esc(r.n)}" value="${rawP(r.n)==null?'':rawP(r.n)}" style="width:110px;min-height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 10px;text-align:right;font-size:14px;font-weight:700;color:var(--text)"></span></div>
@@ -841,9 +1334,9 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
         <div class="kvr"><span class="k">${buy?'재료 원가 (구매 100%)':'재료 기회비용 (채집, '+fmt((1-feeRate())*100,0)+'%)'}</span><span class="v">${c.effCost==null?'–':fmt(c.effCost,2)+' 청옥석'}</span></div>
         <div class="kvr big"><span class="k">순수익</span><span class="v ${c.net==null?'':(c.net>=0?'pos':'neg')}">${c.net==null?'–':(c.net>0?'+':'')+fmt(c.net,2)+' 청옥석'}${won(c.net)}</span></div>
         <div class="kvr"><span class="k">수익률</span><span class="v">${c.roi==null?'–':(c.roi>=0?'+':'')+fmt(c.roi,1)+'%'}</span></div>
-        <div class="kvr"><span class="k">재료를 그대로 팔면 (수수료 후)</span><span class="v">${c.cost==null?'–':fmt(c.cost*(1-feeRate()),2)+' 청옥석'}</span></div>
+        <div class="kvr"><span class="k">재료를 그대로 팔면 (수수료 후)</span><span class="v">${c.matNet==null?'–':fmt(c.matNet,2)+' 청옥석'}</span></div>
       </div>
-      <div class="note" style="margin-top:2px">${buy?'재료 구매 기준: 순수익 = 판매가 × (1 − 수수료) − 재료 거래소 최저가 100%':'직접 채집 기준: 순수익 = (판매가 − 재료비) × (1 − 수수료) — 직접 얻은 재료를 팔았을 때의 기회비용을 반영했어요.'}</div>
+      <div class="note" style="margin-top:2px">${buy?'구매→제조 판매(재료 구매 100%): 순수익 = 제조 판매 실수령 − 재료 거래소 최저가 100%. 위 보유재료 비교는 재료를 사는 값이 아니라 지금 재료를 팔았을 때의 실수령(수수료 차감)과 비교해요.':'직접 채집 기준: 순수익 = (판매가 − 재료비) × (1 − 수수료) — 위 보유재료 비교의 차액(제조 판매 실수령 − 재료 판매 실수령)과 같은 값이에요.'}</div>
       <div class="fld"><span>필요 의욕</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="미확인" data-need="${r.id}" value="${nd==null?'':nd}"><span>소요 시간(분)</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="미확인" data-time="${r.id}" value="${tm==null?'':tm}"></div>
       <div class="sub" style="margin-top:4px">스크린샷에 없던 값이에요. 게임에서 확인해 적어 두면 카드의 의욕당·시간당 수익이 계산됩니다. (의욕당 ${perui} · 시간당 ${perhr})</div>
       <div class="sect">
@@ -893,6 +1386,8 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
           <div style="margin-top:4px">${gradeBadge(r)} <span class="badge calc">거래소 시세 없음</span>${lockBadge(r)}</div>
         </div>
       </div>
+      ${cmp2Html(r,c)}
+      <div class="kvhead">${buy?'제작 원가 · 재료를 구매(100%)해서 만들 때':'제작 원가 · 직접 채집 기준'}</div>
       <div class="kv">
         <div class="kvr big"><span class="k">${buy?'제작 원가 (재료 구매 기준)':'제작 원가 (직접 채집 기준)'}</span><span class="v">${c.eqCost==null?'–':fmt(c.eqCost,2)+' 청옥석'}${won(c.eqCost)}</span></div>
         <div class="kvr"><span class="k">1단계 재료 그대로 구매</span><span class="v">${c.c1==null?'–':fmt(c.c1,2)+' 청옥석'}</span></div>
@@ -961,13 +1456,13 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
 
   function renderMatList(){
     $('#matList').innerHTML=matNames.map(n=>{
-      const v=store.get('own:'+n);
+      const v=ownRaw(n);
       return `<div class="matrow">${icoHtml(iconByName[n],'ic')}<span class="mn">${esc(n)}</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-own="${esc(n)}" value="${v==null?'':esc(v)}" aria-label="${esc(n)} 보유 수량"></div>`;
     }).join('');
-    const edited=matNames.filter(n=>store.get('own:'+n)!=null).length;
+    const edited=matNames.filter(n=>ownRaw(n)!=null).length;
     $('#matCount').textContent=`재료 ${matNames.length}종`+(edited?` · 입력됨 ${edited}종`:'');
   }
-  function ownAny(){ return matNames.some(n=>{ const v=store.get('own:'+n); return v!=null&&v!==''; }); }
+  function ownAny(){ return matNames.some(n=>ownRaw(n)!=null); }
 
   function craftableList(){
     const out=[];
@@ -1138,6 +1633,8 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
   /* =================== TAB4: MINE =================== */
   function renderMine(){
     const notes=[
+      `<b>보유 재료 기준 비교 (신규 · 재료 그대로 판매 vs 제조해서 판매)</b>: ① 💰 재료 그대로 판매(실수령) = 재료 거래소 최저가 합계 × (1 − 수수료) ② 🔨 제조해서 판매(실수령) = 완제품 최저가 × 1회 산출 × (1 − 수수료). 차액(제조 − 재료)이 +면 <b>제조 후 판매 유리</b>, −면 <b>재료 그대로 판매 유리</b>예요. 이 차액은 <b>직접 채집(기회비용 70%) 기준 순수익</b>과 같은 값이고, 수수료율이 바뀌면 차액 크기만 바뀌고 우열(부호)은 그대로예요. 2026-12-26 시세 기준 비교 가능 <b>167종</b>(🔨 제조 후 판매 유리 61 · 💰 재료 그대로 판매 유리 106) · 비교 불가 167종(완제품 시세 없음 165 · 재료 시세 미확인 2). 랭킹 탭의 빠른 정렬 칩「🔨 제조 후 판매 유리순 · 💰 재료 그대로 판매 유리순」으로 1탭에 모아 볼 수 있고, 켜진 칩을 한 번 더 누르면 구매→제조 순수익순으로 돌아와요.`,
+      `보유재료 비교에서 <b>비교 불가</b>로 둔 품목: 완제품 시세가 없는 165종(무기·방어구·병기·함선 등은 카드에 '재료만 팔면 실수령'만 표시) · <b>통제사 이순신의 조각</b>(통제사 이순신 Lv.75 시세 없음, 완제품 시세 91.5×6,000개는 표시) · <b>통제영 거북선의 조각</b>(통제영 거북선 Lv.65·거북선 설계도 시세 없음) · <b>자청비의 탕국</b>(옥주·완제품 시세 없음). 시세가 없는 재료는 0이나 임의 가격으로 채우지 않았어요. <b>동물의 피</b>(거래 불가)는 0, <b>편지</b>는 거래소에서 팔지 않아 '판매 불가 재료(제작 환산가로만 계산)'로 표시했어요.`,
       `거래소 시세는 2026-12-24 22:28~22:35 스크린샷(전체 탭)을 바탕으로, <b>5차 2026-12-26 21:11~21:12</b>(청옥석 교환 탭 3장)와 <b>21:52</b>(거래소 검색 '수' 결과)에서 화면에 이름까지 보인 <b>39종</b>을 최신값으로 갱신했어요. 수수료 표시는 화면 하단 <b>수수료: 30%</b>였어요. 기본 계산은 30%로 두었습니다.`,
       `제조 화면 스냅샷: 1차 소모품 <b>2026-12-25 23:23~23:27</b> · 2차 장수 장비 <b>2026-12-26 01:19~01:24</b> · 3차 병기·함선·장수 성장 <b>2026-12-26 01:32~01:38</b> · <b>4차 장수 조각·병기·함선 조각·상자·순환의 고리·자재·식재료·잡화·재화·증서 2026-12-26 15:35~15:44</b>(111장, md5 중복 1장 제거). 4차 제조 화면 배너에는 이벤트 표시가 없었어요. '수수료 직접 입력'으로 조정해 보세요.`,
       `<b>보유 수량은 표시하지 않아요.</b> 스크린샷에 찍힌 보유량(24/1, 6.3만/10, 2.3억/264 등)은 앱에 넣지 않았고, 오직 <b>필요 수량</b>만 보여요. 재료 보유량은 직접 입력한 값만 저장돼요.`,
@@ -1165,9 +1662,410 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
       `<b>옥주</b>(청옥 구슬 → 옥주): <b>현금 결제 재화</b>라 거래소에서 거래되지 않아요. 기간 상점(2026-12-26 21:13) 기준 <b>[7일] 옥주 ₩12,000</b> = 즉시 320 + 일일 50×6일(2~7일) = <b>620개</b>(약 ₩19.35/개 · 임명장 5 + 은화 16,000 포함) / <b>[14일] 옥주 1+4 ₩12,000</b> = 즉시 320 + 일일 100×13일(2~14일) = <b>1,620개</b>(약 ₩7.41/개 · 행동력 ×10 42 + 은화 23,000 포함). 청옥석 시세가 없어 자청비의 탕국은 시세 계산이 불가해요.`,
       `<b>동물의 피</b>(붉은 액체 → 동물의 피): 거래 불가 아이템(거래소 미거래)이라 결계부 재료 원가를 0으로 계산했어요.`,
       `5차에서 바로잡은 것: <b>장인의 손가방</b> = 장인의 기억 10 + 운철 10 + 장비 제련석 20 · <b>조선공의 손가방</b> = 조선공의 기억 10 + 상급 은 10 + 보물 제련석 20(4차 화면의 첫 재료 아이콘을 다시 대조해 장인의 손가방을 장인의 기억으로 정정).`,
-      `시세·보유량 수정값은 이 화면(localStorage)에 저장돼요. 되돌리려면 상세의 '시세 초기화'나 값을 비우면 됩니다.`
+      `시세·보유량 수정값은 이 화면(localStorage)에 저장돼요. 되돌리려면 상세의 '시세 초기화'나 값을 비우면 됩니다.`,
+      `<b>2026-12-27 통합 업데이트</b>: <b>계정 1·2 기본 + 추가·이름 변경·삭제</b>(계정별 키 <code>acct:&lt;id&gt;:…</code> 저장 · 기존 보유 수량은 계정 1 값으로 폴백) · <b>📋 퀘스트</b>(일일/주간/월간 · 항목은 스크린샷을 받으면 채움 · 직접 추가/수정/삭제/체크) · <b>장수 1~13성 · 고유장비 0→10성 승급표</b>(스크린샷 확인값은 ‘확인’, 커뮤니티 제보만 있는 1성 100·무사 10성 18,000은 ‘제보 기준’, 13성 전설은 ‘미확인’) · <b>⚗️ 연금술</b>(11종 최소 가치·일일 한도 · EV 1.80배 계산기 · 2026-12-27 스크린샷 53장에서 확인한 등록 제조법 샘플 11건). 계정별 장수·장비·보물·아이템 수량·퀘스트 체크는 계정마다 따로 저장돼요.`
     ];
     $('#footNotes').innerHTML=notes.map(n=>`<li>${n}</li>`).join('');
+  }
+  /* =================== 2026-12-27 통합 기능: 멀티 계정 · 계정 대시보드 · 퀘스트 · 연금술 · 승급표 =================== */
+  store.keys=function(){ try{ const out=[]; for(let i=0;i<localStorage.length;i++) out.push(localStorage.key(i)); return out; }catch(e){ return []; } };
+  const ACCT_DEFAULT=[{id:'a1',name:'계정 1'},{id:'a2',name:'계정 2'}];
+  let ACCTS=(function(){
+    try{ const a=JSON.parse(store.get('accts')||'null'); if(Array.isArray(a)&&a.length&&a.every(x=>x&&x.id&&x.name)) return a; }catch(e){}
+    return ACCT_DEFAULT.map(x=>({id:x.id,name:x.name}));
+  })();
+  let CUR=(function(){ const c=store.get('curAcct'); return (c&&ACCTS.some(a=>a.id===c))?c:ACCTS[0].id; })();
+  const ACCT_UI={edit:null};
+  const ACCT_EDIT={kind:null,id:null};
+  const ACCT_KINDS={
+    jangsu:{label:'장수', listId:'acctJangsuList', metaId:'acctJangsuMeta', nId:'aJName', sId:'aJSub', mId:'aJMemo', subPh:'등급·성급·레벨 (예: 전설 11성 Lv.80)'},
+    gear:{label:'장비', listId:'acctGearList', metaId:'acctGearMeta', nId:'aGName', sId:'aGSub', mId:'aGMemo', subPh:'강화·등급 (예: +10 · 영웅)'},
+    treasure:{label:'보물', listId:'acctTreasureList', metaId:'acctTreasureMeta', nId:'aTName', sId:'aTSub', mId:'aTMemo', subPh:'등급·상태 (예: 전설 5성)'}
+  };
+  function acctCur(){ return ACCTS.find(a=>a.id===CUR)||ACCTS[0]; }
+  function akey(suffix){ return 'acct:'+CUR+':'+suffix; }
+  function saveAccts(){ store.set('accts', JSON.stringify(ACCTS)); }
+  function acctSave(){ store.set('curAcct', CUR); }
+  function touch(kind){ store.set(akey('stamp:'+kind), String(Date.now())); }
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function stampOf(kind){ const v=parseFloat(store.get(akey('stamp:'+kind))); if(!isFinite(v)) return ''; const d=new Date(v); return pad2(d.getMonth()+1)+'.'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()); }
+
+  /* ---- 계정별 보유 수량 (기존 own:* 는 계정 1 값으로 폴백) ---- */
+  function ownRaw(name){
+    const v=store.get('acct:'+CUR+':own:'+name);
+    if(v!=null&&v!=='') return v;
+    if(CUR==='a1'){ const lg=store.get('own:'+name); if(lg!=null&&lg!=='') return lg; }
+    return null;
+  }
+  function setOwn(name,valStr){
+    if(valStr===''||valStr==null){ store.del('acct:'+CUR+':own:'+name); if(CUR==='a1') store.del('own:'+name); }
+    else { store.set('acct:'+CUR+':own:'+name, String(valStr)); if(CUR==='a1') store.del('own:'+name); }
+    touch('item');
+  }
+  function ownedEntries(){
+    const map={};
+    const pre='acct:'+CUR+':own:';
+    store.keys().forEach(k=>{
+      if(k.indexOf(pre)===0){ const n=k.slice(pre.length); const v=parseFloat(store.get(k)); if(isFinite(v)&&v>0) map[n]=v; }
+      else if(CUR==='a1' && k.indexOf('own:')===0){ const n=k.slice(4); if(map[n]==null){ const v=parseFloat(store.get(k)); if(isFinite(v)&&v>0) map[n]=v; } }
+    });
+    const arr=Object.keys(map).map(n=>({n:n, qty:map[n]}));
+    arr.sort((a,b)=>{ const ua=unitP(a.n), ub=unitP(b.n); const va=(ua!=null?ua*a.qty:0), vb=(ub!=null?ub*b.qty:0); return vb-va || a.n.localeCompare(b.n,'ko'); });
+    return arr;
+  }
+
+  /* ---- 계정 목록형 데이터 (장수/장비/보물/퀘스트) ---- */
+  function acctList(kind){ try{ const a=JSON.parse(store.get(akey(kind))||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function acctSaveList(kind,arr,stampKind){ store.set(akey(kind), JSON.stringify(arr)); touch(stampKind||kind); }
+  function acctAddItem(kind,name,sub,memo){
+    const n=String(name||'').trim(); if(!n) return false;
+    const arr=acctList(kind);
+    arr.push({id:'i'+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36), n:n, s:String(sub||'').trim(), m:String(memo||'').trim()});
+    acctSaveList(kind,arr); return true;
+  }
+  function acctDelItem(kind,id){ acctSaveList(kind, acctList(kind).filter(x=>x.id!==id)); }
+  function acctUpdItem(kind,id,n,s,m){ const arr=acctList(kind); const it=arr.find(x=>x.id===id); if(!it) return; const nn=String(n||'').trim(); if(nn) it.n=nn; it.s=String(s||'').trim(); it.m=String(m||'').trim(); acctSaveList(kind,arr); }
+
+  /* ---- 계정 추가 · 이름 변경 · 삭제 ---- */
+  function nextAcctName(){
+    let n=ACCTS.length+1; let nm='계정 '+n; const names=ACCTS.map(a=>a.name);
+    while(names.indexOf(nm)>=0){ n++; nm='계정 '+n; }
+    return nm;
+  }
+  function acctAdd(name){
+    const nm=String(name||'').trim(); if(!nm) return false;
+    const id='a'+Date.now().toString(36);
+    ACCTS.push({id:id,name:nm}); CUR=id; saveAccts(); acctSave(); return true;
+  }
+  function acctRename(name){ const nm=String(name||'').trim(); if(!nm) return false; acctCur().name=nm; saveAccts(); return true; }
+  function acctDeleteCurrent(){
+    if(ACCTS.length<=1) return false;
+    const id=CUR, pre='acct:'+id+':';
+    store.keys().forEach(k=>{ if(k.indexOf(pre)===0) store.del(k); });
+    if(id==='a1'){ store.keys().forEach(k=>{ if(k.indexOf('own:')===0) store.del(k); }); }
+    ACCTS=ACCTS.filter(a=>a.id!==id); CUR=ACCTS[0].id; saveAccts(); acctSave(); return true;
+  }
+  function acctSwitch(id){ if(!ACCTS.some(a=>a.id===id)) return; CUR=id; acctSave(); ACCT_UI.edit=null; ACCT_EDIT.kind=null; ACCT_EDIT.id=null; }
+
+  function renderAcctBar(){
+    const box=$('#acctChips'); if(!box) return;
+    box.innerHTML=ACCTS.map(a=>{
+      const on=a.id===CUR;
+      return `<button class="chip achip${on?' on':''}" data-acct="${esc(a.id)}" aria-pressed="${on?'true':'false'}">👤 ${esc(a.name)}</button>`;
+    }).join('');
+    const ed=$('#acctEdit'); if(!ed) return;
+    if(!ACCT_UI.edit){ ed.hidden=true; ed.innerHTML=''; }
+    else {
+      ed.hidden=false;
+      const mode=ACCT_UI.edit;
+      if(mode==='add'){
+        ed.innerHTML=`<input type="text" id="acctAddName" value="${esc(nextAcctName())}" placeholder="새 계정 이름 (예: 계정 3)" aria-label="새 계정 이름"><button class="btn key" data-acctok="add">추가</button><button class="btn" data-acctcancel="1">취소</button>`;
+      } else if(mode==='rename'){
+        ed.innerHTML=`<input type="text" id="acctRenameName" value="${esc(acctCur().name)}" placeholder="계정 이름" aria-label="계정 이름 변경"><button class="btn key" data-acctok="rename">저장</button><button class="btn" data-acctcancel="1">취소</button>`;
+      } else if(mode==='del'){
+        ed.innerHTML=`<span class="msg">‘${esc(acctCur().name)}’ 계정과 이 계정에 입력한 장수·장비·보물·아이템 수량·퀘스트 체크가 모두 삭제돼요. 되돌릴 수 없어요.</span><button class="btn warn" data-acctok="del">삭제</button><button class="btn" data-acctcancel="1">취소</button>`;
+      } else if(mode==='msg:1'){
+        ed.innerHTML=`<span class="msg">계정이 최소 1개는 남아 있어야 해서 마지막 계정은 삭제할 수 없어요.</span><button class="btn" data-acctcancel="1">확인</button>`;
+      }
+    }
+    if(typeof updateShareTarget==='function') updateShareTarget();
+  }
+
+  /* ---- 계정 대시보드 ---- */
+  function renderAccount(){
+    if(!$('#tab-account')) return;
+    const a=acctCur();
+    const t=$('#acctTitle'); if(t) t.textContent=a.name;
+    ['jangsu','gear','treasure'].forEach(kind=>{
+      const K=ACCT_KINDS[kind]; const arr=acctList(kind);
+      const list=$('#'+K.listId); if(!list) return;
+      const st=stampOf(kind);
+      const meta=$('#'+K.metaId); if(meta) meta.textContent=(arr.length?arr.length+'개 · ':'')+'최근 갱신 '+(st||'없음');
+      if(!arr.length){ list.innerHTML=`<div class="qempty">아직 입력된 ${K.label} 상태가 없어요. 아래에서 직접 추가하거나, 웹사이트 <b>📺 화면 공유 → 계정 감지(Beta)</b>에서 반영할 수 있어요.</div>`; return; }
+      list.innerHTML=arr.map(it=>{
+        if(ACCT_EDIT.kind===kind && ACCT_EDIT.id===it.id){
+          const k=esc(kind)+':'+esc(it.id);
+          return `<div class="qrow editing"><div class="formrow" style="margin-top:0">
+            <input type="text" data-aen="${k}" value="${esc(it.n)}" placeholder="${K.label} 이름" aria-label="${K.label} 이름">
+            <input type="text" data-aes="${k}" value="${esc(it.s)}" placeholder="${esc(K.subPh)}" aria-label="${K.label} 상태">
+            <input type="text" data-aem="${k}" value="${esc(it.m)}" placeholder="메모 (선택)" aria-label="${K.label} 메모">
+            <button class="btn key" data-aesave="${k}">저장</button><button class="btn" data-aecancel="1">취소</button></div></div>`;
+        }
+        const sub=[it.s,it.m].filter(x=>x).join(' · ');
+        const k=esc(kind)+':'+esc(it.id);
+        return `<div class="acctrow"><div class="am"><div class="at">${esc(it.n)}</div><div class="as">${sub?esc(sub):'메모 없음'}</div></div><button class="iconbtn" data-aedit="${k}">수정</button><button class="iconbtn warn" data-adel="${k}">삭제</button></div>`;
+      }).join('');
+    });
+    const owned=ownedEntries();
+    const iMeta=$('#acctItemMeta'); if(iMeta) iMeta.textContent=(owned.length?owned.length+'종 · ':'')+'최근 갱신 '+(stampOf('item')||'없음');
+    const dl=$('#acctItemNames'); if(dl && !dl.dataset.done){ dl.innerHTML=matNames.map(n=>`<option value="${esc(n)}"></option>`).join(''); dl.dataset.done='1'; }
+    const il=$('#acctItemList');
+    if(il){
+      if(!owned.length) il.innerHTML='<div class="qempty">아직 입력된 아이템 수량이 없어요. 아래에서 아이템 이름과 수량을 넣거나 <b>🧺 레시피·보유 재료</b> 탭에서 입력해 주세요.</div>';
+      else il.innerHTML=owned.slice(0,60).map(x=>{
+        const u=unitP(x.n); const tot=(u!=null)?u*x.qty:null;
+        return `<div class="acctrow">${icoHtml(iconByName[x.n],'ic')}<div class="am"><div class="at">${esc(x.n)}</div><div class="as">${tot!=null?('시세 '+fmtP(u)+' → 합계 '+fmt(tot,1)+' 청옥석'):'시세 미확인'}</div></div><input class="qtyin" type="number" inputmode="numeric" min="0" step="1" data-aqty="${esc(x.n)}" value="${x.qty}" aria-label="${esc(x.n)} 보유 수량"><button class="iconbtn warn" data-aqdel="${esc(x.n)}" aria-label="${esc(x.n)} 수량 삭제">삭제</button></div>`;
+      }).join('')+(owned.length>60?`<p class="note">보유 수량이 입력된 아이템이 ${owned.length}종이라 상위 60종만 보여요. 전체는 ‘🧺 레시피·보유 재료’ 탭에서 볼 수 있어요.</p>`:'');
+    }
+    const sum=$('#acctSummary');
+    if(sum) sum.innerHTML=`장수 <b>${acctList('jangsu').length}</b> · 장비 <b>${acctList('gear').length}</b> · 보물 <b>${acctList('treasure').length}</b> · 아이템 수량 <b>${owned.length}종</b> · 퀘스트 <b>${questCountAll()}개</b>`;
+    const stamp=$('#acctStamp');
+    if(stamp){ const arr=['jangsu','gear','treasure','item','quest'].map(stampOf).filter(x=>x).sort(); stamp.textContent=arr.length?'최근 갱신 '+arr[arr.length-1]:'아직 입력 없음'; }
+    renderAcctRecs();
+    if(typeof updateShareTarget==='function') updateShareTarget();
+  }
+
+  function renderAcctRecs(){
+    const box=$('#acctRecs'); if(!box) return;
+    const f=$('#acctRecFee'); if(f) f.textContent=fmt(state.fee,1)+'%';
+    const m=$('#acctRecMat'); if(m) m.textContent=state.matMode==='buy'?'구매 100%':'직접 채집';
+    const owned=ownedEntries();
+    const noItems='<div class="qempty">보유 수량이 비어 있어 추천을 계산할 수 없어요. <b>🎒 아이템 수량 요약</b>이나 <b>🧺 레시피·보유 재료</b>에 수량을 입력해 주세요.</div>';
+    // 1) 제작
+    let craftHtml;
+    if(!owned.length) craftHtml=noItems;
+    else {
+      const list=craftableList();
+      const pos=list.filter(x=>x.c.net!=null&&x.c.net>0).slice(0,3);
+      if(pos.length) craftHtml='<div class="mklist">'+pos.map((x,i)=>{ const r=x.r,c=x.c; return `<button class="mkrow" data-rid="${r.id}" style="background:none;text-align:left;width:100%">${icoHtml(r.k,'ic')}<div class="mid"><div class="nm">${i+1}. ${esc(r.n)}</div><div class="meta">${commaStr(x.crafts)}회 가능 · ${commaStr(x.crafts*r.o)}개 · 순수익 ${fmt(c.net,1)}/회</div></div><div class="rt">+${fmt(c.net*x.crafts,1)}<small>청옥석</small></div></button>`; }).join('')+'</div>';
+      else if(list.length) craftHtml=`<div class="qempty">지금 보유 수량으로 만들 수 있는 품목은 ${list.length}종이지만, 시세 기준 순수익이 남는 조합은 없어요.</div>`;
+      else craftHtml='<div class="qempty">보유 수량만으로는 바로 만들 수 있는 품목이 없어요. 아래 <b>채집</b> 추천을 참고하세요.</div>';
+    }
+    // 2) 채집
+    let gatherHtml;
+    if(!owned.length) gatherHtml=noItems;
+    else {
+      const rows=recipes.filter(r=>isTrade(r)).map(r=>({r:r,c:calc(r)})).filter(x=>x.c.net!=null&&x.c.net>0);
+      rows.sort((a,b)=>b.c.net-a.c.net);
+      const def=[], seen={};
+      for(const x of rows.slice(0,12)){
+        for(const g of x.r.g){
+          if(g[0]==='은화'||g[0]==='금화') continue;
+          const have=ownOf(g[0]); if(have>=g[1]) continue;
+          if(seen[g[0]]) continue;
+          seen[g[0]]=1;
+          def.push({n:g[0], need:g[1]-have, have:have, forName:x.r.n, net:x.c.net, u:unitP(g[0])});
+          if(def.length>=4) break;
+        }
+        if(def.length>=4) break;
+      }
+      if(def.length) gatherHtml='<div class="rows">'+def.map(d=>`<div class="acctrow">${icoHtml(iconByName[d.n],'ic')}<div class="am"><div class="at">${esc(d.n)} — ${commaStr(d.need)}개 부족 <span class="as">(보유 ${commaStr(d.have)})</span></div><div class="as">순수익 상위 품목 <b>${esc(d.forName)}</b> 1회 제작 기준 · 순수익 ${fmt(d.net,1)} 청옥석${d.u!=null?' · 시세 '+fmtP(d.u):''}</div></div></div>`).join('')+'</div><p class="note">사냥터·채집지 드롭 데이터는 아직 없어서, 순수익 상위 품목의 <b>부족한 재료</b>를 기준으로 보여드려요.</p>';
+      else gatherHtml='<div class="qempty">순수익 상위 품목의 재료가 이미 충분해요. 제작 추천을 바로 실행하면 돼요.</div>';
+    }
+    // 3) 사냥
+    let huntHtml;
+    if(!owned.length) huntHtml=noItems;
+    else {
+      const loot=owned.map(x=>{ const it=itemBy[x.n]; return {n:x.n, qty:x.qty, u:unitP(x.n), c:it?it.c:''}; }).filter(x=>x.u!=null&&x.u>0&&(x.c==='전리품'||x.c==='재료/광물'));
+      loot.sort((a,b)=>b.u*b.qty-a.u*a.qty);
+      if(loot.length) huntHtml='<div class="rows">'+loot.slice(0,3).map(x=>`<div class="acctrow">${icoHtml(iconByName[x.n],'ic')}<div class="am"><div class="at">${esc(x.n)} <span class="as">보유 ${commaStr(x.qty)}개</span></div><div class="as">시세 ${fmtP(x.u)} 청옥석/개 · 수수료 ${fmt(state.fee,1)}% 후 ${fmt(x.u*x.qty*(1-feeRate()),1)} 청옥석</div></div></div>`).join('')+'</div><p class="note">사냥터 드롭표 데이터는 아직 없어요. 대신 보유한 <b>재료·전리품</b> 중 거래소 시세로 환산한 값이 큰 것부터 보여드려요.</p>';
+      else huntHtml='<div class="qempty">보유한 재료·전리품 중 거래소 시세를 확인할 수 있는 품목이 없어요.</div>';
+    }
+    // 4) 연금술
+    let alchHtml;
+    if(!owned.length) alchHtml=noItems;
+    else alchHtml=`<div class="qempty">재료별 <b>연금술 가치 비율</b>(연금 가치 ÷ 거래소 청옥석 최저가)이 아직 확인되지 않아 자동 추천은 보류 중이에요. <b>⚗️ 연금술</b> 탭의 EV 계산기(평균 1.80배)와 등록 제조법 샘플을 참고해 주세요.<br>지금 보유 수량으로 바로 만들 수 있는 품목: <b>${craftableList().length}종</b></div>`;
+    box.innerHTML='<div class="subhead">🔨 제작</div>'+craftHtml+'<div class="subhead">🧺 채집</div>'+gatherHtml+'<div class="subhead">🏹 사냥</div>'+huntHtml+'<div class="subhead">⚗️ 연금술</div>'+alchHtml;
+  }
+
+  /* ---- 퀘스트 ---- */
+  const QUEST_PERIODS=[
+    {k:'daily', label:'일일', hint:'일일 · 매일 KST 09:00 초기화'},
+    {k:'weekly', label:'주간', hint:'주간 단위 퀘스트'},
+    {k:'monthly', label:'월간', hint:'월간 단위 퀘스트'}
+  ];
+  const QUEST_UI={period:'daily', edit:null};
+  function qLoad(period){ try{ const a=JSON.parse(store.get(akey('quests:'+period))||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function qSave(period,arr){ store.set(akey('quests:'+period), JSON.stringify(arr)); touch('quest'); }
+  function questCountAll(){ return QUEST_PERIODS.reduce((s,p)=>s+qLoad(p.k).length,0); }
+  function renderQuests(){
+    if(!$('#tab-quest')) return;
+    const qa=$('#questAcct'); if(qa) qa.textContent=acctCur().name;
+    const periods=$('#questPeriods');
+    if(periods) periods.innerHTML=QUEST_PERIODS.map(p=>`<button class="chip${QUEST_UI.period===p.k?' on':''}" data-qp="${p.k}" aria-pressed="${QUEST_UI.period===p.k?'true':'false'}">${p.label}</button>`).join('');
+    const P=QUEST_PERIODS.find(p=>p.k===QUEST_UI.period)||QUEST_PERIODS[0];
+    const arr=qLoad(QUEST_UI.period);
+    const done=arr.filter(x=>x.done).length, total=arr.length;
+    const pct=total?Math.round(done/total*100):0;
+    const pt=$('#questProgressText'); if(pt) pt.textContent=`완료 ${done}/${total}`+(total?` (${pct}%)`:'');
+    const bar=$('#questBar'); if(bar){ bar.style.width=pct+'%'; const pb=bar.parentNode; if(pb&&pb.setAttribute) pb.setAttribute('aria-valuenow',String(pct)); }
+    const hint=$('#questHint'); if(hint) hint.textContent=P.hint;
+    const rn=$('#questResetNote'); if(rn) rn.textContent=P.k==='daily'?'일일 퀘스트는 게임 화면 기준 매일 KST 09:00에 초기화돼요.':'초기화 시각은 스크린샷으로 확인되면 여기에 적어 드릴게요.';
+    const lt=$('#questListTitle'); if(lt) lt.textContent=`${P.label} 항목 (${total})`;
+    const list=$('#questList'); if(!list) return;
+    if(!arr.length){ list.innerHTML='<div class="qempty">아직 항목이 없어요. <b>나중에 퀘스트 스크린샷을 보내면 항목을 채워 드립니다</b> · 아래에서 직접 추가할 수도 있어요.</div>'; return; }
+    list.innerHTML=arr.map(it=>{
+      if(QUEST_UI.edit===it.id){
+        return `<div class="qrow editing"><div class="formrow" style="margin-top:0"><input type="text" data-qen="${esc(it.id)}" value="${esc(it.t)}" placeholder="할 일 이름" aria-label="퀘스트 이름"><input type="text" data-qem="${esc(it.id)}" value="${esc(it.m||'')}" placeholder="메모 (선택)" aria-label="퀘스트 메모"><button class="btn key" data-qesave="${esc(it.id)}">저장</button><button class="btn" data-qecancel="1">취소</button></div></div>`;
+      }
+      return `<div class="qrow${it.done?' done':''}"><button class="qchk${it.done?' on':''}" data-qtog="${esc(it.id)}" aria-pressed="${it.done?'true':'false'}" aria-label="${esc(it.t)} 완료 체크">${it.done?'✓':'○'}</button><div class="qm"><div class="qt">${esc(it.t)}</div>${it.m?`<div class="qs">${esc(it.m)}</div>`:''}</div><button class="iconbtn" data-qedit="${esc(it.id)}">수정</button><button class="iconbtn warn" data-qdel="${esc(it.id)}">삭제</button></div>`;
+    }).join('');
+  }
+
+  /* ---- 장수 승급표 · 고유장비 승급표 ---- */
+  const PROMO_ROWS=[
+    {s:'1성', lv:'해금 · 초기', gen:'100', mu:'100', uniq:'—', silver:'—', src:'제보 기준'},
+    {s:'2성', lv:'20»30', gen:'200', mu:'200', uniq:'—', silver:'2,000', src:'김덕령 확인'},
+    {s:'3성', lv:'30»40', gen:'300', mu:'300', uniq:'—', silver:'30,000', src:'류성룡 확인'},
+    {s:'4성', lv:'40»45', gen:'600', mu:'600', uniq:'—', silver:'60,000', src:'고니시 유키나가 확인'},
+    {s:'5성', lv:'45»50', gen:'1,000', mu:'1,000', uniq:'—', silver:'10,000', src:'사명대사 확인'},
+    {s:'6성', lv:'50»55', gen:'1,500', mu:'1,500', uniq:'—', silver:'150,000', src:'이순신 확인'},
+    {s:'7성', lv:'55»60', gen:'3,000', mu:'3,000', uniq:'—', silver:'90,000', src:'수레 확인'},
+    {s:'8성', lv:'60»65', gen:'5,000', mu:'5,000', uniq:'100', silver:'450,000', src:'아타케부네 확인'},
+    {s:'9성', lv:'65»70', gen:'8,000', mu:'8,000', uniq:'300', silver:'4,000,000', src:'류성룡 확인'},
+    {s:'10성', lv:'70»75', gen:'12,000', mu:'18,000 (제보 기준)', uniq:'600', silver:'6,000,000', src:'이순신 확인'},
+    {s:'11성', lv:'75»80', gen:'16,000', mu:'24,000 (확인)', uniq:'1,000', silver:'무사 8,000,000 · 고니시 12,000,000 · 거북선 36,000,000', src:'무사·고니시·거북선 확인'},
+    {s:'12성 (파란 별 1)', lv:'80»85', gen:'전설 21,000 / 희귀 32,000', mu:'—', uniq:'1,500 (전설)', silver:'이순신 24,000,000 · 공성탑 9,600,000', src:'이순신(전설) · 공성탑(희귀) 확인'},
+    {s:'13성 (파란 별 2)', lv:'85»90', gen:'희귀 45,000 / 전설 미확인', mu:'—', uniq:'—', silver:'수레 19,200,000', src:'수레(희귀) 확인'}
+  ];
+  const PROMO_CUM=[
+    ['일반 1~11성 누적','47,700개','1성 100 포함 합계'],
+    ['무사 1~11성 누적','61,700개','10성 18,000 · 11성 24,000'],
+    ['희귀 1~13성 누적','124,700개','47,700 + 12성 32,000 + 13성 45,000'],
+    ['전설 1~12성 누적','68,700개 (+고유장비 3,500개)','13성 전설은 미확인']
+  ];
+  const UNIQ_STEPS=[
+    {s:'0→1성', item:'가문의 깃발', shards:100, silver:'2,000'},
+    {s:'1→2성', item:'용 조각상', shards:200, silver:'2,500'},
+    {s:'2→3성', item:'편지', shards:300, silver:'3,000'},
+    {s:'3→4성', item:'족보', shards:400, silver:'4,000'},
+    {s:'4→5성', item:'활', shards:500, silver:'6,000'},
+    {s:'5→6성', item:'깃발', shards:700, silver:'30,000'},
+    {s:'6→7성', item:'족보', shards:1000, silver:'100,000'},
+    {s:'7→8성', item:'붉은 매듭', shards:1500, silver:'496,031'},
+    {s:'8→9성', item:'끊어진 등자', shards:2500, silver:'1,984,126'},
+    {s:'8→9성', item:'거북선 설계도', shards:2500, silver:'2,000,000'},
+    {s:'9→10성', item:'거북선 설계도', shards:5000, silver:'4,960,317'}
+  ];
+  function renderPromoTables(){
+    const tb=$('#promoTable'); if(!tb) return;
+    tb.innerHTML='<thead><tr><th>성급</th><th>최대 Lv</th><th>일반 조각</th><th>무사 조각</th><th>고유장비</th><th>은화</th><th class="wrap">확인</th></tr></thead><tbody>'+PROMO_ROWS.map(r=>`<tr><td>${esc(r.s)}</td><td>${esc(r.lv)}</td><td>${esc(r.gen)}</td><td>${esc(r.mu)}</td><td>${esc(r.uniq)}</td><td>${esc(r.silver)}</td><td class="wrap">${esc(r.src)}</td></tr>`).join('')+'</tbody>';
+    const cb=$('#promoCum');
+    if(cb) cb.innerHTML=PROMO_CUM.map(x=>`<div class="cumrow"><span>${x[0]} <span class="sub">${x[2]}</span></span><b>${x[1]}</b></div>`).join('');
+    const ut=$('#uniqTable'); if(!ut) return;
+    let acc=0, prev='';
+    const rows=UNIQ_STEPS.map(r=>{ if(r.s!==prev){ acc+=r.shards; prev=r.s; } return {r:r, cum:acc}; });
+    ut.innerHTML='<thead><tr><th>단계 · 고유장비</th><th>필요 조각</th><th>은화</th><th>누적 조각</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${esc(x.r.s)} · ${esc(x.r.item)}</td><td>${commaStr(x.r.shards)}</td><td>${esc(x.r.silver)}</td><td>${commaStr(x.cum)}</td></tr>`).join('')+'</tbody>';
+    const uc=$('#uniqCum');
+    if(uc) uc.innerHTML=[
+      ['0→10성 누적 조각 (전 장수 동일)','12,200개','현재 최대 10성'],
+      ['누적 은화 · 끊어진 등자 기준','7,587,974','8→9성 1,984,126'],
+      ['누적 은화 · 거북선 설계도 기준','7,603,848','8→9성 2,000,000']
+    ].map(x=>`<div class="cumrow"><span>${x[0]} <span class="sub">${x[2]}</span></span><b>${x[1]}</b></div>`).join('');
+  }
+
+  /* ---- 연금술 ---- */
+  const ALCH_CATS=[
+    {grp:'기본', name:'7첩 반상', icon:'7첩 반상', min:1116000, daily:200},
+    {grp:'기본', name:'4단 수리공구', icon:'4단 수리공구', min:1182000, daily:200},
+    {grp:'기본', name:'장비 제련석', icon:'장비 제련석', min:880000, daily:null},
+    {grp:'기본', name:'보물 제련석', icon:'보물 제련석', min:641000, daily:null},
+    {grp:'기본', name:'호롱불', icon:'호롱불', min:1120000, daily:null},
+    {grp:'기본', name:'청옥석', icon:null, min:18000, daily:2000},
+    {grp:'기본', name:'의욕', icon:'의욕(제조)', min:76200, daily:300},
+    {grp:'장수', name:'상급 임명장', icon:'상급 임명장', min:2340000, daily:30},
+    {grp:'장수', name:'장수 상자(확률)', icon:null, min:26000, daily:100},
+    {grp:'장수', name:'통제영 거북선의 조각', icon:'통제영 거북선의 조각', min:null, daily:300},
+    {grp:'장수', name:'무사의 조각', icon:'무사의 조각', min:7400, daily:300}
+  ];
+  const ALCH_SAMPLES=[
+    {n:'상급 임명장', out:76, grp:'연금술_장수', ing:'청옥석 1 · 소 석상 9 · 원숭이 석상 59', avail:'제조 가능 12/20 · 사용 기한 6일 22:25:00', daily:30},
+    {n:'장수 상자(확률)', out:169, grp:'연금술_장수', ing:'청옥석 1 · 이빨/뿔 모양 200 · 두루마리 100', avail:'제조 가능 19/20 · 사용 기한 6일 23:29:12', daily:100},
+    {n:'통제영 거북선의 조각', out:30, grp:'연금술_장수', ing:'전설 장수 조각 3종 각 501개', avail:'제조 가능 9/20 · 사용 기한 6일 14:17:56', daily:300, min:null},
+    {n:'무사의 조각', out:196, grp:'연금술_장수', ing:'끊어진 등자 700 · 검 700 · 투구 16', avail:'제조 가능 11/20 · 사용 기한 2일 04:22:43', daily:300},
+    {n:'장비 제련석', out:1526, grp:'연금술_기본', ing:'재료 3종 — 1,001 · 50,000 · 2,000개', avail:'제조 가능 11/50 · 사용 기한 6일 09:58:52', daily:null, min:880000},
+    {n:'보물 제련석', out:1358, grp:'연금술_기본', ing:'재료 3종 — 100,000 · 2,000 · 50,000개', avail:'제조 가능 50/50 · 사용 기한 5일 20:20:14', daily:null, min:641000},
+    {n:'호롱불', out:378, grp:'연금술_기본', ing:'재료 3종 — 5,000 · 20,000 · 1,000개', avail:'제조 가능 35/50 · 사용 기한 6일 11:30:42', daily:null, min:1120000},
+    {n:'청옥석', out:2251, grp:'연금술_기본', ing:'재료 3종 — 50 · 100 · 10개', avail:'제조 가능 26/30 · 사용 기한 6일 19:54:27', daily:2000},
+    {n:'의욕', out:377, grp:'연금술_기본', ing:'재료 3종 — 1,000 · 300 · 100개', avail:'제조 가능 28/40 · 사용 기한 6일 14:35:12', daily:300},
+    {n:'7첩 반상', out:404, grp:'연금술_기본', ing:'재료 3종 — 1,001 · 201 · 501개', avail:'제조 가능 17/50 · 사용 기한 5일 05:39:22', daily:200},
+    {n:'4단 수리공구', out:584, grp:'연금술_기본', ing:'재료 3종 — 20 · 1,400 · 400개', avail:'제조 가능 70/80 · 사용 기한 6일 22:14:46', daily:200}
+  ];
+  function fmtQ(v){ if(v==null||!isFinite(v)) return '–'; return commaStr(String(Math.round(v*100)/100)); }
+  function renderEvCalc(){
+    const el=$('#evOut'); if(!el) return;
+    const inp=$('#evBase'); const base=parseFloat(String(inp?inp.value:'').replace(/,/g,''));
+    const ok=isFinite(base)&&base>=0; const b=ok?base:null;
+    const cells=[['기본 (1배 · 32%)', b, ''],['중박 (2배 · 65%)', ok?b*2:null, ''],['초대박 (6배 · 3%)', ok?b*6:null, ''],['평균 (1.80배 · EV)', ok?b*1.8:null, 'avg']];
+    el.innerHTML=cells.map(c=>`<div class="evc ${c[2]}"><div class="t">${c[0]}</div><div class="v">${c[1]==null?'–':fmtQ(c[1])}</div><div class="u">개</div></div>`).join('');
+  }
+  function renderAlchemy(){
+    if(!$('#tab-alchemy')) return;
+    const box=$('#alchCats');
+    if(box) box.innerHTML=ALCH_CATS.map(c=>`<div class="arow">${icoHtml(c.icon?iconByName[c.icon]:null,'ic')}<div class="am"><div class="at"><span class="gtag">연금술_${esc(c.grp)}</span>${esc(c.name)}</div><div class="as">최소 가치 ${c.min==null?'미확인':commaStr(c.min)}</div></div><div class="rt${c.daily==null?' na':''}">${c.daily!=null?('일일 '+commaStr(c.daily)+'회'):'미확인'}<small>일일 한도</small></div></div>`).join('');
+    const sb=$('#alchSamples');
+    if(sb) sb.innerHTML=ALCH_SAMPLES.map((x,i)=>`<div class="arow">${icoHtml(iconByName[x.n]||null,'ic')}<div class="am"><div class="at">${i+1}. ${esc(x.n)} <span class="sub">× ${commaStr(x.out)}</span></div><div class="as">${esc(x.grp)} · ${esc(x.ing)}<br>${esc(x.avail)}</div></div><div class="rt">${fmt(x.out,0)}개<small>${x.daily!=null?'일일 '+commaStr(x.daily)+'회':'최소 가치 '+(x.min==null?'미확인':commaStr(x.min))}</small></div></div>`).join('');
+    renderEvCalc();
+  }
+
+  /* ---- 기능 이벤트 ---- */
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.acct!==undefined && t.closest('#acctChips')){ acctSwitch(t.dataset.acct); refreshAll(); return; }
+    if(t.dataset.acedit){
+      const m=t.dataset.acedit;
+      if(m==='del' && ACCTS.length<=1){ ACCT_UI.edit='msg:1'; renderAcctBar(); return; }
+      ACCT_UI.edit=(ACCT_UI.edit===m)?null:m; renderAcctBar(); return;
+    }
+    if(t.dataset.acctcancel){ ACCT_UI.edit=null; renderAcctBar(); return; }
+    if(t.dataset.acctok){
+      const mode=t.dataset.acctok;
+      if(mode==='add'){ const inp=$('#acctAddName'); if(acctAdd(inp?inp.value:'')){ ACCT_UI.edit=null; refreshAll(); } return; }
+      if(mode==='rename'){ const inp=$('#acctRenameName'); if(acctRename(inp?inp.value:'')){ ACCT_UI.edit=null; refreshAll(); } return; }
+      if(mode==='del'){ if(acctDeleteCurrent()){ ACCT_UI.edit=null; refreshAll(); } return; }
+    }
+    if(t.dataset.aadd){
+      const kind=t.dataset.aadd; const K=ACCT_KINDS[kind]; if(!K) return;
+      const n=$('#'+K.nId).value, s=$('#'+K.sId).value, m=$('#'+K.mId).value;
+      if(!String(n).trim()){ try{$('#'+K.nId).focus();}catch(e){} return; }
+      acctAddItem(kind,n,s,m); $('#'+K.nId).value=''; $('#'+K.sId).value=''; $('#'+K.mId).value=''; ACCT_EDIT.kind=null; ACCT_EDIT.id=null; renderAccount(); return;
+    }
+    if(t.dataset.aedit){ const p=t.dataset.aedit.split(':'); ACCT_EDIT.kind=p[0]; ACCT_EDIT.id=p[1]; renderAccount(); return; }
+    if(t.dataset.aecancel){ ACCT_EDIT.kind=null; ACCT_EDIT.id=null; renderAccount(); return; }
+    if(t.dataset.aesave){
+      const k=t.dataset.aesave; const p=k.split(':');
+      const en=document.querySelector('[data-aen="'+k+'"]'), es=document.querySelector('[data-aes="'+k+'"]'), em=document.querySelector('[data-aem="'+k+'"]');
+      acctUpdItem(p[0],p[1], en?en.value:'', es?es.value:'', em?em.value:''); ACCT_EDIT.kind=null; ACCT_EDIT.id=null; renderAccount(); return;
+    }
+    if(t.dataset.adel){ const p=t.dataset.adel.split(':'); acctDelItem(p[0],p[1]); renderAccount(); return; }
+    if(t.dataset.aqdel){ setOwn(t.dataset.aqdel,''); renderMatList(); renderCanMake(); renderAccount(); return; }
+    if(t.dataset.aown){
+      const nm=($('#aIItem').value||'').trim(); const q=parseFloat($('#aIQty').value);
+      if(!nm){ try{$('#aIItem').focus();}catch(e){} return; }
+      if(!isFinite(q)){ try{$('#aIQty').focus();}catch(e){} return; }
+      setOwn(nm, String(Math.max(0,Math.floor(q)))); $('#aIItem').value=''; $('#aIQty').value='';
+      renderMatList(); renderCanMake(); renderAccount(); return;
+    }
+    if(t.dataset.qp){ QUEST_UI.period=t.dataset.qp; QUEST_UI.edit=null; renderQuests(); return; }
+    if(t.dataset.qtog){ const arr=qLoad(QUEST_UI.period); const it=arr.find(x=>x.id===t.dataset.qtog); if(it){ it.done=!it.done; qSave(QUEST_UI.period,arr); } renderQuests(); renderAccount(); return; }
+    if(t.dataset.qdel){ qSave(QUEST_UI.period, qLoad(QUEST_UI.period).filter(x=>x.id!==t.dataset.qdel)); QUEST_UI.edit=null; renderQuests(); renderAccount(); return; }
+    if(t.dataset.qedit){ QUEST_UI.edit=t.dataset.qedit; renderQuests(); return; }
+    if(t.dataset.qecancel){ QUEST_UI.edit=null; renderQuests(); return; }
+    if(t.dataset.qesave){
+      const id=t.dataset.qesave; const arr=qLoad(QUEST_UI.period); const it=arr.find(x=>x.id===id);
+      if(it){ const en=document.querySelector('[data-qen="'+id+'"]'), em=document.querySelector('[data-qem="'+id+'"]'); const nt=en?String(en.value||'').trim():''; if(nt) it.t=nt; it.m=em?String(em.value||'').trim():''; qSave(QUEST_UI.period,arr); }
+      QUEST_UI.edit=null; renderQuests(); return;
+    }
+    if(t.id==='qAdd'){
+      const n=($('#qName').value||'').trim(), m=($('#qMemo').value||'').trim();
+      if(!n){ try{$('#qName').focus();}catch(e){} return; }
+      const arr=qLoad(QUEST_UI.period); arr.push({id:'q'+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36), t:n, m:m, done:false});
+      qSave(QUEST_UI.period,arr); $('#qName').value=''; $('#qMemo').value=''; renderQuests(); renderAccount(); return;
+    }
+    if(t.id==='questResetChecks'){ const arr=qLoad(QUEST_UI.period); arr.forEach(x=>{x.done=false;}); qSave(QUEST_UI.period,arr); renderQuests(); renderAccount(); return; }
+  });
+  document.addEventListener('change',e=>{
+    const t=e.target;
+    if(t && t.dataset && t.dataset.aqty){ const v=parseFloat(t.value); setOwn(t.dataset.aqty, (t.value===''||!isFinite(v))?'':String(Math.max(0,Math.floor(v)))); renderMatList(); renderCanMake(); renderAccount(); return; }
+  });
+  document.addEventListener('input',e=>{ const t=e.target; if(t && t.id==='evBase') renderEvCalc(); });
+
+  function featureInit(){
+    renderPromoTables();
+    renderAcctBar();
+    renderAccount();
+    renderQuests();
+    renderAlchemy();
   }
 
   /* =================== TAB6: 화면 공유 =================== */
@@ -1384,6 +2282,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     </div>`).join('');
     $('#ssThumbEmpty').hidden=list.length>0;
     $('#ssClearCaps').hidden=list.length===0;
+    if(typeof ssBetaOnCaps==='function') ssBetaOnCaps();
   }
   function ssViewCapture(id){
     const c=share.captures.find(x=>x.id===id); if(!c) return;
@@ -1458,6 +2357,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     ssRenderPriceList();
     ssRenderCaptures();
     scanInit();
+    ssInitBeta();
   }
 
   /* =================== TAB6-B: 장수 조각 자동 인식 (v2 Beta) =================== */
@@ -1902,16 +2802,98 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     }
   }
 
+
+  /* =================== TAB6-C: 계정 감지 · 연금술 가치 감지 (Beta, 수동 반영) =================== */
+  const SS_UI={mode:'price', frame:null, dir:'up', alchCat:0};
+  const ALCH_SIGNAL_KEY='alch:signals';
+  function ssBetaLoadSignals(){ try{ const a=JSON.parse(store.get(ALCH_SIGNAL_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function ssBetaSaveSignals(a){ store.set(ALCH_SIGNAL_KEY, JSON.stringify(a)); }
+  function updateShareTarget(){
+    const nm=acctCur().name;
+    const a=$('#ssTarget'); if(a) a.textContent='대상: '+nm;
+    const b=$('#ssAcctTarget'); if(b) b.textContent=nm;
+  }
+  function ssBetaSetMode(m){
+    if(m!=='price' && m!=='acct' && m!=='alch') m='price';
+    SS_UI.mode=m;
+    $$('#ssModes .chip').forEach(c=>{ const on=c.dataset.ssmode===m; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on?'true':'false'); });
+    $$('[data-ssgroup]').forEach(el=>{ el.hidden = el.dataset.ssgroup!==m; });
+    if(m==='acct'||m==='alch') ssBetaRenderFrames();
+  }
+  function ssBetaFrameHtml(){
+    return share.captures.map(c=>`<button type="button" class="ss-thumb" data-ssframe="${c.id}" style="border:0;padding:0;text-align:left;background:var(--fill);cursor:pointer" aria-pressed="${SS_UI.frame===c.id?'true':'false'}"><img src="${c.url}" alt="프레임 ${esc(c.label||'')}" style="cursor:pointer"><div class="ss-cap">${esc(c.label||'캡처')} · ${esc(c.at)}${SS_UI.frame===c.id?' · 선택됨':''}</div></button>`).join('');
+  }
+  function ssBetaRenderFrames(){
+    ['ssAcct','ssAlch'].forEach(pre=>{
+      const box=$('#'+pre+'Frames'); if(!box) return;
+      box.innerHTML=share.captures.length? ssBetaFrameHtml() : '';
+      const img=$('#'+pre+'Img'), empty=$('#'+pre+'Empty'), note=$('#'+pre+'PickNote');
+      const f=share.captures.find(c=>c.id===SS_UI.frame);
+      if(note) note.textContent=share.captures.length?(f?('선택: '+(f.label||'캡처')+' · '+f.at):'아래에서 프레임을 골라 주세요 ('+share.captures.length+'개)'):'';
+      if(img){ if(f){ img.src=f.url; img.hidden=false; if(empty) empty.hidden=true; } else { img.hidden=true; img.removeAttribute('src'); if(empty) empty.hidden=false; } }
+    });
+  }
+  function ssBetaOnCaps(){
+    if(!share.captures.some(c=>c.id===SS_UI.frame)) SS_UI.frame=share.captures.length?share.captures[0].id:null;
+    ssBetaRenderFrames();
+  }
+  function ssBetaRenderAlch(){
+    const cats=$('#ssAlchCats'); if(!cats) return;
+    cats.innerHTML=ALCH_CATS.map((c,i)=>`<button type="button" class="chip${SS_UI.alchCat===i?' on':''}" data-ssalchcat="${i}" aria-pressed="${SS_UI.alchCat===i?'true':'false'}">${esc(c.name)}${c.daily!=null?' · 일일 '+commaStr(c.daily):''}</button>`).join('');
+    const list=$('#ssAlchList'); if(!list) return;
+    const arr=ssBetaLoadSignals();
+    list.innerHTML=arr.length? arr.map(s=>`<div class="acctrow"><div class="am"><div class="at">${s.dir==='up'?'^^':'vv'} ${esc(s.name)}</div><div class="as">${esc(s.cat)} · ${s.dir==='up'?'가치 상승':'가치 하락'} · ${esc(s.at)}</div></div><button type="button" class="iconbtn warn" data-ssalchdel="${esc(s.id)}">삭제</button></div>`).join('') : '';
+    const st=$('#ssAlchStatus'); if(st) st.textContent=arr.length? ('기록한 재료 '+arr.length+'개 · 최근 기록 '+arr[0].at) : '아직 기록한 재료가 없어요.';
+    $$('#ssAlchDirs [data-ssdir]').forEach(b=>{ const on=b.dataset.ssdir===SS_UI.dir; b.classList.toggle('key',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+  }
+  function ssInitBeta(){
+    const modes=$('#ssModes'); if(modes) modes.addEventListener('click', e=>{ const b=e.target.closest('[data-ssmode]'); if(b) ssBetaSetMode(b.dataset.ssmode); });
+    ['ssAcctFrames','ssAlchFrames'].forEach(id=>{ const el=$('#'+id); if(el) el.addEventListener('click', e=>{ const b=e.target.closest('[data-ssframe]'); if(!b) return; SS_UI.frame=+b.dataset.ssframe; ssBetaRenderFrames(); }); });
+    document.querySelectorAll('[data-ssadd]').forEach(b=>b.addEventListener('click', ()=>{
+      const kind=b.dataset.ssadd;
+      const map={jangsu:['ssAJName','ssAJSub','ssAJMemo'], gear:['ssAGName','ssAGSub','ssAGMemo'], treasure:['ssATName','ssATSub','ssATMemo']};
+      const ids=map[kind]; if(!ids) return;
+      const n=$('#'+ids[0]).value, s=$('#'+ids[1]).value, m=$('#'+ids[2]).value;
+      const st=$('#ssAcctStatus');
+      if(!String(n).trim()){ if(st) st.textContent='이름을 먼저 적어 주세요.'; return; }
+      acctAddItem(kind,n,s,m); $('#'+ids[0]).value=''; $('#'+ids[1]).value=''; $('#'+ids[2]).value='';
+      refreshAll();
+      if(st) st.textContent='‘'+acctCur().name+'’에 '+({jangsu:'장수',gear:'장비',treasure:'보물'})[kind]+' “'+String(n).trim()+'” 반영했어요.';
+    }));
+    const itemBtn=$('#ssAItemAdd'); if(itemBtn) itemBtn.addEventListener('click', ()=>{
+      const nm=String($('#ssAIItem').value||'').trim(); const q=parseFloat($('#ssAIQty').value); const st=$('#ssAcctStatus');
+      if(!nm){ if(st) st.textContent='아이템 이름을 먼저 적어 주세요.'; return; }
+      if(!isFinite(q)){ if(st) st.textContent='수량을 숫자로 적어 주세요.'; return; }
+      setOwn(nm, String(Math.max(0,Math.floor(q)))); $('#ssAIItem').value=''; $('#ssAIQty').value='';
+      renderMatList(); renderCanMake(); renderAccount();
+      if(st) st.textContent='‘'+acctCur().name+'’에 아이템 “'+nm+'” × '+Math.floor(q)+' 반영했어요.';
+    });
+    const acats=$('#ssAlchCats'); if(acats) acats.addEventListener('click', e=>{ const b=e.target.closest('[data-ssalchcat]'); if(!b) return; SS_UI.alchCat=+b.dataset.ssalchcat; ssBetaRenderAlch(); });
+    const dirs=$('#ssAlchDirs'); if(dirs) dirs.addEventListener('click', e=>{ const b=e.target.closest('[data-ssdir]'); if(!b) return; SS_UI.dir=b.dataset.ssdir; ssBetaRenderAlch(); });
+    const aadd=$('#ssAlchAdd'); if(aadd) aadd.addEventListener('click', ()=>{
+      const nm=String($('#ssAlchName').value||'').trim(); const st=$('#ssAlchStatus');
+      if(!nm){ if(st) st.textContent='재료 이름을 먼저 적어 주세요.'; return; }
+      const c=ALCH_CATS[SS_UI.alchCat]; const arr=ssBetaLoadSignals();
+      arr.unshift({id:'s'+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36), cat:c?c.name:'연금술', name:nm, dir:SS_UI.dir, at:ssStamp()});
+      if(arr.length>60) arr.length=60;
+      ssBetaSaveSignals(arr); $('#ssAlchName').value=''; ssBetaRenderAlch();
+    });
+    const alist=$('#ssAlchList'); if(alist) alist.addEventListener('click', e=>{ const b=e.target.closest('[data-ssalchdel]'); if(!b) return; ssBetaSaveSignals(ssBetaLoadSignals().filter(x=>x.id!==b.dataset.ssalchdel)); ssBetaRenderAlch(); });
+    const clr=$('#ssAlchClear'); if(clr) clr.addEventListener('click', ()=>{ ssBetaSaveSignals([]); ssBetaRenderAlch(); });
+    updateShareTarget(); ssBetaSetMode('price'); ssBetaRenderAlch(); ssBetaRenderFrames();
+  }
+
   /* =================== EVENTS =================== */
   document.addEventListener('click',e=>{
     const t=e.target.closest('button,a'); if(!t) return;
     if(t.closest('.tabs')){ setTab(t.dataset.tab); return; }
     if(t.dataset.matmode){ saveMatMode(t.dataset.matmode); syncCtl(); refreshAll(); return; }
-    if(t.dataset.rk){ state.grp=t.dataset.rk; state.sub='전체'; renderRank(); return; }
-    if(t.dataset.rks){ state.sub=t.dataset.rks; renderRank(); return; }
-    if(t.dataset.rcg){ state.rgrp=t.dataset.rcg; state.rsub='전체'; renderRecipeList(); return; }
-    if(t.dataset.rcs){ state.rsub=t.dataset.rcs; renderRecipeList(); return; }
-    if(t.dataset.mkc){ state.mcat=t.dataset.mkc; state.mLimit=60; renderMarket(); return; }
+    if(t.dataset.rk){ state.grp=t.dataset.rk; state.sub='전체'; renderRank(); revealActive($('#rankGroups')); revealActive($('#rankSubs')); return; }
+    if(t.dataset.rks){ state.sub=t.dataset.rks; renderRank(); revealActive($('#rankSubs')); return; }
+    if(t.dataset.qs){ state.sort=(state.sort===t.dataset.qs)?'net':t.dataset.qs; $('#sortSel').value=state.sort; renderRank(); revealActive($('#quickSort')); return; }
+    if(t.dataset.rcg){ state.rgrp=t.dataset.rcg; state.rsub='전체'; renderRecipeList(); revealActive($('#recGroups')); revealActive($('#recSubs')); return; }
+    if(t.dataset.rcs){ state.rsub=t.dataset.rcs; renderRecipeList(); revealActive($('#recSubs')); return; }
+    if(t.dataset.mkc){ state.mcat=t.dataset.mkc; state.mLimit=60; renderMarket(); revealActive($('#mktChips')); return; }
     if(t.dataset.rid){ openRecipeSheet(+t.dataset.rid); return; }
     if(t.dataset.mk){ openMarketSheet(t.dataset.mk); return; }
     if(t.dataset.fee){ saveFeeMode(t.dataset.fee); $$('.segbtn[data-fee]').forEach(b=>b.classList.toggle('on', b.dataset.fee===t.dataset.fee)); if(t.dataset.fee!=='custom'){ $('#feeIn').value=''; } refreshAll(); return; }
@@ -1934,11 +2916,11 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
   $('#matList').addEventListener('change',e=>{
     const t=e.target; if(!t.dataset.own) return;
     const n=t.dataset.own; const v=parseFloat(t.value);
-    if(t.value==='' || !isFinite(v)){ store.del('own:'+n); }
-    else store.set('own:'+n,String(Math.max(0,Math.floor(v))));
-    const edited=matNames.filter(x=>store.get('own:'+x)!=null).length;
+    if(t.value==='' || !isFinite(v)){ setOwn(n,''); }
+    else setOwn(n,String(Math.max(0,Math.floor(v))));
+    const edited=matNames.filter(x=>ownRaw(x)!=null).length;
     $('#matCount').textContent=`재료 ${matNames.length}종`+(edited?` · 입력됨 ${edited}종`:'');
-    renderCanMake();
+    renderCanMake(); renderAccount();
   });
 
   function syncCtl(){
@@ -1951,6 +2933,7 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
   function refreshAll(){
     syncCtl();
     renderRank(); renderCanMake(); renderRecipeList(); renderMarket(); renderJangsu(); renderMine();
+    renderAcctBar(); renderAccount(); renderQuests(); renderAlchemy();
     const buy=(state.matMode==='buy');
     $('#capNote').innerHTML=`기준: 거래소 <b>2026-12-24 22:28~22:35</b> → 5차 갱신 <b>2026-12-26 21:11~21:12 · 21:52</b> · 제조 1차 <b>2026-12-25 23:23~23:27</b> · 2차 <b>2026-12-26 01:19~01:24</b> · 3차 <b>2026-12-26 01:32~01:38</b> · 4차(장수 조각·재료 가공·재화·증서) <b>2026-12-26 15:35~15:44</b> · 5차 고유 장비·상점·승급 <b>2026-12-26 21:13~21:17</b> 스크린샷 · 수수료 <b>${fmt(state.fee,1)}%</b> · 재료 <b>${buy?'구매 100%':'직접 채집 (기회비용 '+Math.round((1-feeRate())*100)+'%)'}</b>`;
   }
@@ -1965,8 +2948,13 @@ const DATA = {"meta":{"gCapture":"2026-12-24 22:28~22:35","rCapture":"2026-12-25
     setTab(state.tab);
     renderMatList();
     refreshAll();
-    ssInitShare();
     if(!state.showMat){ $('#matList').hidden=true; }
+    featureInit();
+    ssInitShare();
+    $$('.tabs, .chips').forEach(enableDragScroll);
+    refreshScrollCues();
+    window.addEventListener('resize',scheduleScrollCues);
+    try{ new MutationObserver(scheduleScrollCues).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   }
   init();
 })();
